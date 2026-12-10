@@ -217,7 +217,7 @@ export default async function TechnologyDetailPage({ params }: TechnologyPagePro
             <ChecklistColumns
                 eyebrow="Built Right"
                 lead="Secure & Scalable"
-                accent={`${tech.name} Solutions`}
+                accent={/\bsolutions$/i.test(tech.name.trim()) ? tech.name : `${tech.name} Solutions`}
                 text="Every build ships with production-grade safeguards and room to grow."
                 columns={[
                     { title: 'Security', points: tech.security, Icon: ShieldCheck },

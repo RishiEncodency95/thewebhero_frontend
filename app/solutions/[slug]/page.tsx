@@ -82,6 +82,10 @@ const OVERVIEW_FEATURES = [
 const AREA_ICONS = [Settings, UserRound, BarChart3, Cloud];
 const STEP_ICONS = [Search, ClipboardList, Code2, Rocket];
 const IMPACT_ICONS = [BarChart3, UserRound, TrendingUp, ShieldCheck];
+const SOLUTION_HERO_HEADINGS: Record<string, string> = {
+    'crm-development': 'CRM Development for Sales Pipelines',
+    'business-automation': 'Business Automation for Internal Workflows',
+};
 
 export default async function SolutionDetailPage({ params }: SolutionPageProps) {
     const { slug } = await params;
@@ -91,7 +95,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
         notFound();
     }
 
-    const [lead, accent] = splitTitle(solution.title);
+    const [lead, accent] = splitTitle(SOLUTION_HERO_HEADINGS[slug] ?? solution.title);
     // Pictures chosen in the admin win; the category artwork fills any gap.
     const [heroFallback, overviewFallback] = CATEGORY_IMAGES[solution.categorySlug] ?? [softDev, cloudDev];
     const heroImage = cmsImage(solution.heroImage, heroFallback);

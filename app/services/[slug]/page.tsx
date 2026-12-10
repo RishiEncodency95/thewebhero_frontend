@@ -66,6 +66,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     const category = SERVICE_CATEGORIES.find((c) => c.slug === slug);
     const parent = SERVICE_CATEGORIES.find((c) => c.slug === service.categorySlug);
     const isCategory = Boolean(category);
+    const titleEndsInSolutions = /\bsolutions$/i.test(service.title.trim());
 
     const visual = CATEGORY_VISUALS[service.categorySlug] ?? CATEGORY_VISUALS['web-development'];
     const image = cmsImage(service.heroImage, SERVICE_IMAGE[service.slug] ?? visual.image);
@@ -154,10 +155,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             {isCategory ? (
                 <OfferingsGrid
                     id="offerings"
-                    eyebrow={`Our ${service.title} Services`}
+                    eyebrow={titleEndsInSolutions ? `Our ${service.title}` : `Our ${service.title} Services`}
                     lead="Complete"
                     accent={service.title}
-                    tail="Solutions"
+                    tail={titleEndsInSolutions ? undefined : 'Solutions'}
                     text={`From focused builds to complex platforms, we provide end-to-end ${service.title.toLowerCase()} services using the latest technologies.`}
                     items={children}
                 />

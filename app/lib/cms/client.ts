@@ -16,9 +16,9 @@ const REVALIDATE_FALLBACK = 3600; // seconds
 const BUILDING = process.env.NEXT_PHASE === 'phase-production-build';
 const LIVE = !BUILDING && process.env.NODE_ENV === 'production';
 const TIMEOUT_MS = BUILDING ? 20_000 : 5000;
-const ATTEMPTS = BUILDING ? 4 : 1;
+const ATTEMPTS = BUILDING ? 4 : LIVE ? 2 : 1;
 // During a build, give a dropped database connection time to come back.
-const RETRY_DELAY_MS = BUILDING ? 4000 : 1000;
+const RETRY_DELAY_MS = BUILDING ? 4000 : 250;
 
 // In development, after a failure skip the CMS for a while so every page
 // doesn't wait on a dead API one request at a time. Never during a build:
@@ -31,6 +31,12 @@ export class CmsUnavailableError extends Error {}
 
 /** Result of a CMS call: data, a confirmed "doesn't exist", or "CMS unavailable". */
 export type CmsResult<T> = { status: 'ok'; data: T } | { status: 'not-found' } | { status: 'error' };
+
+class CmsHttpError extends Error {
+    constructor(readonly status: number, path: string) {
+        super(`CMS ${status} for ${path}`);
+    }
+}
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
     // A timer instead of an AbortSignal: passing a signal to fetch opts the
@@ -58,24 +64,26 @@ export async function cmsFetch<T>(path: string, tags: string[]): Promise<CmsResu
             // Next.js memoizes identical fetches within a render, so a retry of the
             // same URL would just return the same failure. Vary it on retries.
             const url = attempt === 1 ? `${API_URL}${path}` : `${API_URL}${path}${path.includes('?') ? '&' : '?'}_retry=${attempt}`;
-            const res = await withTimeout(
-                fetch(url, {
+            const timeout = LIVE && attempt > 1 ? 2000 : TIMEOUT_MS;
+            const result = await withTimeout((async (): Promise<CmsResult<T>> => {
+                const res = await fetch(url, {
                     headers: {
                         Accept: 'application/json',
                         // Identifies this server to the API (exempts it from per-IP rate limits).
                         ...(process.env.REVALIDATE_SECRET ? { 'x-site-secret': process.env.REVALIDATE_SECRET } : {}),
                     },
                     next: { revalidate: REVALIDATE_FALLBACK, tags: ['cms', ...tags] },
-                }),
-                TIMEOUT_MS,
-            );
-            if (res.status === 404) return { status: 'not-found' };
-            if (!res.ok) throw new Error(`CMS ${res.status} for ${path}`);
+                });
+                if (res.status === 404) return { status: 'not-found' };
+                if (!res.ok) throw new CmsHttpError(res.status, path);
+                const json = await res.json();
+                return { status: 'ok', data: json.data as T };
+            })(), timeout);
             cmsDownUntil = 0;
-            const json = await res.json();
-            return { status: 'ok', data: json.data as T };
+            return result;
         } catch (err) {
             lastError = (err as Error).message;
+            if (LIVE && err instanceof CmsHttpError && err.status < 500 && err.status !== 429) break;
             if (attempt < ATTEMPTS) await new Promise((r) => setTimeout(r, attempt * RETRY_DELAY_MS));
         }
     }

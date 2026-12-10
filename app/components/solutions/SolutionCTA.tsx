@@ -21,7 +21,7 @@ export default function SolutionCTA({ title }: SolutionCTAProps) {
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-3xl mx-auto leading-tight mb-6">
-                    Deploy Modern <span className="underline decoration-yellow-400 underline-offset-8">{title}</span> Solutions
+                    Deploy Modern <span className="underline decoration-yellow-400 underline-offset-8">{title}</span>
                 </h2>
 
                 <p className="text-base sm:text-lg text-blue-100 font-medium max-w-2xl mx-auto mb-10 leading-relaxed">

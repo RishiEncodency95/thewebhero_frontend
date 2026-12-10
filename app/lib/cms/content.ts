@@ -5,7 +5,7 @@
  * components already use. If the CMS can't be reached, it falls back to the
  * bundled static data in app/lib/*.ts so the site never goes down with the API.
  */
-import { cmsFetch, cmsItem, cmsList, cmsSingleton, CmsResult } from './client';
+import { cmsFetch, cmsItem, cmsList, cmsSingleton, CmsResult, CmsUnavailableError } from './client';
 import type { ServiceItem, ServiceCategoryGroup } from '../../types/service';
 import type { SolutionItem, SolutionCategoryGroup, BusinessNeedMapping } from '../../types/solution';
 import type { TechnologyItem, TechnologyCategoryGroup } from '../../types/technology';
@@ -240,7 +240,10 @@ export const getBlogPosts = () =>
  * (stored as slugs). Empty when the CMS is unreachable.
  */
 async function getBlogPostsRelatedTo(field: 'relatedServices' | 'relatedTechnologies', slug: string, max: number): Promise<ResourceItem[]> {
-    const items = await cmsList<Doc>('blog');
+    const items = await cmsList<Doc>('blog').catch((error: unknown) => {
+        if (error instanceof CmsUnavailableError) return null;
+        throw error;
+    });
     if (!items) return [];
     return items
         .filter((d) => Array.isArray(d[field]) && (d[field] as unknown[]).includes(slug))

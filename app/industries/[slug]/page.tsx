@@ -86,6 +86,12 @@ const TRUST = [
 const OVERVIEW_ICONS = [Award, Smartphone, Workflow, Lock];
 const MODULE_ICONS = [LayoutDashboard, Users, Workflow, BarChart3];
 const STEP_ICONS = [Search, ClipboardList, Code2, Rocket];
+const INDUSTRY_HERO_HEADINGS: Record<string, string> = {
+    'enterprise-software': 'Enterprise Software Development for Corporate Teams',
+    'game-development-solutions': 'Game Development Solutions for Web & Mobile',
+    saas: 'Multi-Tenant SaaS Development',
+    'saas-product-development': 'SaaS Product Development for Subscription Businesses',
+};
 
 export default async function IndustryDetailPage({ params }: IndustryPageProps) {
     const { slug } = await params;
@@ -95,14 +101,16 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
         notFound();
     }
 
-    // H1 carries the search keyword, e.g. "Healthcare Software Solutions".
-    const [lead, accent] = splitTitle(industry.keyword);
+    const [lead, accent] = splitTitle(INDUSTRY_HERO_HEADINGS[slug] ?? industry.keyword);
     // Pictures chosen in the admin win; the category artwork fills any gap.
     const [heroFallback, overviewFallback] = CATEGORY_IMAGES[industry.categorySlug] ?? [softDev, cloudDev];
     const heroImage = cmsImage(industry.heroImage, heroFallback);
     const overviewImage = cmsImage(industry.overviewImage, overviewFallback);
     const isCategory = industry.slug === industry.categorySlug;
     const sector = industry.category;
+    const softwareName = /\bsoftware\b|\b(?:solutions?|systems?|platforms?|development|applications?|apps?|portals?)$/i.test(industry.name.trim())
+        ? industry.name
+        : `${industry.name} Software`;
 
     const crumbs = [
         { label: 'Home', href: '/' },
@@ -208,7 +216,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
             <KeyAreas
                 eyebrow="Key Features"
                 lead="Powerful Modules for"
-                accent={`${industry.name} Software`}
+                accent={softwareName}
                 text="Everything your team and customers need, built around your workflows."
                 items={industry.features.map((f, i) => ({ ...f, Icon: MODULE_ICONS[i % MODULE_ICONS.length] }))}
             />
@@ -243,7 +251,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
             <ProcessRow
                 eyebrow="Our Process"
                 lead="How We Build"
-                accent={`${industry.name} Software`}
+                accent={softwareName}
                 text="A proven, transparent process from first call to launch and beyond."
                 steps={industry.process.map((p, i) => ({ title: p.title, description: p.description, Icon: STEP_ICONS[i % STEP_ICONS.length] }))}
                 animated={slug === 'healthcare'}
@@ -277,8 +285,8 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
                 cta={{
                     eyebrow: 'Start Your Project',
                     lead: `Let's Build Your`,
-                    accent: `${industry.name} Software`,
-                    text: `Partner with TheWebHero to build secure, scalable and future-ready ${industry.name.toLowerCase()} software for your business.`,
+                    accent: softwareName,
+                    text: `Partner with TheWebHero to build secure, scalable and future-ready ${softwareName.toLowerCase()} for your business.`,
                     checklist: ['Free Consultation', 'Industry Experts', 'Full Code Ownership'],
                 }}
             />

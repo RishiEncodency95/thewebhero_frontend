@@ -45,6 +45,7 @@ export async function buildMetadata(input: MetadataInput, settings?: SiteSetting
     // Page's own image → a branded image generated for this page's title
     // (more specific than one site-wide default).
     const image = shareImage({ seo, image: input.image, title: input.title || title.split(' | ')[0], eyebrow: input.eyebrow });
+    const imageDimensions = seo.ogImage || input.image ? {} : { width: 1200, height: 630 };
     const ogTitle = seo.ogTitle?.trim() || title;
     const ogDescription = seo.ogDescription?.trim() || description;
     const keywords = [...(seo.focusKeyword ? [seo.focusKeyword] : []), ...(seo.keywords ?? [])];
@@ -63,7 +64,7 @@ export async function buildMetadata(input: MetadataInput, settings?: SiteSetting
             siteName: site.name,
             locale: 'en_IN',
             type: input.type ?? 'website',
-            images: image ? [{ url: image, width: 1200, height: 630, alt: seo.ogImageAlt || ogTitle }] : undefined,
+            images: [{ url: image, ...imageDimensions, alt: seo.ogImageAlt || ogTitle }],
             ...(input.type === 'article' ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime } : {}),
         },
         twitter: {
