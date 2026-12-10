@@ -246,6 +246,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
                 accent={`${industry.name} Software`}
                 text="A proven, transparent process from first call to launch and beyond."
                 steps={industry.process.map((p, i) => ({ title: p.title, description: p.description, Icon: STEP_ICONS[i % STEP_ICONS.length] }))}
+                animated={slug === 'healthcare'}
             />
 
             {/* 8. Related services, solutions & technologies */}

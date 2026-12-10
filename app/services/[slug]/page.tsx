@@ -173,7 +173,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 />
             )}
 
-            <ProcessSteps lead="Our" accent={`${service.title} Process`} steps={service.process} />
+            <ProcessSteps lead="Our" accent={`${service.title} Process`} steps={service.process} animated={slug === 'web-development'} />
 
             <TechStrip lead="Modern Technologies for" accent={service.title} items={visual.tech} />
 

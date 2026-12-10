@@ -49,6 +49,30 @@ const head = (eyebrow: string, title: string, description: string, buttonLabel =
     buttonHref,
 });
 
+const INDUSTRY_COVERS = new Map([
+    ['/industries/healthcare', { file: 'healthcare', previous: 'photo-1576091160399-112ba8d25d1d' }],
+    ['/industries/education', { file: 'education', previous: 'photo-1456513080510-7bf3a84b82f8' }],
+    ['/industries/fintech', { file: 'finance', previous: 'photo-1611974789855-9c2a0a7236a3' }],
+    ['/industries/retail', { file: 'ecommerce', previous: 'photo-1607082348824-0a96f2a4b9da' }],
+    ['/industries/real-estate', { file: 'real-estate', previous: 'photo-1560518883-ce09059eeffa' }],
+    ['/industries/travel-hospitality', { file: 'travel', previous: 'photo-1436491865332-7a61a109cc05' }],
+    ['/industries/logistics-transportation', { file: 'logistics', previous: 'photo-1601584115197-04ecc0da31d7' }],
+    ['/industries/manufacturing', { file: 'manufacturing', previous: 'photo-1581091226825-a6a2a5aee158' }],
+    ['/industries/saas', { file: 'startups', previous: 'photo-1517976487492-5750f3195933' }],
+    ['/industries/enterprise-software', { file: 'software', previous: 'photo-1555066931-4365d14bab8c' }],
+]);
+
+function withIndustryCover(item: LinkItem): LinkItem {
+    const cover = INDUSTRY_COVERS.get(item.link);
+    if (!cover) return item;
+
+    // Saved CMS cards can still contain the previous built-in photo URLs.
+    const image = typeof item.image === 'string' ? item.image.trim() : '';
+    if (image && image.split('?')[0] !== `https://images.unsplash.com/${cover.previous}`) return item;
+
+    return { ...item, image: `/images/home/industries/${cover.file}.webp` };
+}
+
 export const HOME_SECTION_DEFAULTS: HomeSections = {
     about: {
         ...head(
@@ -134,19 +158,19 @@ export const HOME_SECTION_DEFAULTS: HomeSections = {
             '/industries',
         ),
         items: [
-            { title: 'Healthcare', description: 'Digital solutions for better patient care.', link: '/industries/healthcare', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Education', description: 'Smarter learning for a brighter future.', link: '/industries/education', image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Finance', description: 'Secure and scalable financial solutions.', link: '/industries/fintech', image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80' },
-            { title: 'eCommerce', description: 'Powering online business growth.', link: '/industries/retail', image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Real Estate', description: 'Digital experiences for modern real estate.', link: '/industries/real-estate', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Travel', description: 'Seamless travel solutions for everyone.', link: '/industries/travel-hospitality', image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Logistics', description: 'Efficient supply chain and delivery solutions.', link: '/industries/logistics-transportation', image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Manufacturing', description: 'Streamline operations with smart technology.', link: '/industries/manufacturing', image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Startups', description: 'Turning ideas into successful businesses.', link: '/industries/saas', image: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=600&q=80' },
-            { title: 'Software', description: 'Custom software for unique needs.', link: '/industries/enterprise-software', image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80' },
+            { title: 'Healthcare', description: 'Digital solutions for better patient care.', link: '/industries/healthcare' },
+            { title: 'Education', description: 'Smarter learning for a brighter future.', link: '/industries/education' },
+            { title: 'Finance', description: 'Secure and scalable financial solutions.', link: '/industries/fintech' },
+            { title: 'eCommerce', description: 'Powering online business growth.', link: '/industries/retail' },
+            { title: 'Real Estate', description: 'Digital experiences for modern real estate.', link: '/industries/real-estate' },
+            { title: 'Travel', description: 'Seamless travel solutions for everyone.', link: '/industries/travel-hospitality' },
+            { title: 'Logistics', description: 'Efficient supply chain and delivery solutions.', link: '/industries/logistics-transportation' },
+            { title: 'Manufacturing', description: 'Streamline operations with smart technology.', link: '/industries/manufacturing' },
+            { title: 'Startups', description: 'Turning ideas into successful businesses.', link: '/industries/saas' },
+            { title: 'Software', description: 'Custom software for unique needs.', link: '/industries/enterprise-software' },
             { title: 'Corporate', description: 'Enterprise solutions for long-term growth.', link: '/industries/enterprise', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80' },
             { title: 'NGOs & Social Impact', description: 'Technology for a better tomorrow.', link: '/industries', image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80' },
-        ],
+        ].map(withIndustryCover),
     },
     technologies: head(
         'Technologies',
@@ -234,7 +258,11 @@ export function mergeHomeSections(cms: Doc | null | undefined): HomeSections {
         for (const [field, value] of Object.entries(from)) {
             if (Array.isArray(value)) {
                 const items = value.filter((v) => v && typeof v === 'object' && Object.values(v as Doc).some((x) => x !== '' && x != null));
-                if (items.length) section[field] = items;
+                if (items.length) {
+                    section[field] = key === 'industries' && field === 'items'
+                        ? (items as LinkItem[]).map(withIndustryCover)
+                        : items;
+                }
             } else if (typeof value === 'string' && value.trim()) {
                 section[field] = value;
             }

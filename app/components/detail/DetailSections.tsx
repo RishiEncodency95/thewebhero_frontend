@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 
 import { Eyebrow, SectionHeading, Accent } from './SectionHeading';
+import ProcessConnector from '../ProcessConnector';
+import processMotion from '../ProcessMotion.module.css';
 
 const WRAP = 'relative w-full px-4 sm:px-6 lg:px-20';
 
@@ -139,14 +141,20 @@ const STEP_STYLE = [
 ];
 
 export function ProcessSteps({
-    lead, accent, steps,
+    lead, accent, steps, animated = false,
 }: {
     lead: string;
     accent: string;
     steps: { title: string; description: string }[];
+    animated?: boolean;
 }) {
+    const visibleSteps = steps.slice(0, 4);
+    const cycleSeconds = Math.max(5, visibleSteps.length * 1.3);
+    // Match the end of the connector animation before the brief reset.
+    const stepInterval = cycleSeconds * 0.84 / Math.max(1, visibleSteps.length - 1);
+
     return (
-        <section className="bg-white py-2 lg:py-6">
+        <section id="service-process" className="scroll-mt-24 bg-white py-2 lg:py-6">
             <div className={WRAP}>
                 <SectionHeading
                     eyebrow="Our Process"
@@ -156,25 +164,29 @@ export function ProcessSteps({
                     center
                 />
 
-                <ol className="twh-rail relative mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-                    {/* Connector line behind the icons */}
-                    <span aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-[repeating-linear-gradient(90deg,#c4b5fd_0_6px,transparent_6px_12px)] lg:block" />
-                    {steps.slice(0, 4).map((step, i) => {
-                        const { Icon, tile, num } = STEP_STYLE[i % STEP_STYLE.length];
-                        return (
-                            <li key={step.title} className="relative flex flex-col items-center text-center">
-                                <span className={`relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${tile} text-white shadow-lg ring-8 ring-white`}>
-                                    <Icon className="h-6 w-6" aria-hidden="true" />
-                                </span>
-                                <span className={`mt-3 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${num}`}>
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
-                                <h3 className="mt-2 text-[16px] font-semibold text-slate-900">{step.title}</h3>
-                                <p className="mt-1.5 max-w-[260px] text-[14px] leading-relaxed text-slate-600">{step.description}</p>
-                            </li>
-                        );
-                    })}
-                </ol>
+                <div className="relative mt-12" style={{ '--steps': animated ? visibleSteps.length : 4, '--process-gap': '1.5rem', '--process-duration': `${cycleSeconds}s` } as React.CSSProperties}>
+                    {visibleSteps.length > 1 && <ProcessConnector animated={animated} />}
+                    <ol className="twh-rail relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-6">
+                        {visibleSteps.map((step, i) => {
+                            const { Icon, tile, num } = STEP_STYLE[i];
+                            return (
+                                <li key={step.title} className="relative flex flex-col items-center text-center">
+                                    <span className={`relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${tile} text-white shadow-lg ring-8 ring-white`}>
+                                        <Icon className="h-6 w-6" aria-hidden="true" />
+                                    </span>
+                                    <span
+                                        className={`mt-3 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${num} ${animated ? processMotion.stepPulse : ''}`}
+                                        style={animated ? { '--process-delay': `${i * stepInterval}s` } as React.CSSProperties : undefined}
+                                    >
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <h3 className="mt-2 text-[16px] font-semibold text-slate-900">{step.title}</h3>
+                                    <p className="mt-1.5 max-w-[260px] text-[14px] leading-relaxed text-slate-600">{step.description}</p>
+                                </li>
+                            );
+                        })}
+                    </ol>
+                </div>
             </div>
         </section>
     );

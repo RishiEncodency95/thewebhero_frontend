@@ -1,0 +1,44 @@
+.track {
+    --track-gap: var(--process-gap, 1rem);
+    /* Reach the centers of the first and last columns, including the grid gap. */
+    inset-inline: calc((100% + var(--track-gap)) / var(--steps) / 2 - var(--track-gap) / 2);
+}
+
+.trackPulse {
+    opacity: 0;
+    stroke-dasharray: 8 100;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .trackPulse {
+        animation: travel var(--process-duration) linear infinite;
+    }
+
+    .stepPulse {
+        position: relative;
+    }
+
+    .stepPulse::after {
+        position: absolute;
+        inset: -4px;
+        border: 1px solid currentColor;
+        border-radius: inherit;
+        content: '';
+        opacity: 0;
+        pointer-events: none;
+        animation: pulse var(--process-duration) ease-out var(--process-delay) infinite;
+    }
+}
+
+@keyframes travel {
+    0% { opacity: 0; stroke-dashoffset: 8; }
+    7% { opacity: 1; }
+    77% { opacity: 1; }
+    84%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@keyframes pulse {
+    0% { opacity: 0; transform: scale(0.9); }
+    4% { opacity: 0.65; }
+    15%, 100% { opacity: 0; transform: scale(1.18); }
+}

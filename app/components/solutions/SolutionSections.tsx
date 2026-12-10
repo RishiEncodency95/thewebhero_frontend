@@ -4,6 +4,8 @@ import Link from 'next/link';
 import {
     AlertTriangle, ArrowRight, CheckCircle2, ChevronRight, CircleDot, MessageSquareText, Plus, Sparkles,
 } from 'lucide-react';
+import ProcessConnector from '../ProcessConnector';
+import processMotion from '../ProcessMotion.module.css';
 
 /*
  * Sections for the single-solution pages (/solutions/[slug]). Layout follows
@@ -278,7 +280,7 @@ export function KeyAreas({
 /* ---------------------------------------------------------- Process --- */
 
 export function ProcessRow({
-    eyebrow, lead, accent, tail, text, steps,
+    eyebrow, lead, accent, tail, text, steps, animated = false,
 }: {
     eyebrow: string;
     lead: string;
@@ -286,33 +288,43 @@ export function ProcessRow({
     tail?: string;
     text: string;
     steps: IconItem[];
+    animated?: boolean;
 }) {
+    const showAnimatedConnector = animated && steps.length > 1 && steps.length <= 4;
+    const cycleSeconds = Math.max(5, steps.length * 1.3);
+    const stepInterval = cycleSeconds * 0.84 / Math.max(1, steps.length - 1);
+
     return (
-        <section className="border-t border-slate-100 bg-white py-6 lg:py-8">
+        <section id="process" className="scroll-mt-24 border-t border-slate-100 bg-white py-6 lg:py-8">
             <div className={WRAP}>
                 <Heading eyebrow={eyebrow} lead={lead} accent={accent} tail={tail} text={text} />
 
-                <ol className="mt-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-                    {steps.map(({ title, description, Icon }, i) => {
-                        const tint = TINTS[i % TINTS.length];
-                        return (
-                            <li key={title} className="relative flex flex-col items-center text-center">
-                                {/* Dashed connector to the next step */}
-                                {i < steps.length - 1 && (
-                                    <span aria-hidden="true" className={`absolute left-[calc(50%+36px)] right-[calc(-50%+36px)] top-7 hidden border-t-2 border-dashed lg:block ${tint.line}`} />
-                                )}
-                                <span className={`relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${tint.solid} text-white shadow-lg ring-8 ring-white`}>
-                                    <Icon className="h-6 w-6" aria-hidden="true" />
-                                </span>
-                                <span className={`mt-3 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${tint.num}`}>
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
-                                <h3 className="mt-2 text-lg font-semibold text-slate-900">{title}</h3>
-                                <p className="mt-1.5 max-w-[240px] text-xs font-normal leading-relaxed text-slate-600 sm:text-sm">{description}</p>
-                            </li>
-                        );
-                    })}
-                </ol>
+                <div className="relative mt-8" style={{ '--steps': showAnimatedConnector ? steps.length : 4, '--process-gap': '1.5rem', '--process-duration': `${cycleSeconds}s` } as React.CSSProperties}>
+                    {showAnimatedConnector && <ProcessConnector animated />}
+                    <ol className="relative grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-6">
+                        {steps.map(({ title, description, Icon }, i) => {
+                            const tint = TINTS[i % TINTS.length];
+                            return (
+                                <li key={title} className="relative flex flex-col items-center text-center">
+                                    {!showAnimatedConnector && i < steps.length - 1 && (
+                                        <span aria-hidden="true" className={`absolute left-[calc(50%+36px)] right-[calc(-50%+36px)] top-7 hidden border-t-2 border-dashed lg:block ${tint.line}`} />
+                                    )}
+                                    <span className={`relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br ${tint.solid} text-white shadow-lg ring-8 ring-white`}>
+                                        <Icon className="h-6 w-6" aria-hidden="true" />
+                                    </span>
+                                    <span
+                                        className={`mt-3 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${tint.num} ${animated ? processMotion.stepPulse : ''}`}
+                                        style={animated ? { '--process-delay': `${i * stepInterval}s` } as React.CSSProperties : undefined}
+                                    >
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                    <h3 className="mt-2 text-lg font-semibold text-slate-900">{title}</h3>
+                                    <p className="mt-1.5 max-w-[240px] text-xs font-normal leading-relaxed text-slate-600 sm:text-sm">{description}</p>
+                                </li>
+                            );
+                        })}
+                    </ol>
+                </div>
             </div>
         </section>
     );

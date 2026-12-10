@@ -185,6 +185,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
                 tail="Process"
                 text="A structured and collaborative approach to ensure measurable results."
                 steps={solution.process.map((p, i) => ({ ...p, Icon: STEP_ICONS[i % STEP_ICONS.length] }))}
+                animated={slug === 'digital-transformation'}
             />
 
             {/* 5. Why choose us */}

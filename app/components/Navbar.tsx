@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, LogIn, Menu } from 'lucide-react';
+import headerLogo from '../assets/header-logo.webp';
 import { ADMIN_LOGIN_URL } from '../lib/site';
 import ServiceMegaMenu from './services/ServiceMegaMenu';
 import ServiceMobileMenu from './services/ServiceMobileMenu';
@@ -19,6 +20,9 @@ import MobileTabBar from './mobile/MobileTabBar';
 import MobileMenuSheet, { type MobileSection } from './mobile/MobileMenuSheet';
 import type { NavigationData } from '../lib/cms/content';
 
+// This CMS upload is the same artwork as the built-in logo.
+const DEFAULT_CMS_LOGO = 'https://res.cloudinary.com/srwljslz/image/upload/v1793726937/thewebhero/brand/gtznkxgxrgwlmv5p49pw.png';
+
 interface NavbarProps {
     nav: NavigationData;
     /** Ready-made tel:/wa.me links and email from Admin → Contact & Social. */
@@ -28,6 +32,9 @@ interface NavbarProps {
 }
 
 export default function Navbar({ nav, contact, logo }: NavbarProps) {
+    const logoSource = !logo || logo === DEFAULT_CMS_LOGO || logo === '/logo.png' || logo === '/logo.webp'
+        ? headerLogo
+        : logo;
     const [isServicesMenuOpen, setIsServicesMenuOpen] = useState(false);
     const [isSolutionsMenuOpen, setIsSolutionsMenuOpen] = useState(false);
     const [isTechnologiesMenuOpen, setIsTechnologiesMenuOpen] = useState(false);
@@ -64,13 +71,14 @@ export default function Navbar({ nav, contact, logo }: NavbarProps) {
                 <div className="flex justify-between items-center h-14 lg:h-16">
                     {/* Logo */}
                     <div className="flex-shrink-0 flex pr-2 items-center">
-                        <Link href="/" className="flex items-center">
+                        <Link href="/" className="relative block h-11 w-44 sm:h-12 sm:w-48 lg:h-14 lg:w-56">
                             <Image
-                                src={logo || '/logo.png'}
+                                src={logoSource}
                                 alt="TheWebHero"
-                                width={180}
-                                height={60}
-                                className="object-contain h-14 w-auto lg:h-22"
+                                fill
+                                sizes="(min-width: 1024px) 224px, (min-width: 640px) 192px, 176px"
+                                className="object-contain object-left"
+                                unoptimized={logoSource === headerLogo}
                                 loading="eager"
                                 fetchPriority="high"
                             />

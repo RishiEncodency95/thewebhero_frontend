@@ -14,6 +14,9 @@ import {
     TrendingUp
 } from 'lucide-react';
 import { splitHighlight, type HomeSections } from '../../lib/home-sections';
+import styles from '../ProcessMotion.module.css';
+
+const CONNECTOR_PATH = 'M0 15 Q 100 0, 200 15 T 400 15 T 600 15 T 800 15 T 1000 15 T 1200 15';
 
 // Icon and colours follow the step order.
 const STEP_STYLES = [
@@ -34,9 +37,12 @@ export default function HomeProcess({ content }: { content: HomeSections['proces
         tag: step.tag,
         ...STEP_STYLES[i % STEP_STYLES.length],
     }));
+    const cycleSeconds = Math.max(5, steps.length * 1.3);
+    // The light reaches the final step 84% of the way through each cycle.
+    const stepInterval = cycleSeconds * 0.84 / Math.max(1, steps.length - 1);
 
     return (
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#F5F8FE] via-[#F0F4FD] to-[#E9F0FA] text-slate-900 py-2 lg:py-6 border-t border-blue-100/60 shadow-inner">
+        <section id="home-process" className="relative overflow-hidden bg-gradient-to-b from-[#F5F8FE] via-[#F0F4FD] to-[#E9F0FA] text-slate-900 py-2 lg:py-6 border-t border-blue-100/60 shadow-inner">
             {/* Dotted Grid Atmosphere Background */}
             <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-300/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
@@ -101,32 +107,34 @@ export default function HomeProcess({ content }: { content: HomeSections['proces
                 </div>
 
                 {/* 7-Step Horizontal Process Pipeline */}
-                <div className="relative">
+                <div className="relative" style={{ '--steps': steps.length, '--process-duration': `${cycleSeconds}s` } as React.CSSProperties}>
                     {/* Sinusoidal Connecting Wavy Line Behind Step Pills */}
-                    <div className="hidden lg:block absolute top-[16px] inset-x-8 h-8 pointer-events-none z-0">
-                        <svg className="w-full h-full text-blue-200/80" viewBox="0 0 1200 30" fill="none" preserveAspectRatio="none">
-                            <path d="M0 15 Q 100 0, 200 15 T 400 15 T 600 15 T 800 15 T 1000 15 T 1200 15" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
-                        </svg>
-                    </div>
+                    {steps.length > 1 && (
+                        <div className={`${styles.track} hidden lg:block absolute top-0 h-8 pointer-events-none z-0`} aria-hidden="true">
+                            <svg className="w-full h-full" viewBox="0 0 1200 30" fill="none" preserveAspectRatio="none">
+                                <path d={CONNECTOR_PATH} className="text-blue-300/80" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+                                <path d={CONNECTOR_PATH} className={`${styles.trackPulse} text-indigo-500`} pathLength="100" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                            </svg>
+                        </div>
+                    )}
 
                     <div
                         className="twh-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] gap-4 relative z-10"
-                        style={{ '--steps': steps.length } as React.CSSProperties}
                     >
                         {steps.map((step, idx) => {
                             const StepIcon = step.Icon;
                             return (
-                                <div key={idx} className="flex h-full flex-col items-center group">
+                                <div key={idx} className="flex h-full flex-col items-center group" style={{ '--process-delay': `${idx * stepInterval}s` } as React.CSSProperties}>
                                     {/* Number Pill Top Badge */}
-                                    <div className={`w-8 h-8 rounded-full border ${step.numColor} font-black text-xs flex items-center justify-center shadow-xs mb-3 z-10 bg-white group-hover:scale-110 transition-transform`}>
+                                    <div className={`${styles.stepPulse} w-8 h-8 rounded-full border ${step.numColor} font-black text-xs flex items-center justify-center shadow-xs mb-3 z-10 bg-white motion-safe:group-hover:scale-110 transition-transform`}>
                                         {step.num}
                                     </div>
 
                                     {/* Card Container */}
-                                    <div className={`w-full flex-1 bg-gradient-to-b ${step.cardBg} rounded-2xl p-4 border border-slate-200/80 shadow-sm transition-all duration-300 ${step.glow} hover:-translate-y-1.5 hover:shadow-md flex flex-col text-center`}>
+                                    <div className={`w-full flex-1 bg-gradient-to-b ${step.cardBg} rounded-2xl p-4 border border-slate-200/80 shadow-sm transition-all duration-300 ${step.glow} motion-safe:hover:-translate-y-1.5 hover:shadow-md flex flex-col text-center`}>
                                         <div>
                                             {/* Icon Container */}
-                                            <div className={`w-12 h-12 rounded-2xl ${step.iconBg} border flex items-center justify-center mx-auto mb-4 shadow-xs transition-transform group-hover:scale-110`}>
+                                            <div className={`${styles.stepPulse} w-12 h-12 rounded-2xl ${step.iconBg} border flex items-center justify-center mx-auto mb-4 shadow-xs transition-transform motion-safe:group-hover:scale-110`}>
                                                 <StepIcon className="w-6 h-6" />
                                             </div>
 

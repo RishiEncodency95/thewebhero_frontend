@@ -233,6 +233,7 @@ export default async function TechnologyDetailPage({ params }: TechnologyPagePro
                 tail="Process"
                 text={`A proven, transparent process that takes your ${tech.name} project from idea to launch.`}
                 steps={tech.process.map((p, i) => ({ title: p.title, description: p.description, Icon: STEP_ICONS[i % STEP_ICONS.length] }))}
+                animated={slug === 'backend'}
             />
 
             {/* 8. Related services, solutions & technologies */}

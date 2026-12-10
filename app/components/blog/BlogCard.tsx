@@ -23,24 +23,24 @@ interface BlogCardProps {
 export default function BlogCard({ post }: BlogCardProps) {
     return (
         <article className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-200/80 bg-white p-2 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(35,75,125,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300/80 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_22px_44px_-16px_rgba(35,75,125,0.28)]">
-            <div className="relative">
-                <BlogCover post={post} className="aspect-[2/1] rounded-[16px]" />
-                {post.category && (
-                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm backdrop-blur-md">
-                        {post.category}
-                    </span>
-                )}
-            </div>
+            <BlogCover post={post} className="aspect-[3/2] rounded-[16px]" />
 
             <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
-                <div className="flex items-center gap-2 text-[12.5px] text-slate-500">
-                    <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
-                    {post.readingTime && (
-                        <>
-                            <span className="h-1 w-1 rounded-full bg-slate-300" />
-                            <span>{post.readingTime}</span>
-                        </>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[12.5px] text-slate-500">
+                    {post.category && (
+                        <span className="rounded-full bg-purple-50 px-2.5 py-1 text-[11px] font-semibold text-purple-700">
+                            {post.category}
+                        </span>
                     )}
+                    <span className="inline-flex items-center gap-2">
+                        <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+                        {post.readingTime && (
+                            <>
+                                <span className="h-1 w-1 rounded-full bg-slate-300" />
+                                <span>{post.readingTime}</span>
+                            </>
+                        )}
+                    </span>
                 </div>
 
                 <h3 className="mt-2 text-[17px] font-semibold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-purple-700">

@@ -21,7 +21,7 @@ import ExpandToggle from './ExpandToggle';
 
 // Icons follow the card order.
 const ICONS = [HeartPulse, GraduationCap, Landmark, ShoppingBag, Building, Plane, Truck, Factory, Rocket, Code2, Building2, Sprout];
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80';
+const FALLBACK_IMAGE = '/images/home/industries/healthcare.webp';
 
 export default function HomeIndustries({ content }: { content: HomeSections['industries'] }) {
     const industries = content.items.map((item, i) => ({
@@ -129,9 +129,10 @@ export default function HomeIndustries({ content }: { content: HomeSections['ind
                                         src={item.image}
                                         alt=""
                                         fill
-                                        sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-                                        className="object-cover opacity-70 group-hover:opacity-100 brightness-[1.02] group-hover:scale-102 transition-all duration-700"
+                                        sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 82vw"
+                                        className="object-cover object-[50%_42%] transition-transform duration-700 motion-safe:group-hover:scale-[1.02]"
                                     />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
                                 </div>
 
                                 {/* Card Bottom Content & Controls Banner - 1 Row with Solid/Dark BG */}

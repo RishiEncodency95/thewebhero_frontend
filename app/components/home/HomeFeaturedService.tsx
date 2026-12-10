@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import itSupportImg from '@/app/assets/home/featured-service/it-support.png';
+import itSupportImg from '@/app/assets/home/featured-service/it-support.webp';
 import { cmsImage } from '@/app/lib/cmsImage';
 import { SITE_URL } from '@/app/lib/site';
 import {
@@ -114,39 +114,28 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
 
                     {/* Column 1: Image Showcase Box (5 cols) */}
-                    <article className="lg:col-span-5 relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[380px] flex flex-col justify-between p-5 sm:p-6 shadow-xl border border-slate-100 group">
-                        {/* Background Image */}
-                        <Image
-                            src={cmsImage(content.image, itSupportImg)}
-                            alt="Enterprise Managed IT Support & Server Room Infrastructure Setup"
-                            title="Enterprise Managed IT Support & Server Room Infrastructure Setup"
-                            fill
-                            sizes="(min-width: 1024px) 40vw, 100vw"
-                            className="object-cover transition-transform duration-700 group-hover:scale-102"
-                        />
+                    <article className="lg:col-span-5 self-center w-full overflow-hidden rounded-2xl border border-slate-100 bg-[#07132B] shadow-xl sm:max-lg:mx-auto sm:max-lg:max-w-2xl">
+                        <div className="relative aspect-[4/3]">
+                            <Image
+                                src={cmsImage(content.image, itSupportImg)}
+                                alt="IT support engineer inspecting a server rack"
+                                title="Enterprise Managed IT Support & Server Room Infrastructure Setup"
+                                fill
+                                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 672px, 100vw"
+                                className="object-contain"
+                            />
 
-                        {/* Dark Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#07132B]/50 via-[#07132B]/30 to-[#07132B]/10" />
-
-                        {/* Top Content on Image */}
-                        <div className="relative z-10 pt-1">
-                            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-[10px] sm:text-[11px] font-bold tracking-widest uppercase mb-3 backdrop-blur-xs">
+                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07132B]/50 via-[#07132B]/30 to-[#07132B]/10" />
+                            <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/20 px-2.5 py-1 text-[10px] font-bold tracking-widest text-blue-200 backdrop-blur-xs sm:left-5 sm:top-5 sm:text-[11px]">
                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" aria-hidden="true" />
                                 <span>LESS DOWNTIME</span>
                             </div>
-                            {/* <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-2.5 tracking-tight drop-shadow-md">
-                                More Productivity,<br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-blue-100 to-white">Zero Interruption</span>
-                            </h3>
-                            <p className="text-slate-200/90 text-xs sm:text-sm lg:text-[15px] leading-relaxed max-w-sm font-normal">
-                                Enterprise-grade IT infrastructure &amp; 24/7 expert support to keep your business operating smoothly every single day.
-                            </p> */}
                         </div>
 
-                        {/* Bottom Glassmorphic Stats Bar inside Image */}
-                        <div className="relative z-10 mt-4 bg-[#0B1E3D]/80 backdrop-blur-md border border-white/15 rounded-xl p-3 grid grid-cols-3 gap-2 shadow-2xl">
+                        {/* Benefits below the photo */}
+                        <div className="grid grid-cols-3 gap-2 border-t border-white/15 bg-[#0B1E3D] p-2.5 sm:p-3">
                             {/* Stat 1 */}
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-col items-center gap-1.5 text-center xl:flex-row xl:text-left">
                                 <div className="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
                                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                                 </div>
@@ -156,7 +145,7 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                             </div>
 
                             {/* Stat 2 */}
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-col items-center gap-1.5 text-center xl:flex-row xl:text-left">
                                 <div className="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
                                     <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
                                 </div>
@@ -166,7 +155,7 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                             </div>
 
                             {/* Stat 3 */}
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-col items-center gap-1.5 text-center xl:flex-row xl:text-left">
                                 <div className="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
                                     <Users className="w-3.5 h-3.5" aria-hidden="true" />
                                 </div>

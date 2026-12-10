@@ -100,14 +100,14 @@ export default function CallbackForm({ service, context }: { service: string; co
 }
 
 /** Section wrapper: pitch on the left, the callback form on the right. */
-export function CallbackSection({ service, context, heading }: { service: string; context?: string; heading?: string }) {
+export function CallbackSection({ service, context, heading, compact = false }: { service: string; context?: string; heading?: string; compact?: boolean }) {
     const points = [
         { Icon: Clock, text: 'Same-day callback, Mon–Sat' },
         { Icon: BadgeIndianRupee, text: 'Free consultation and clear pricing' },
         { Icon: ShieldCheck, text: 'No obligation, no spam' },
     ];
     return (
-        <section className="bg-gradient-to-br from-[#f7f5ff] via-white to-[#eef5ff] py-10 lg:py-14">
+        <section className={`bg-gradient-to-br from-[#f7f5ff] via-white to-[#eef5ff] ${compact ? 'py-4 lg:py-6' : 'py-10 lg:py-14'}`}>
             <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <div>
                     <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-purple-700">Free callback</p>

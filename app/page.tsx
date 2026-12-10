@@ -13,6 +13,7 @@ import HomeProcess from "./components/home/HomeProcess";
 import HomeImpactTestimonials from "./components/home/HomeImpactTestimonials";
 import HomeArticlesFaqPartners from "./components/home/HomeArticlesFaqPartners";
 import HomeCta from "./components/home/HomeCta";
+import { CallbackSection } from "./components/leads/CallbackForm";
 import { getAllProjects, getBlogPosts, getFaqs, getHomeContent, getSiteSettings, getTestimonials } from "./lib/cms/content";
 import { JsonLd, pageMetadata, PageJsonLd } from "./lib/cms/seo";
 import { faqSchema } from "./lib/cms/schema";
@@ -79,7 +80,10 @@ export default async function Home() {
         {/* 12. Latest articles & FAQ */}
         <Suspense><HomeArticlesFaqPartners posts={latestPosts} faqs={faqs} insights={content.sections.insights} faqHeading={content.sections.faq} /></Suspense>
 
-        {/* 13. Call to Action Banner */}
+        {/* 13. Quick Free Callback Form */}
+        <Suspense><CallbackSection service="Web & App Development" heading="Get a Free Project Consultation" compact /></Suspense>
+
+        {/* 14. Call to Action Banner */}
         <Suspense><HomeCta content={content.sections.cta} logoIcon={settings.logoIcon} /></Suspense>
       </main>
     </div>

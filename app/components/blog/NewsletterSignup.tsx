@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { track } from '../../lib/track';
+import { API_URL } from '../../lib/api';
 import { Mail, Loader2, CheckCircle2 } from 'lucide-react';
 
 type Status = { state: 'idle' | 'loading' | 'success' | 'error'; message?: string };
 
-/** Sidebar newsletter box; posts to /api/newsletter. */
+/** Sidebar newsletter box; posts to twh_backend /newsletter/subscribe. */
 export default function NewsletterSignup() {
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState<Status>({ state: 'idle' });
@@ -15,16 +16,24 @@ export default function NewsletterSignup() {
         e.preventDefault();
         setStatus({ state: 'loading' });
         try {
-            const res = await fetch('/api/newsletter', {
+            const res = await fetch(`${API_URL}/newsletter/subscribe`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email }),
             });
-            const data: { success: boolean; message: string } = await res.json();
-            setStatus({ state: data.success ? 'success' : 'error', message: data.message });
-            if (data.success) {
+            const data = await res.json().catch(() => null);
+            if (res.ok || res.status === 409) {
+                if (res.ok) track('sign_up', { method: 'newsletter' });
                 setEmail('');
-                track('sign_up', { method: 'newsletter' });
+                setStatus({
+                    state: 'success',
+                    message: res.status === 409 ? 'You are already subscribed.' : 'Thanks! You are subscribed.',
+                });
+            } else {
+                setStatus({
+                    state: 'error',
+                    message: data?.message === 'Validation failed' ? 'Please enter a valid email.' : data?.message ?? 'Something went wrong. Please try again.',
+                });
             }
         } catch {
             setStatus({ state: 'error', message: 'Something went wrong. Please try again.' });
