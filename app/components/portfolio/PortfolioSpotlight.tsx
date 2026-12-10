@@ -144,8 +144,6 @@ export default function PortfolioSpotlight({ project, onQuickView }: PortfolioSp
                                 fill
                                 sizes="(max-width: 1024px) 360px, 340px"
                                 className="object-cover"
-                                loading="eager"
-                                fetchPriority="high"
                             />
                         </div>
                     ) : (
@@ -160,8 +158,6 @@ export default function PortfolioSpotlight({ project, onQuickView }: PortfolioSp
                                 fill
                                 sizes="(max-width: 1024px) 360px, 340px"
                                 className="object-cover"
-                                loading="eager"
-                                fetchPriority="high"
                             />
                         </Link>
                     )}

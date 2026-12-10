@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import Image from 'next/image';
 import { getProjectImage } from '@/app/lib/portfolioMedia';
+import ProjectPreviewImage from './ProjectPreviewImage';
 import Link from 'next/link';
 import { X, ArrowRight, ExternalLink, Layers, Cpu, Tag, Building } from 'lucide-react';
 import { PortfolioItem } from '../../types/portfolio';
@@ -56,10 +56,11 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
 
                 {/* Hero Image */}
                 <div className="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden">
-                    <Image
+                    <ProjectPreviewImage
+                        key={project.slug}
                         src={getProjectImage(project)}
                         alt={project.coverImageAlt || project.title}
-                        fill
+                        sizes="(min-width: 720px) 672px, calc(100vw - 48px)"
                         className="object-cover object-[center_35%]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />

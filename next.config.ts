@@ -6,8 +6,8 @@ const apiUrl = new URL(process.env.CMS_API_URL || process.env.NEXT_PUBLIC_API_UR
 
 const nextConfig: NextConfig = {
   images: {
-    // AVIF is ~30-50% smaller than WebP; browsers without it get WebP.
-    formats: ["image/avif", "image/webp"],
+    // WebP keeps the first request faster when the resized image is not cached yet.
+    formats: ["image/webp"],
     // Lets `next dev` optimise uploads served by the API on localhost.
     // Never enabled in production (it would expose the internal network).
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",

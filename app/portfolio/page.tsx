@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import ContentSkeleton from '../components/ui/ContentSkeleton';
 import { getAllProjects } from '../lib/cms/content';
 import { pageMetadata, PageJsonLd } from '../lib/cms/seo';
 import PortfolioView from './PortfolioView';
@@ -10,12 +12,18 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function PortfolioPage() {
+async function PortfolioContent() {
     const projects = await getAllProjects();
+    return <PortfolioView projects={projects} />;
+}
+
+export default function PortfolioPage() {
     return (
         <>
-            <PageJsonLd path="/portfolio" />
-            <PortfolioView projects={projects} />
+            <Suspense><PageJsonLd path="/portfolio" /></Suspense>
+            <Suspense fallback={<ContentSkeleton label="Loading portfolio" className="min-h-screen" />}>
+                <PortfolioContent />
+            </Suspense>
         </>
     );
 }

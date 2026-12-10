@@ -47,10 +47,11 @@ export default function Footer({ settings, services, solutions, cities, countrie
                     <div className="col-span-2 w-full lg:w-3/12 lg:pr-4 xl:pr-6">
                         <Link href="/" className="inline-flex items-center mb-6 bg-white/95 px-4 py-2.5 rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-shadow">
                             <Image
-                                src={settings.logo || '/logo.png'}
+                                src={settings.logo === '/logo.png' ? '/logo.webp' : settings.logo || '/logo.webp'}
                                 alt="TheWebHero"
                                 width={180}
                                 height={56}
+                                sizes="264px"
                                 className="object-contain h-22 w-auto"
                             />
                         </Link>

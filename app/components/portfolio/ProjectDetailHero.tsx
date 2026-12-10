@@ -110,6 +110,7 @@ export default function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
                                 src={getProjectImage(project)}
                                 alt={project.coverImageAlt || project.title}
                                 fill
+                                sizes="(min-width: 1024px) calc(42vw - 96px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                                 loading="eager"
                                 fetchPriority="high"
                                 className="object-cover object-top transition-transform duration-700 group-hover:scale-105"

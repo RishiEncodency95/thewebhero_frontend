@@ -1,4 +1,5 @@
-import React from 'react';
+import { Suspense } from 'react';
+import ContentSkeleton from '../components/ui/ContentSkeleton';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllIndustries, getIndustryCategories } from '../lib/cms/content';
@@ -20,9 +21,16 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function IndustriesHubPage() {
-    const INDUSTRY_CATEGORIES = await getIndustryCategories();
-    const allIndustries = await getAllIndustries();
+export default function IndustriesHubPage() {
+    return (
+        <Suspense fallback={<ContentSkeleton label="Loading industries" className="min-h-screen" />}>
+            <IndustriesDirectory />
+        </Suspense>
+    );
+}
+
+async function IndustriesDirectory() {
+    const [INDUSTRY_CATEGORIES, allIndustries] = await Promise.all([getIndustryCategories(), getAllIndustries()]);
     const featuredIndustries = allIndustries.filter((i) => i.featured).slice(0, 8);
 
     const industryChallengeMappings = [

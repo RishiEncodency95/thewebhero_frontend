@@ -1,4 +1,5 @@
-import React from 'react';
+import { Suspense } from 'react';
+import ContentSkeleton from '../components/ui/ContentSkeleton';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllTechnologies, getTechCategories } from '../lib/cms/content';
@@ -25,9 +26,16 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function TechnologiesHubPage() {
-    const TECH_CATEGORIES = await getTechCategories();
-    const allTech = await getAllTechnologies();
+export default function TechnologiesHubPage() {
+    return (
+        <Suspense fallback={<ContentSkeleton label="Loading technologies" className="min-h-screen" />}>
+            <TechnologiesDirectory />
+        </Suspense>
+    );
+}
+
+async function TechnologiesDirectory() {
+    const [TECH_CATEGORIES, allTech] = await Promise.all([getTechCategories(), getAllTechnologies()]);
     const featuredTech = allTech.filter((t) => t.featured).slice(0, 8);
 
     const techToServiceMappings = [

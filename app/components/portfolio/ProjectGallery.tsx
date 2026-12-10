@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
+import ProjectPreviewImage from './ProjectPreviewImage';
 import { X, ZoomIn } from 'lucide-react';
 import { ProjectGalleryItem } from '../../types/portfolio';
 
@@ -89,10 +90,10 @@ export default function ProjectGallery({ gallery, coverImage, projectTitle }: Pr
                         className="relative max-w-5xl w-full max-h-[85vh] aspect-[16/10] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-800"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <Image
+                        <ProjectPreviewImage
                             src={selectedImage.url}
                             alt={selectedImage.alt}
-                            fill
+                            sizes="(min-width: 1088px) 1024px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)"
                             className="object-contain"
                         />
                         {selectedImage.caption && (

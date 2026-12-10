@@ -1,4 +1,4 @@
-import React from 'react';
+import { Suspense } from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { BookOpen, PenLine } from 'lucide-react';
@@ -6,6 +6,7 @@ import { getBlogPosts, getSiteSettings } from '../lib/cms/content';
 import { pageMetadata, PageJsonLd } from '../lib/cms/seo';
 import ResourcesBreadcrumb from '../components/resources/ResourcesBreadcrumb';
 import BlogCard from '../components/blog/BlogCard';
+import ContentSkeleton from '../components/ui/ContentSkeleton';
 import heroFallback from '../assets/home/service/soft-dev.webp';
 import { cmsImage } from '@/app/lib/cmsImage';
 
@@ -18,14 +19,10 @@ export function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogPage() {
     const heroArt = cmsImage((await getSiteSettings()).pageImages.blog, heroFallback);
-    // Newest first.
-    const posts = [...(await getBlogPosts())].sort((a, b) =>
-        (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')
-    );
 
     return (
         <main className="min-h-screen bg-[#f8fbff]">
-            <PageJsonLd path="/blog" />
+            <Suspense><PageJsonLd path="/blog" /></Suspense>
             {/* Header */}
             <section className="relative overflow-hidden bg-gradient-to-b from-purple-50/70 via-white to-[#f8fbff] pb-8 pt-6">
                 <div
@@ -65,8 +62,7 @@ export default async function BlogPage() {
                                     alt="Developer workspace with code on screen"
                                     sizes="300px"
                                     className="h-auto w-full"
-                                    loading="eager"
-                                    fetchPriority="high"
+                                    placeholder={heroArt.blurDataURL ? 'blur' : 'empty'}
                                 />
                             </div>
 
@@ -88,27 +84,38 @@ export default async function BlogPage() {
                 </div>
             </section>
 
-            {/* Articles */}
-            <section className="w-full px-4 pb-14 lg:px-20 lg:pb-16">
-                <div className="mb-5 flex items-center justify-between gap-4">
-                    <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">Latest articles</h2>
-                    <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600">
-                        {posts.length} article{posts.length !== 1 ? 's' : ''}
-                    </span>
-                </div>
-
-                {posts.length > 0 ? (
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {posts.map((post) => (
-                            <BlogCard key={post.slug} post={post} />
-                        ))}
-                    </div>
-                ) : (
-                    <p className="rounded-[24px] border border-dashed border-slate-300 bg-white px-4 py-16 text-center text-slate-500">
-                        New articles are on the way. Check back soon.
-                    </p>
-                )}
-            </section>
+            <Suspense fallback={<ContentSkeleton label="Loading articles" className="min-h-80" />}>
+                <LatestArticles />
+            </Suspense>
         </main>
+    );
+}
+
+async function LatestArticles() {
+    const posts = [...(await getBlogPosts())].sort((a, b) =>
+        (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')
+    );
+
+    return (
+        <section className="w-full px-4 pb-14 lg:px-20 lg:pb-16">
+            <div className="mb-5 flex items-center justify-between gap-4">
+                <h2 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">Latest articles</h2>
+                <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600">
+                    {posts.length} article{posts.length !== 1 ? 's' : ''}
+                </span>
+            </div>
+
+            {posts.length > 0 ? (
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {posts.map((post) => (
+                        <BlogCard key={post.slug} post={post} />
+                    ))}
+                </div>
+            ) : (
+                <p className="rounded-[24px] border border-dashed border-slate-300 bg-white px-4 py-16 text-center text-slate-500">
+                    New articles are on the way. Check back soon.
+                </p>
+            )}
+        </section>
     );
 }

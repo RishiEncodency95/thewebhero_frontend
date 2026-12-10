@@ -2,6 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle, Globe, Smartphone, Cloud, Bot } from 'lucide-react';
+import { homeLogoImage } from '../../lib/cmsImage';
 import { splitHighlight, type HomeSections } from '../../lib/home-sections';
 
 /**
@@ -100,7 +101,7 @@ export default function HomeCta({ content, logoIcon }: { content: HomeSections['
 
                             {/* Glass disc with emblem */}
                             <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)]">
-                                <Image src={logoIcon || '/logoicon.webp'} alt="" width={840} height={840} className="h-16 w-16 object-contain" />
+                                <Image src={homeLogoImage(logoIcon)} alt="" width={64} height={64} className="h-16 w-16 object-contain" />
                             </div>
 
                             {/* Service chips */}

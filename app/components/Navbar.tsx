@@ -78,9 +78,7 @@ export default function Navbar({ nav, contact, logo }: NavbarProps) {
                                 fill
                                 sizes="(min-width: 1024px) 224px, (min-width: 640px) 192px, 176px"
                                 className="object-contain object-left"
-                                unoptimized={logoSource === headerLogo}
                                 loading="eager"
-                                fetchPriority="high"
                             />
                         </Link>
                     </div>

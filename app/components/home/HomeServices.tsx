@@ -20,17 +20,17 @@ import { splitHighlight, type HomeSections } from '../../lib/home-sections';
 import ExpandToggle from './ExpandToggle';
 
 // Import local image assets from app/assets/home/service/
-import webDevImg from '../../assets/home/service/web-dev.png';
-import appDevImg from '../../assets/home/service/app-dev.png';
-import softDevImg from '../../assets/home/service/soft-dev.png';
-import uiUxImg from '../../assets/home/service/ui-ux-des.png';
-import aiSoluImg from '../../assets/home/service/ai-solu.png';
-import ecommerceImg from '../../assets/home/service/e-commerce.png';
-import cloudDevImg from '../../assets/home/service/cloud-dev.png';
-import itSupportImg from '../../assets/home/service/it-support.png';
-import backendApiImg from '../../assets/home/service/backkend-api-dev.png';
-import seoGrowthImg from '../../assets/home/service/seo-growth.png';
-import qaTestingImg from '../../assets/home/service/qa-testing.png';
+import webDevImg from '../../assets/home/service/web-dev.webp';
+import appDevImg from '../../assets/home/service/app-dev.webp';
+import softDevImg from '../../assets/home/service/soft-dev.webp';
+import uiUxImg from '../../assets/home/service/ui-ux-des.webp';
+import aiSoluImg from '../../assets/home/service/ai-solu.webp';
+import ecommerceImg from '../../assets/home/service/e-commerce.webp';
+import cloudDevImg from '../../assets/home/service/cloud-dev.webp';
+import itSupportImg from '../../assets/home/service/it-support.webp';
+import backendApiImg from '../../assets/home/service/backkend-api-dev.webp';
+import seoGrowthImg from '../../assets/home/service/seo-growth.webp';
+import qaTestingImg from '../../assets/home/service/qa-testing.webp';
 
 
 // Icon, colour and stock image per service page; cards for other links cycle through FALLBACK.
@@ -124,6 +124,7 @@ export default function HomeServices({ content }: { content: HomeSections['servi
                                         src={service.image}
                                         alt={service.title}
                                         fill
+                                        placeholder={typeof service.image !== 'string' && service.image.blurDataURL ? 'blur' : 'empty'}
                                         sizes="(min-width: 1024px) calc(20vw - 48px), (min-width: 768px) calc(33vw - 27px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 100px)"
                                         className="object-cover opacity-70 group-hover:opacity-100 brightness-[1.02] group-hover:scale-102 transition-all duration-700"
                                     />

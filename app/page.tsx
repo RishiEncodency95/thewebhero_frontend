@@ -14,7 +14,9 @@ import HomeImpactTestimonials from "./components/home/HomeImpactTestimonials";
 import HomeArticlesFaqPartners from "./components/home/HomeArticlesFaqPartners";
 import HomeCta from "./components/home/HomeCta";
 import { CallbackSection } from "./components/leads/CallbackForm";
+import ContentSkeleton from "./components/ui/ContentSkeleton";
 import { getAllProjects, getBlogPosts, getFaqs, getHomeContent, getSiteSettings, getTestimonials } from "./lib/cms/content";
+import type { HomeSections } from "./lib/home-sections";
 import { JsonLd, pageMetadata, PageJsonLd } from "./lib/cms/seo";
 import { faqSchema } from "./lib/cms/schema";
 
@@ -26,66 +28,89 @@ export function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Home() {
-  const [content, projects, testimonials, faqs, posts, settings] = await Promise.all([
-    getHomeContent(),
-    getAllProjects(),
-    getTestimonials(),
-    getFaqs("home"),
-    getBlogPosts(),
-    getSiteSettings(),
-  ]);
+async function FeaturedProjects({ content }: { content: HomeSections['projects'] }) {
+  return <HomeProjects projects={await getAllProjects()} content={content} />;
+}
+
+async function ClientTestimonials({ why, heading }: { why: HomeSections['why']; heading: HomeSections['testimonials'] }) {
+  return <HomeImpactTestimonials testimonials={await getTestimonials()} why={why} heading={heading} />;
+}
+
+async function LatestArticlesAndFaq({ insights, faqHeading }: { insights: HomeSections['insights']; faqHeading: HomeSections['faq'] }) {
+  const [posts, faqs] = await Promise.all([getBlogPosts(), getFaqs("home")]);
   const latestPosts = [...posts].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 flex flex-col font-sans">
-      <PageJsonLd path="/" />
+    <>
       <JsonLd data={faqSchema(faqs)} />
-      {/* Below-the-fold sections skip layout until scrolled near (twh-defer-sections), and each
-          sits in its own Suspense boundary so React hydrates them in small chunks. */}
-      <main className="twh-defer-sections flex-1 w-full">
-        {/* 1. Hero Section */}
-        <HomeHero hero={content.hero} logoIcon={settings.logoIcon} />
+      <HomeArticlesFaqPartners posts={latestPosts} faqs={faqs} insights={insights} faqHeading={faqHeading} />
+    </>
+  );
+}
 
-        {/* 2. Key Stats Counter */}
-        <HomeStats stats={content.stats} />
+async function HomeSectionsContent() {
+  const [content, settings] = await Promise.all([getHomeContent(), getSiteSettings()]);
 
-        {/* 3. About Company Section */}
-        <Suspense><HomeAbout content={content.sections.about} /></Suspense>
+  return (
+    <>
+      {/* 1. Hero Section */}
+      <HomeHero hero={content.hero} logoIcon={settings.logoIcon} />
 
-        {/* 4. Core Services Grid */}
-        <Suspense><HomeServices content={content.sections.services} /></Suspense>
+      {/* 2. Key Stats Counter */}
+      <HomeStats stats={content.stats} />
 
-        {/* 5. Featured IT Support Showcase */}
-        <Suspense><HomeFeaturedService content={content.sections.featured} /></Suspense>
+      {/* 3. About Company Section */}
+      <Suspense><HomeAbout content={content.sections.about} /></Suspense>
 
-        {/* 6. Custom Solutions */}
-        <Suspense><HomeSolutions content={content.sections.solutions} /></Suspense>
+      {/* 4. Core Services Grid */}
+      <Suspense><HomeServices content={content.sections.services} /></Suspense>
 
-        {/* 7. Industries We Serve */}
-        <Suspense><HomeIndustries content={content.sections.industries} /></Suspense>
+      {/* 5. Featured IT Support Showcase */}
+      <Suspense><HomeFeaturedService content={content.sections.featured} /></Suspense>
 
-        {/* 8. Technologies We Work With */}
-        <Suspense><HomeTechnologies content={content.sections.technologies} /></Suspense>
+      {/* 6. Custom Solutions */}
+      <Suspense><HomeSolutions content={content.sections.solutions} /></Suspense>
 
-        {/* 9. Featured Projects Showcase */}
-        <Suspense><HomeProjects projects={projects} content={content.sections.projects} /></Suspense>
+      {/* 7. Industries We Serve */}
+      <Suspense><HomeIndustries content={content.sections.industries} /></Suspense>
 
-        {/* 10. Development Process Pipeline */}
-        <Suspense><HomeProcess content={content.sections.process} /></Suspense>
+      {/* 8. Technologies We Work With */}
+      <Suspense><HomeTechnologies content={content.sections.technologies} /></Suspense>
 
-        {/* 11. Business Impact & Client Testimonials */}
-        <Suspense><HomeImpactTestimonials testimonials={testimonials} why={content.sections.why} heading={content.sections.testimonials} /></Suspense>
+      {/* 9. Featured Projects Showcase */}
+      <Suspense fallback={<ContentSkeleton label="Loading featured projects" className="min-h-64" />}>
+        <FeaturedProjects content={content.sections.projects} />
+      </Suspense>
 
-        {/* 12. Latest articles & FAQ */}
-        <Suspense><HomeArticlesFaqPartners posts={latestPosts} faqs={faqs} insights={content.sections.insights} faqHeading={content.sections.faq} /></Suspense>
+      {/* 10. Development Process Pipeline */}
+      <Suspense><HomeProcess content={content.sections.process} /></Suspense>
 
-        {/* 13. Quick Free Callback Form */}
-        <Suspense><CallbackSection service="Web & App Development" heading="Get a Free Project Consultation" compact /></Suspense>
+      {/* 11. Business Impact & Client Testimonials */}
+      <Suspense fallback={<ContentSkeleton label="Loading testimonials" className="min-h-64" />}>
+        <ClientTestimonials why={content.sections.why} heading={content.sections.testimonials} />
+      </Suspense>
 
-        {/* 14. Call to Action Banner */}
-        <Suspense><HomeCta content={content.sections.cta} logoIcon={settings.logoIcon} /></Suspense>
-      </main>
-    </div>
+      {/* 12. Latest articles & FAQ */}
+      <Suspense fallback={<ContentSkeleton label="Loading articles and FAQs" className="min-h-64" />}>
+        <LatestArticlesAndFaq insights={content.sections.insights} faqHeading={content.sections.faq} />
+      </Suspense>
+
+      {/* 13. Quick Free Callback Form */}
+      <Suspense><CallbackSection service="Web & App Development" heading="Get a Free Project Consultation" compact /></Suspense>
+
+      {/* 14. Call to Action Banner */}
+      <Suspense><HomeCta content={content.sections.cta} logoIcon={settings.logoIcon} /></Suspense>
+    </>
+  );
+}
+
+export default function Home() {
+  return (
+    <main className="twh-defer-sections min-h-screen w-full bg-white font-sans text-slate-900">
+      <Suspense><PageJsonLd path="/" /></Suspense>
+      <Suspense fallback={<ContentSkeleton label="Loading homepage" className="min-h-[460px]" />}>
+        <HomeSectionsContent />
+      </Suspense>
+    </main>
   );
 }

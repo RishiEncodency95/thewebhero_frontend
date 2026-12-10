@@ -1,4 +1,5 @@
-import React from 'react';
+import { Suspense } from 'react';
+import ContentSkeleton from '../components/ui/ContentSkeleton';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllSolutions, getBusinessNeedMappings, getSolutionCategories } from '../lib/cms/content';
@@ -24,11 +25,19 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function SolutionsHubPage() {
-    const SOLUTION_CATEGORIES = await getSolutionCategories();
-    const allSolutions = await getAllSolutions();
+export default function SolutionsHubPage() {
+    return (
+        <Suspense fallback={<ContentSkeleton label="Loading solutions" className="min-h-screen" />}>
+            <SolutionsDirectory />
+        </Suspense>
+    );
+}
+
+async function SolutionsDirectory() {
+    const [SOLUTION_CATEGORIES, allSolutions, businessNeedMappings] = await Promise.all([
+        getSolutionCategories(), getAllSolutions(), getBusinessNeedMappings(),
+    ]);
     const featuredSolutions = allSolutions.filter((s) => s.featured).slice(0, 6);
-    const businessNeedMappings = await getBusinessNeedMappings();
 
     return (
         <main className="min-h-screen bg-slate-50">

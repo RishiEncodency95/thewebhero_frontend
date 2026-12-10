@@ -2,12 +2,14 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles, Smartphone, Cloud, Globe, Code2 } from 'lucide-react';
+import { homeLogoImage } from '../../lib/cmsImage';
 import type { HomeContent } from '../../lib/cms/content';
 
 /** Home hero. Text and buttons come from Admin → Home page. */
 export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']; logoIcon?: string }) {
     // First word stays plain, the rest of line 1 gets the pink gradient.
     const [firstWord, ...restWords] = hero.titleLine1.split(' ');
+    const logoSource = homeLogoImage(logoIcon);
     return (
         <section className="relative bg-gradient-to-b from-purple-50/50 via-white to-white text-slate-900 py-6 overflow-hidden">
             {/* Subtle Ambient Background Lighting */}
@@ -120,11 +122,11 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             {/* Central 3D Logo Image */}
                             <div className="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
                                 <Image
-                                    src={logoIcon || '/logoicon.png'}
+                                    src={logoSource}
                                     alt="TheWebHero 3D Logo Icon"
-                                    width={420}
-                                    height={420}
+                                    fill
                                     sizes="(min-width: 640px) 384px, 288px"
+                                    unoptimized={typeof logoSource !== 'string'}
                                     loading="eager"
                                     fetchPriority="high"
                                     className="object-contain drop-shadow-[0_20px_40px_rgba(168,85,247,0.3)] transition-transform duration-500 hover:scale-102"
