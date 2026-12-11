@@ -34,12 +34,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     const project = await getProjectBySlug(slug);
     if (!project) return { title: 'Project not found', robots: { index: false } };
 
-    const isExcludedFromSeo = Boolean(
-        project.noIndex ||
-        project.seo?.noindex ||
-        slug.startsWith('citycalls-') ||
-        slug === 'helpnow-home-cleaning-services'
-    );
+    const isExcludedFromSeo = project.noIndex || project.seo?.noindex;
 
     if (isExcludedFromSeo) {
         return {
@@ -78,12 +73,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     }
 
     const cover = getProjectImage(project);
-    const isExcludedFromSeo = Boolean(
-        project.noIndex ||
-        project.seo?.noindex ||
-        slug.startsWith('citycalls-') ||
-        slug === 'helpnow-home-cleaning-services'
-    );
+    const isExcludedFromSeo = project.noIndex || project.seo?.noindex;
 
     return (
         <main className="min-h-screen bg-white">

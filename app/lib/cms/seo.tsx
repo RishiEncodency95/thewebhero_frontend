@@ -42,6 +42,7 @@ export async function buildMetadata(input: MetadataInput, settings?: SiteSetting
     const title = seo.title?.trim() || (input.title ? site.titleTemplate.replace('%s', input.title) : site.defaultTitle);
     const description = seo.description?.trim() || input.description || site.defaultDescription;
     const url = `${SITE_URL}${input.path === '/' ? '' : input.path}`;
+    const canonical = absolute(seo.canonical?.trim()) || url;
     // Page's own image → a branded image generated for this page's title
     // (more specific than one site-wide default).
     const image = shareImage({ seo, image: input.image, title: input.title || title.split(' | ')[0], eyebrow: input.eyebrow });
@@ -55,12 +56,12 @@ export async function buildMetadata(input: MetadataInput, settings?: SiteSetting
         title: { absolute: title },
         description,
         keywords: keywords.length ? [...new Set(keywords)] : undefined,
-        alternates: { canonical: seo.canonical?.trim() || url },
+        alternates: { canonical },
         robots: { index: !seo.noindex, follow: !seo.nofollow },
         openGraph: {
             title: ogTitle,
             description: ogDescription,
-            url,
+            url: canonical,
             siteName: site.name,
             locale: 'en_IN',
             type: input.type ?? 'website',

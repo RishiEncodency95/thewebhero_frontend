@@ -4,7 +4,7 @@ import { getAllServiceSlugs } from './lib/services';
 import { getAllSolutionSlugs } from './lib/solutions';
 import { getAllIndustrySlugs } from './lib/industries';
 import { getAllTechSlugs } from './lib/technologies';
-import { getAllProjectSlugs, getIndexableProjectSlugs } from './lib/portfolio';
+import { getIndexableProjectSlugs, isExcludedProjectSlug } from './lib/portfolio';
 import { getAllResources } from './lib/resources';
 import { getJobPositions } from './lib/company';
 import { TOP_CITIES, TOP_COUNTRIES } from './lib/locationsData';
@@ -12,24 +12,16 @@ import { cmsFetch } from './lib/cms/client';
 
 type Entry = MetadataRoute.Sitemap[number];
 
-const now = new Date();
-
 const entry = (
     path: string,
     priority: number,
     changeFrequency: Entry['changeFrequency'] = 'monthly'
 ): Entry => ({
     url: `${SITE_URL}${path}`,
-    lastModified: now,
     changeFrequency,
     priority,
 });
 
-/**
- * Sitemap pehle site par tha hi nahi — 378 pages me se Google ko sirf wahi
- * milte the jo internal links se crawl ho paate. Ab sab listed hain,
- * priority ke hisaab se: paise wale pages (services/solutions) upar.
- */
 /** Built from the bundled data; used only if the CMS is unreachable. */
 function staticSitemap(): MetadataRoute.Sitemap {
     const resources = getAllResources();
@@ -83,6 +75,21 @@ interface CmsSitemapEntry {
     lastModified: string;
     priority: number;
     changefreq: Entry['changeFrequency'];
+    canonical?: string;
+}
+
+function sitemapUrl(path: string): URL | null {
+    try {
+        const url = new URL(path, SITE_URL);
+        if (url.origin !== new URL(SITE_URL).origin || url.search || url.hash) return null;
+        return url;
+    } catch {
+        return null;
+    }
+}
+
+function normalizedUrl(url: URL): string {
+    return `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
 }
 
 /**
@@ -92,14 +99,26 @@ interface CmsSitemapEntry {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const result = await cmsFetch<CmsSitemapEntry[]>('/sitemap', ['sitemap']);
     if (result.status !== 'ok') return staticSitemap();
-    const isExcluded = (path: string) =>
-        path.startsWith('/portfolio/citycalls-') || path === '/portfolio/helpnow-home-cleaning-services';
-    return result.data
-        .filter((e) => !isExcluded(e.path))
-        .map((e) => ({
-            url: `${SITE_URL}${e.path === '/' ? '' : e.path}`,
-            lastModified: new Date(e.lastModified),
+    const entries = new Map<string, Entry>();
+    for (const e of result.data) {
+        const page = sitemapUrl(e.path);
+        if (!page) continue;
+        const project = /^\/portfolio\/([^/]+)/i.exec(page.pathname);
+        if (project && isExcludedProjectSlug(project[1])) continue;
+        const url = normalizedUrl(page);
+        if (e.canonical?.trim()) {
+            const canonical = sitemapUrl(e.canonical);
+            if (!canonical || normalizedUrl(canonical) !== url) continue;
+        }
+        const lastModified = new Date(e.lastModified);
+        const existing = entries.get(url)?.lastModified;
+        if (existing instanceof Date && (Number.isNaN(lastModified.getTime()) || existing >= lastModified)) continue;
+        entries.set(url, {
+            url,
+            lastModified: Number.isNaN(lastModified.getTime()) ? undefined : lastModified,
             changeFrequency: e.changefreq,
             priority: e.priority,
-        }));
+        });
+    }
+    return [...entries.values()];
 }

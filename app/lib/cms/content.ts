@@ -164,17 +164,7 @@ export async function getIndustryCategories(): Promise<IndustryCategoryGroup[]> 
 
 // ── Portfolio ──────────────────────────────────────────────────────────────
 
-const EXCLUDED_PROJECT_SLUGS = new Set([
-    'citycalls-multi-service-platform',
-    'helpnow-home-cleaning-services',
-    'citycalls-salon-beauty-booking',
-    'citycalls-admin-dashboard',
-    'citycalls-customer-mobile-app',
-    'citycalls-vendor-partner-app',
-]);
-
-export const isExcludedProjectSlug = (slug: string) =>
-    EXCLUDED_PROJECT_SLUGS.has(slug) || slug.startsWith('citycalls-') || slug.startsWith('helpnow-');
+const { isExcludedProjectSlug } = staticPortfolio;
 
 function adaptProject(d: Doc): WithSeo<PortfolioItem> {
     const p = adapt<PortfolioItem>(d, ['platforms', 'services', 'technologies', 'solutions', 'industries', 'features', 'gallery', 'process', 'integrations']);

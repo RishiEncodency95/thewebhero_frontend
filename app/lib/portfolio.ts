@@ -1,6 +1,8 @@
 import { PortfolioItem, PortfolioFilterState } from '../types/portfolio';
 import { archivedCitycallsProjects } from './portfolioCitycallsBackup';
 
+export const isExcludedProjectSlug = (slug: string) => /^(?:citycalls|helpnow)(?:-|$)/i.test(slug);
+
 const citycallsProjects: PortfolioItem[] = archivedCitycallsProjects.map((p) => ({
     ...p,
     status: 'active',
@@ -111,7 +113,7 @@ export function getAllProjectSlugs(): string[] {
 
 export function getIndexableProjectSlugs(): string[] {
     return portfolioProjects
-        .filter((project) => project.status === 'active' && !project.noIndex)
+        .filter((project) => project.status === 'active' && !project.noIndex && !isExcludedProjectSlug(project.slug))
         .map((project) => project.slug);
 }
 
