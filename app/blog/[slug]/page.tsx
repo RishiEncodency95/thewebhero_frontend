@@ -122,7 +122,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                                 {article.category && (
                                     <Link
                                         href="/blog"
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-purple-700 shadow-sm transition-colors hover:bg-purple-50"
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-3 py-1 text-[12px] font-semibold uppercase tracking-wider text-purple-700 shadow-sm transition-colors hover:bg-purple-50"
                                     >
                                         <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-600" />
                                         {article.category}
@@ -237,7 +237,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                             <nav aria-label="More articles" className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {older ? (
                                     <Link href={`/blog/${older.slug}`} className={`group px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-purple-200 ${card}`}>
-                                        <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-slate-500">
+                                        <span className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-slate-500">
                                             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" /> Previous article
                                         </span>
                                         <span className="mt-1 line-clamp-2 block text-[15px] font-semibold leading-snug text-slate-900 group-hover:text-purple-700">{older.title}</span>
@@ -247,7 +247,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                                 )}
                                 {newer && (
                                     <Link href={`/blog/${newer.slug}`} className={`group px-4 py-3 text-right transition-all hover:-translate-y-0.5 hover:border-purple-200 ${card}`}>
-                                        <span className="flex items-center justify-end gap-1.5 text-[12px] font-bold uppercase tracking-wider text-slate-500">
+                                        <span className="flex items-center justify-end gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-slate-500">
                                             Next article <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                                         </span>
                                         <span className="mt-1 line-clamp-2 block text-[15px] font-semibold leading-snug text-slate-900 group-hover:text-purple-700">{newer.title}</span>
@@ -269,13 +269,13 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
                         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1b1145] via-[#24135c] to-[#3a1670] p-5 text-white">
                             <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-pink-500/30 blur-3xl" aria-hidden="true" />
-                            <p className="relative text-[17px] font-bold leading-snug">Planning a project like this?</p>
+                            <p className="relative text-[17px] font-semibold leading-snug">Planning a project like this?</p>
                             <p className="relative mt-1.5 text-[13px] leading-relaxed text-purple-100/80">
                                 Get a free consultation and estimate from the engineers who wrote this guide.
                             </p>
                             <Link
                                 href="/get-a-quote"
-                                className="relative mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[13.5px] font-bold text-slate-900 transition-transform hover:-translate-y-0.5"
+                                className="relative mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-[13.5px] font-semibold text-slate-900 transition-transform hover:-translate-y-0.5"
                             >
                                 Get a free quote <ArrowRight className="h-4 w-4" />
                             </Link>
@@ -283,7 +283,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
                         {relatedArticles.length > 0 && (
                             <div className={`p-4 ${card}`}>
-                                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                                <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                                     <BookOpen className="h-3.5 w-3.5" /> Popular reads
                                 </p>
                                 <ul className="space-y-2.5">
@@ -329,7 +329,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
                         <div className="relative flex flex-col items-center gap-5 text-center lg:flex-row lg:justify-between lg:text-left">
                             <div>
-                                <h2 className="text-xl font-bold tracking-tight [text-shadow:0_2px_8px_rgba(30,12,80,0.35)] sm:text-[26px] sm:leading-tight">
+                                <h2 className="text-xl font-semibold tracking-tight [text-shadow:0_2px_8px_rgba(30,12,80,0.35)] sm:text-[26px] sm:leading-tight">
                                     Have an idea? Let&apos;s build it the right way.
                                 </h2>
                                 <p className="mt-1.5 text-[14.5px] text-white/85">
@@ -339,7 +339,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                             <div className="flex shrink-0 flex-wrap justify-center gap-3">
                                 <Link
                                     href="/get-a-quote"
-                                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-2.5 text-[14px] font-bold text-slate-900 shadow-[0_4px_0_#c7d2fe,0_10px_20px_-6px_rgba(0,0,0,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_0_#c7d2fe,0_14px_24px_-6px_rgba(0,0,0,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#c7d2fe]"
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-slate-900 shadow-[0_4px_0_#c7d2fe,0_10px_20px_-6px_rgba(0,0,0,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_0_#c7d2fe,0_14px_24px_-6px_rgba(0,0,0,0.4)] active:translate-y-1 active:shadow-[0_1px_0_#c7d2fe]"
                                 >
                                     Get a free quote <ArrowRight className="h-4 w-4" />
                                 </Link>
@@ -355,7 +355,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 </div>
             </section>
 
-            
+
         </main>
     );
 }

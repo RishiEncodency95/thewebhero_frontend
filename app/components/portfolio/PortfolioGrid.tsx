@@ -19,7 +19,7 @@ export default function PortfolioGrid({ projects, onQuickView, onResetFilters }:
                 <div className="mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-50 to-blue-50 text-purple-600">
                     <FolderSearch className="h-8 w-8" />
                 </div>
-                <h3 className="mb-2 text-xl font-bold text-slate-900">No projects match those filters</h3>
+                <h3 className="mb-2 text-xl font-semibold text-slate-900">No projects match those filters</h3>
                 <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-slate-600">
                     Try removing a filter or searching for a different keyword — or tell us what you want to build.
                 </p>

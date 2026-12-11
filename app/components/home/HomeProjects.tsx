@@ -44,7 +44,7 @@ function ProjectCard({ project }: { project: PortfolioItem }) {
             <div className="relative z-10 flex w-full items-stretch">
                 {/* Left 50% — text */}
                 <div className="flex w-1/2 flex-col p-3 sm:p-5">
-                    <h3 className="text-[18px] font-bold leading-snug tracking-[-0.01em] text-[#07112f]">
+                    <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] text-[#07112f]">
                         {project.noIndex ? (
                             <span>{project.title}</span>
                         ) : (
@@ -101,48 +101,48 @@ export default function HomeProjects({ projects, content }: { projects: Portfoli
 
             <div className="relative w-full px-4 sm:px-7 lg:px-20">
                 {/* ================= HEADER ================= */}
-               
+
                 <HomeProjectsGrid
                     viewAllLabel={content.buttonLabel || 'View All Projects'}
                     intro={
                         <>
-                    <div className="max-w-3xl">
-                        {/* Gradient-bordered category pill */}
-                        <div className="inline-flex items-center justify-center p-[1.5px] rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 mb-3 shadow-sm">
-                            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-xs font-semibold tracking-wider uppercase">
-                                <Layers className="w-3.5 h-3.5" />
-                                <span>{content.eyebrow}</span>
+                            <div className="max-w-3xl">
+                                {/* Gradient-bordered category pill */}
+                                <div className="inline-flex items-center justify-center p-[1.5px] rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 mb-3 shadow-sm">
+                                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-xs font-semibold tracking-wider uppercase">
+                                        <Layers className="w-3.5 h-3.5" />
+                                        <span>{content.eyebrow}</span>
+                                    </div>
+                                </div>
+
+                                <h2 className="text-lg lg:text-3xl font-semibold tracking-tight text-slate-900 leading-tight">
+                                    {splitHighlight(content.title).map((part, i) =>
+                                        part.hl ? (
+                                            <span key={i} className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+                                                {part.text}
+                                            </span>
+                                        ) : (
+                                            part.text
+                                        ),
+                                    )}
+                                </h2>
+
+                                <p className="text-slate-600 text-sm sm:text-base lg:text-[16px] mt-2 max-w-2xl font-normal leading-relaxed">
+                                    {content.description}
+                                </p>
                             </div>
-                        </div>
 
-                        <h2 className="text-lg lg:text-3xl font-semibold tracking-tight text-slate-900 leading-tight">
-                            {splitHighlight(content.title).map((part, i) =>
-                                part.hl ? (
-                                    <span key={i} className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
-                                        {part.text}
-                                    </span>
-                                ) : (
-                                    part.text
-                                ),
-                            )}
-                        </h2>
-
-                        <p className="text-slate-600 text-sm sm:text-base lg:text-[16px] mt-2 max-w-2xl font-normal leading-relaxed">
-                            {content.description}
-                        </p>
-                    </div>
-
-                    {/* Handwritten text decoration */}
-                    <div className="hidden lg:flex flex-col items-center absolute right-[350px] top-4 -rotate-6 transform pointer-events-none select-none">
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide">Ideas</span>
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide -mt-2">Develop</span>
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide -mt-2 relative">
-                            Real Solutions
-                            <svg className="absolute -bottom-2 left-0 w-full h-2 text-[#1D61FF]" viewBox="0 0 60 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 5.5C15 2 35 1.5 59 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                            </svg>
-                        </span>
-                    </div>
+                            {/* Handwritten text decoration */}
+                            <div className="hidden lg:flex flex-col items-center absolute right-[350px] top-4 -rotate-6 transform pointer-events-none select-none">
+                                <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide">Ideas</span>
+                                <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide -mt-2">Develop</span>
+                                <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide -mt-2 relative">
+                                    Real Solutions
+                                    <svg className="absolute -bottom-2 left-0 w-full h-2 text-[#1D61FF]" viewBox="0 0 60 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 5.5C15 2 35 1.5 59 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                                    </svg>
+                                </span>
+                            </div>
                         </>
                     }
                     cards={projects.map((project) => (
@@ -157,11 +157,11 @@ export default function HomeProjects({ projects, content }: { projects: Portfoli
 
                     <div className="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_auto_auto] lg:items-center">
                         <div>
-                            <p className="mb-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#1769FF]">
+                            <p className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#1769FF]">
                                 LET&apos;S WORK TOGETHER
                             </p>
 
-                            <h3 className="text-[18px] font-bold tracking-[-0.02em] text-[#07112f] sm:text-[20px]">
+                            <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-[#07112f] sm:text-[20px]">
                                 Let&apos;s Build Something Amazing{' '}
                                 <span className="text-[#1769FF]">Together</span>
                             </h3>

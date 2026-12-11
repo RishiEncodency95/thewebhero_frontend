@@ -15,7 +15,7 @@ export default function TechnologyCategory({ category }: TechnologyCategoryProps
         <div id={category.slug} className="scroll-mt-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-4 mb-5 sm:mb-8 gap-3 sm:gap-4">
                 <div>
-                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2">
                         <Cpu className="h-3.5 w-3.5" />
                         <span>Technology Stack</span>
                     </div>
@@ -29,7 +29,7 @@ export default function TechnologyCategory({ category }: TechnologyCategoryProps
 
                 <Link
                     href={`/technologies/${category.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 shrink-0"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 shrink-0"
                 >
                     <span>Explore All {category.name}</span>
                     <ArrowRight className="h-4 w-4" />

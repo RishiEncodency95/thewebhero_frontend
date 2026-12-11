@@ -34,7 +34,7 @@ export default function AwardsPage() {
                         <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
                             <AwardIcon className="w-7 h-7" />
                         </div>
-                        <h3 className="text-xl font-bold text-slate-900">
+                        <h3 className="text-xl font-semibold text-slate-900">
                             Verified Award Disclosures
                         </h3>
                         <p className="text-slate-600 text-sm leading-relaxed">
@@ -45,7 +45,7 @@ export default function AwardsPage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {awardList.map((a) => (
                             <div key={a.id} className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                                <h4 className="font-bold text-slate-900">{a.name}</h4>
+                                <h4 className="font-semibold text-slate-900">{a.name}</h4>
                                 <p className="text-xs text-slate-500">{a.organization} • {a.year}</p>
                                 <p className="text-xs text-slate-600 mt-2">{a.description}</p>
                             </div>

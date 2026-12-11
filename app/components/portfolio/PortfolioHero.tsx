@@ -115,7 +115,7 @@ export default function PortfolioHero({ projects }: { projects: PortfolioItem[] 
                                 <CircleCheck className="h-4.5 w-4.5" />
                             </span>
                             <span className="text-left">
-                                <span className="block text-[13px] font-bold text-slate-900">Live in production</span>
+                                <span className="block text-[13px] font-semibold text-slate-900">Live in production</span>
                                 <span className="block text-[11px] font-medium text-slate-500">Visit the real products</span>
                             </span>
                         </div>
@@ -124,7 +124,7 @@ export default function PortfolioHero({ projects }: { projects: PortfolioItem[] 
                                 <Rocket className="h-4.5 w-4.5" />
                             </span>
                             <span className="text-left">
-                                <span className="block text-[13px] font-bold text-slate-900">Web + Mobile</span>
+                                <span className="block text-[13px] font-semibold text-slate-900">Web + Mobile</span>
                                 <span className="block text-[11px] font-medium text-slate-500">React · Node · Flutter</span>
                             </span>
                         </div>

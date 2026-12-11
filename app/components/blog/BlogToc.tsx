@@ -33,7 +33,7 @@ export default function BlogToc({ items }: { items?: TableOfContentsItem[] }) {
 
     return (
         <nav aria-label="Table of contents">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">On this page</p>
             <ul className="space-y-0.5 border-l border-slate-200">
                 {items.map((item) => {
                     const isActive = item.id === active;
@@ -44,11 +44,10 @@ export default function BlogToc({ items }: { items?: TableOfContentsItem[] }) {
                                 onClick={() => setActive(item.id)}
                                 aria-current={isActive ? 'location' : undefined}
                                 style={{ paddingLeft: `${12 + (item.level - 2) * 12}px` }}
-                                className={`-ml-px block border-l-2 py-1 pr-2 text-[13px] leading-snug transition-colors ${
-                                    isActive
+                                className={`-ml-px block border-l-2 py-1 pr-2 text-[13px] leading-snug transition-colors ${isActive
                                         ? 'border-purple-600 font-semibold text-purple-700'
                                         : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-900'
-                                }`}
+                                    }`}
                             >
                                 {item.title}
                             </a>

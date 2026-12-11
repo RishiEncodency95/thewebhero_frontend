@@ -33,7 +33,7 @@ export function MenuColumn({
                 <span className={`flex h-8 w-8 items-center justify-center rounded-lg ring-1 ${TONES[tone]}`}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-slate-500">{title}</span>
+                <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-500">{title}</span>
             </div>
 
             <ul className="space-y-0.5">
@@ -75,8 +75,8 @@ export function MenuFeature({
         <div className="relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 p-5 ring-1 ring-purple-100/80">
             <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-pink-300/30 blur-2xl" />
             <div className="relative flex h-full flex-col">
-                <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-purple-600">{eyebrow}</span>
-                <p className="mt-1.5 text-[17px] font-bold leading-snug text-slate-900">{title}</p>
+                <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-purple-600">{eyebrow}</span>
+                <p className="mt-1.5 text-[17px] font-semibold leading-snug text-slate-900">{title}</p>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">{text}</p>
                 <div className="mt-auto space-y-2 pt-4">{children}</div>
             </div>

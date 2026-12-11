@@ -46,7 +46,7 @@ export default function HomeCta({ content, logoIcon }: { content: HomeSections['
                     <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-6 py-2 sm:px-10 lg:grid-cols-[1.4fr_1fr] lg:px-14 lg:py-6">
                         {/* Copy */}
                         <div>
-                            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md">
+                            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md">
                                 <span className="h-1.5 w-1.5 rounded-full bg-[#ffa04d] shadow-[0_0_10px_2px_rgba(255,160,77,0.8)]" />
                                 {content.eyebrow}
                             </p>
@@ -72,7 +72,7 @@ export default function HomeCta({ content, logoIcon }: { content: HomeSections['
                                 {/* Arrow disc sits flush in the pill's right end */}
                                 <Link
                                     href={content.buttonHref || '/get-a-quote'}
-                                    className="group inline-flex h-9 items-center gap-2.5 rounded-full bg-white pl-4 pr-1 text-[13px] font-bold text-[#5b1aa8] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] ring-1 ring-white/60 transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.6)]"
+                                    className="group inline-flex h-9 items-center gap-2.5 rounded-full bg-white pl-4 pr-1 text-[13px] font-semibold text-[#5b1aa8] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] ring-1 ring-white/60 transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.6)]"
                                 >
                                     {content.buttonLabel || 'Start a Project'}
                                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#7b24c6] to-[#e71a78] text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-rotate-45">
@@ -81,13 +81,13 @@ export default function HomeCta({ content, logoIcon }: { content: HomeSections['
                                 </Link>
 
                                 {content.secondaryLabel && (
-                                <Link
-                                    href={content.secondaryHref || '/contact'}
-                                    className="group inline-flex h-9 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20"
-                                >
-                                    <MessageCircle className="h-3.5 w-3.5 transition-transform group-hover:scale-110" aria-hidden="true" />
-                                    {content.secondaryLabel}
-                                </Link>
+                                    <Link
+                                        href={content.secondaryHref || '/contact'}
+                                        className="group inline-flex h-9 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20"
+                                    >
+                                        <MessageCircle className="h-3.5 w-3.5 transition-transform group-hover:scale-110" aria-hidden="true" />
+                                        {content.secondaryLabel}
+                                    </Link>
                                 )}
                             </div>
 

@@ -18,7 +18,7 @@ export default function CompanySectionHeader({ eyebrow, title, highlight, descri
     return (
         <div className={`mb-8 flex flex-col gap-4 sm:mb-10 ${center ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between'}`}>
             <div className={center ? 'max-w-2xl' : 'max-w-3xl'}>
-                <p className="text-xs font-bold uppercase tracking-wider text-purple-600">{eyebrow}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">{eyebrow}</p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]">
                     {title}
                     {highlight && (

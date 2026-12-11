@@ -33,7 +33,7 @@ export default function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
                     <div className="lg:col-span-7 space-y-6">
                         {/* Category & Industry Badges */}
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold tracking-wide uppercase">
+                            <span className="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold tracking-wide uppercase">
                                 {project.projectType}
                             </span>
                             <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
@@ -65,16 +65,16 @@ export default function ProjectDetailHero({ project }: ProjectDetailHeroProps) {
                         {/* Metadata Pills */}
                         <div className="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700/80">
-                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Industry</span>
-                                <span className="text-xs font-bold text-slate-200 mt-0.5 block truncate">{project.industry}</span>
+                                <span className="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Industry</span>
+                                <span className="text-xs font-semibold text-slate-200 mt-0.5 block truncate">{project.industry}</span>
                             </div>
                             <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700/80">
-                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Project Type</span>
-                                <span className="text-xs font-bold text-slate-200 mt-0.5 block truncate">{project.projectType}</span>
+                                <span className="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Project Type</span>
+                                <span className="text-xs font-semibold text-slate-200 mt-0.5 block truncate">{project.projectType}</span>
                             </div>
                             <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700/80">
-                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Platforms</span>
-                                <span className="text-xs font-bold text-slate-200 mt-0.5 block truncate">{project.platforms.join(', ')}</span>
+                                <span className="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Platforms</span>
+                                <span className="text-xs font-semibold text-slate-200 mt-0.5 block truncate">{project.platforms.join(', ')}</span>
                             </div>
                         </div>
 

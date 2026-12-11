@@ -66,7 +66,7 @@ export default function BlogListingPage() {
             <section className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {featuredPost && filters.searchQuery === '' && (
                     <div className="mb-12">
-                        <h2 className="text-xs font-bold text-[#1769FF] uppercase tracking-wider mb-4">
+                        <h2 className="text-xs font-semibold text-[#1769FF] uppercase tracking-wider mb-4">
                             Latest Blog Article
                         </h2>
                         <ResourceCard resource={featuredPost} variant="featured" />
@@ -74,7 +74,7 @@ export default function BlogListingPage() {
                 )}
 
                 <div>
-                    <h2 className="text-xl font-bold text-slate-900 mb-6">
+                    <h2 className="text-xl font-semibold text-slate-900 mb-6">
                         All Articles
                     </h2>
                     <ResourceGrid resources={filters.searchQuery !== '' ? blogPosts : regularPosts} />

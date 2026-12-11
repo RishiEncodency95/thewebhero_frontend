@@ -72,7 +72,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
 
                     <div className="mt-6 space-y-4">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                            <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
                                 {guide.category}
                             </span>
                             {guide.difficulty && (
@@ -127,7 +127,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                             <p>{guide.description}</p>
 
                             <div className="p-6 rounded-2xl bg-indigo-50/60 border border-indigo-100 my-6">
-                                <h3 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                                <h3 className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2">
                                     <ShieldCheck className="w-5 h-5 text-indigo-600" />
                                     <span>Executive Scoping Summary</span>
                                 </h3>
@@ -141,7 +141,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
 
                         {guide.services && guide.services.length > 0 && (
                             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-                                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
                                     <Layers className="w-4 h-4 text-indigo-600" />
                                     <span>Related Engineering Services</span>
                                 </h3>
@@ -150,7 +150,7 @@ export default async function GuideDetailPage({ params }: GuideDetailPageProps) 
                                         <Link
                                             key={s.slug}
                                             href={`/services/${s.slug}`}
-                                            className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:text-indigo-600 transition-colors shadow-sm"
+                                            className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 hover:text-indigo-600 transition-colors shadow-sm"
                                         >
                                             {s.title} →
                                         </Link>

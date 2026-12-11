@@ -14,7 +14,7 @@ export default function ProjectTechnologyStack({ technologies }: ProjectTechnolo
         <section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-100">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="max-w-3xl mb-10">
-                    <span className="text-xs font-bold text-[#1559d6] uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-semibold text-[#1559d6] uppercase tracking-wider block mb-2">
                         TECHNOLOGY STACK
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -35,7 +35,7 @@ export default function ProjectTechnologyStack({ technologies }: ProjectTechnolo
                                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1769FF] group-hover:bg-[#1769FF] group-hover:text-white transition-colors flex items-center justify-center mb-2.5">
                                     <Cpu className="w-5 h-5" />
                                 </div>
-                                <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#1769FF] transition-colors">
+                                <span className="text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-[#1769FF] transition-colors">
                                     {tech.name}
                                 </span>
                                 {tech.category && (

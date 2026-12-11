@@ -59,7 +59,7 @@ export default function CategoryMegaMenu({
                 {/* ---------- Left rail: categories ---------- */}
                 <div className="col-span-4 border-r border-slate-100 bg-slate-50/70 p-4 xl:col-span-3">
                     <div className="mb-2 flex items-center justify-between px-2">
-                        <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                        <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                             {railLabel}
                         </span>
                         <span className="rounded-full bg-white px-2 py-0.5 text-[12px] font-semibold text-purple-600 ring-1 ring-purple-100">
@@ -114,7 +114,7 @@ export default function CategoryMegaMenu({
                                 <ActiveIcon className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <div className="min-w-0">
-                                <p className="text-[18px] font-bold leading-tight text-slate-900">
+                                <p className="text-[18px] font-semibold leading-tight text-slate-900">
                                     <Link href={`${basePath}/${active.slug}`} onClick={onClose} className="hover:text-purple-700">
                                         {active.name}
                                     </Link>

@@ -126,7 +126,7 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                             />
 
                             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07132B]/50 via-[#07132B]/30 to-[#07132B]/10" />
-                            <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/20 px-2.5 py-1 text-[10px] font-bold tracking-widest text-blue-200 backdrop-blur-xs sm:left-5 sm:top-5 sm:text-[11px]">
+                            <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/20 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-blue-200 backdrop-blur-xs sm:left-5 sm:top-5 sm:text-[11px]">
                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" aria-hidden="true" />
                                 <span>LESS DOWNTIME</span>
                             </div>
@@ -193,15 +193,15 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                         {/* CTA Action Buttons */}
                         <div className="flex items-center gap-3 pt-1">
                             {content.buttonLabel && (
-                            <Link
-                                href={content.buttonHref || '/services/managed-it-support'}
-                                aria-label={content.buttonLabel}
-                                title={`${content.buttonLabel} - ${plainTitle(content.title)}`}
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-500/25 transition-all duration-200 group hover:shadow-lg hover:shadow-blue-500/30"
-                            >
-                                <span>{content.buttonLabel}</span>
-                                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                            </Link>
+                                <Link
+                                    href={content.buttonHref || '/services/managed-it-support'}
+                                    aria-label={content.buttonLabel}
+                                    title={`${content.buttonLabel} - ${plainTitle(content.title)}`}
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-xs sm:text-sm shadow-md shadow-blue-500/25 transition-all duration-200 group hover:shadow-lg hover:shadow-blue-500/30"
+                                >
+                                    <span>{content.buttonLabel}</span>
+                                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                </Link>
                             )}
 
                             {/* <Link
@@ -243,7 +243,7 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                                 <h3 className="text-4xl sm:text-5xl font-semibold text-[#0F172A] tracking-tight mb-0.5">
                                     24/7
                                 </h3>
-                                <h4 className="text-base font-bold text-[#2563EB] mb-2">
+                                <h4 className="text-base font-semibold text-[#2563EB] mb-2">
                                     Enterprise IT Support
                                 </h4>
 
@@ -255,15 +255,15 @@ export default function HomeFeaturedService({ content }: { content: HomeSections
                                 {/* Key Highlights Box inside Card */}
                                 <div className="space-y-2 text-left bg-white/90 backdrop-blur-xs p-3 rounded-xl border border-blue-100/90 shadow-2xs">
                                     <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
-                                        <div className="w-4 h-4 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 text-[10px] font-bold">✓</div>
+                                        <div className="w-4 h-4 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 text-[10px] font-semibold">✓</div>
                                         <span>&lt; 15 Min Average Response</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
-                                        <div className="w-4 h-4 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 text-[10px] font-bold">✓</div>
+                                        <div className="w-4 h-4 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 text-[10px] font-semibold">✓</div>
                                         <span>99.99% Uptime Guarantee</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
-                                        <div className="w-4 h-4 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 text-[10px] font-bold">✓</div>
+                                        <div className="w-4 h-4 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 text-[10px] font-semibold">✓</div>
                                         <span>Dedicated Certified Team</span>
                                     </div>
                                 </div>

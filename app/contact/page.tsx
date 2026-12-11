@@ -71,7 +71,7 @@ export default async function ContactPage() {
                     </nav>
 
                     <div className="mt-5 max-w-3xl">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-purple-700 shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-white px-3 py-1 text-[12px] font-semibold uppercase tracking-wider text-purple-700 shadow-sm">
                             <MessageSquare className="h-3.5 w-3.5" /> Contact us
                         </span>
                         <h1 className="mt-4 text-[32px] font-extrabold leading-[1.1] tracking-tight text-slate-950 sm:text-[42px] lg:text-[48px]">
@@ -96,8 +96,8 @@ export default async function ContactPage() {
                                         <Icon className="h-5 w-5" />
                                     </span>
                                     <span className="min-w-0 sm:flex-1">
-                                        <span className="block text-[13px] font-bold text-slate-800 sm:text-[12px] sm:font-semibold sm:uppercase sm:tracking-wider sm:text-slate-500">{label}</span>
-                                        <span className="hidden truncate text-[15px] font-bold text-slate-900 sm:block">{value}</span>
+                                        <span className="block text-[13px] font-semibold text-slate-800 sm:text-[12px] sm:font-semibold sm:uppercase sm:tracking-wider sm:text-slate-500">{label}</span>
+                                        <span className="hidden truncate text-[15px] font-semibold text-slate-900 sm:block">{value}</span>
                                     </span>
                                     <ArrowRight className="hidden h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-purple-600 sm:block" />
                                 </a>
@@ -116,7 +116,7 @@ export default async function ContactPage() {
 
                     <aside className="space-y-5 lg:col-span-5">
                         <div className={`p-5 sm:p-6 ${card}`}>
-                            <h2 className="text-lg font-bold text-slate-900">Contact details</h2>
+                            <h2 className="text-lg font-semibold text-slate-900">Contact details</h2>
                             <ul className="mt-4 space-y-4 text-[14.5px]">
                                 {contact.hours && (
                                     <li className="flex gap-3">
@@ -164,11 +164,11 @@ export default async function ContactPage() {
 
                         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1b1145] via-[#24135c] to-[#3a1670] p-5 text-white sm:p-6">
                             <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-pink-500/30 blur-3xl" aria-hidden="true" />
-                            <h2 className="relative text-lg font-bold">What happens next</h2>
+                            <h2 className="relative text-lg font-semibold">What happens next</h2>
                             <ol className="relative mt-4 space-y-4">
                                 {NEXT_STEPS.map((step, i) => (
                                     <li key={step.title} className="flex gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-[13px] font-bold ring-1 ring-white/25">{i + 1}</span>
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-[13px] font-semibold ring-1 ring-white/25">{i + 1}</span>
                                         <span>
                                             <span className="block text-[15px] font-semibold">{step.title}</span>
                                             <span className="text-[13.5px] text-purple-100/80">{step.text}</span>
@@ -178,7 +178,7 @@ export default async function ContactPage() {
                             </ol>
                             <Link
                                 href="/get-a-quote"
-                                className="relative mt-5 flex h-11 items-center justify-center gap-1.5 rounded-xl bg-white text-[14px] font-bold text-slate-900 transition-transform hover:-translate-y-0.5"
+                                className="relative mt-5 flex h-11 items-center justify-center gap-1.5 rounded-xl bg-white text-[14px] font-semibold text-slate-900 transition-transform hover:-translate-y-0.5"
                             >
                                 Need a detailed estimate? Get a quote <ArrowRight className="h-4 w-4" />
                             </Link>
@@ -190,7 +190,7 @@ export default async function ContactPage() {
             {/* ── FAQs (shown when added in Admin → FAQs for the Contact page) ── */}
             {faqs.length > 0 && (
                 <section className="mx-auto max-w-3xl px-4 pb-6 sm:px-6 lg:pb-6">
-                    <h2 className="text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Frequently asked questions</h2>
+                    <h2 className="text-center text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">Frequently asked questions</h2>
                     <div className="mt-6 space-y-3">
                         {faqs.map((faq) => (
                             <details key={faq.question} className={`group px-5 py-4 ${card}`}>
@@ -211,7 +211,7 @@ export default async function ContactPage() {
                     <div className={`overflow-hidden ${card}`}>
                         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                             <div className="min-w-0">
-                                <h2 className="text-lg font-bold text-slate-900">Visit our office</h2>
+                                <h2 className="text-lg font-semibold text-slate-900">Visit our office</h2>
                                 <p className="truncate text-[14px] text-slate-500">{address}</p>
                             </div>
                             {directions && (

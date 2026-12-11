@@ -108,7 +108,7 @@ export default function ResourceCard({ resource, variant = 'standard' }: Resourc
 
                     <Link
                         href={detailHref}
-                        className="inline-flex items-center gap-2 font-bold text-sm text-[#1769FF] hover:text-blue-700 mt-auto"
+                        className="inline-flex items-center gap-2 font-semibold text-sm text-[#1769FF] hover:text-blue-700 mt-auto"
                     >
                         <span>Read Featured {resource.type}</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -136,11 +136,11 @@ export default function ResourceCard({ resource, variant = 'standard' }: Resourc
                     )}
                 </div>
                 <div className="flex-1 min-w-0">
-                    <span className="text-[10px] font-bold text-[#1769FF] uppercase tracking-wider block mb-1">
+                    <span className="text-[10px] font-semibold text-[#1769FF] uppercase tracking-wider block mb-1">
                         {resource.type} • {resource.category}
                     </span>
                     <Link href={detailHref} className="group-hover:text-[#1769FF] transition-colors">
-                        <h4 className="text-sm font-bold text-slate-900 truncate">
+                        <h4 className="text-sm font-semibold text-slate-900 truncate">
                             {resource.title}
                         </h4>
                     </Link>
@@ -216,7 +216,7 @@ export default function ResourceCard({ resource, variant = 'standard' }: Resourc
                 <div className="pt-4 border-t border-slate-100 mt-auto flex items-center justify-between">
                     <Link
                         href={detailHref}
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1769FF] hover:text-blue-700"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1769FF] hover:text-blue-700"
                     >
                         <span>Read More</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

@@ -17,7 +17,7 @@ export default function TechnologyProcess({
         <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-3">
                         <Workflow className="h-3.5 w-3.5" />
                         <span>Development Workflow</span>
                     </div>
@@ -36,12 +36,12 @@ export default function TechnologyProcess({
                                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 font-black text-white text-base">
                                     0{step.step}
                                 </span>
-                                <span className="text-xs font-bold uppercase text-slate-400">
+                                <span className="text-xs font-semibold uppercase text-slate-400">
                                     Phase {step.step}
                                 </span>
                             </div>
 
-                            <h3 className="text-lg font-bold text-slate-900 mb-2">
+                            <h3 className="text-lg font-semibold text-slate-900 mb-2">
                                 {step.title}
                             </h3>
 

@@ -115,11 +115,11 @@ export default async function LocationSlugPage({ params }: PageProps) {
     const highlights = location.highlights?.length
         ? location.highlights
         : [
-              { title: 'Tailored Strategies', description: `Aligned with ${locName}'s target market dynamics.` },
-              { title: 'Agile Development', description: 'Transparent updates and daily sprint communication.' },
-              { title: 'Enterprise Security', description: 'High performance, scalability & clean code.' },
-              { title: '24/7 Dedicated Support', description: 'Continuous hosting, updates & maintenance.' },
-          ];
+            { title: 'Tailored Strategies', description: `Aligned with ${locName}'s target market dynamics.` },
+            { title: 'Agile Development', description: 'Transparent updates and daily sprint communication.' },
+            { title: 'Enterprise Security', description: 'High performance, scalability & clean code.' },
+            { title: '24/7 Dedicated Support', description: 'Continuous hosting, updates & maintenance.' },
+        ];
     const jsonLd = [
         {
             '@context': 'https://schema.org',
@@ -157,7 +157,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
                         Serving Businesses in {locName}
                     </div>
 
-                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-3 leading-tight">
+                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight mb-3 leading-tight">
                         Leading Web & Software Development Services in{' '}
                         <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600">
                             {locName}
@@ -190,7 +190,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
             {/* Services Section */}
             <section className="w-full py-16 px-4 sm:px-6 lg:px-20">
                 <div className="text-center mb-12">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold uppercase tracking-wider mb-3">
                         <Sparkles size={14} />
                         Our Local Expertise
                     </div>
@@ -215,14 +215,14 @@ export default async function LocationSlugPage({ params }: PageProps) {
                                     <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-100 to-blue-50 border border-purple-200/60 flex items-center justify-center text-purple-600 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all mb-5">
                                         <IconComp size={22} />
                                     </div>
-                                    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-purple-600 transition-colors">
+                                    <h3 className="text-xl font-semibold text-slate-900 mb-3 group-hover:text-purple-600 transition-colors">
                                         {srv.title}
                                     </h3>
                                     <p className="text-slate-600 text-sm leading-relaxed font-medium">
                                         {srv.description}
                                     </p>
                                 </div>
-                                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-purple-600">
+                                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-purple-600">
                                     <span>Learn More</span>
                                     <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                                 </div>
@@ -238,7 +238,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                         {location.sections.map((sec) => (
                             <article key={sec.title}>
-                                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 leading-tight">{sec.title}</h2>
+                                <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 mb-3 leading-tight">{sec.title}</h2>
                                 {sec.description && <p className="text-slate-600 leading-relaxed text-[15.5px]">{sec.description}</p>}
                             </article>
                         ))}
@@ -251,7 +251,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
                 <div className="w-full px-4 sm:px-6 lg:px-20">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         <div className="lg:col-span-7">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-4">
                                 <ShieldCheck size={14} />
                                 Proven Quality & Reliability
                             </div>
@@ -269,7 +269,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
                                     <div key={h.title} className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
                                         <CheckCircle2 size={20} className="text-emerald-500 shrink-0 mt-0.5" />
                                         <div>
-                                            <h3 className="font-bold text-slate-900 text-sm">{h.title}</h3>
+                                            <h3 className="font-semibold text-slate-900 text-sm">{h.title}</h3>
                                             {h.description && <p className="text-xs text-slate-600 mt-0.5">{h.description}</p>}
                                         </div>
                                     </div>
@@ -281,7 +281,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
                             <div className="p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 text-white shadow-2xl relative overflow-hidden border border-purple-500/20">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
-                                <h3 className="text-2xl font-bold mb-4 flex items-center gap-2.5">
+                                <h3 className="text-2xl font-semibold mb-4 flex items-center gap-2.5">
                                     <Building2 className="text-pink-400" size={24} />
                                     Ready to grow in {locName}?
                                 </h3>
@@ -339,7 +339,7 @@ export default async function LocationSlugPage({ params }: PageProps) {
 
             {nearby.length > 0 && (
                 <section className="w-full pb-16 px-4 sm:px-6 lg:px-20">
-                    <h2 className="text-lg font-bold text-slate-900 mb-4">{isCity ? 'We also serve nearby areas' : 'Other countries we serve'}</h2>
+                    <h2 className="text-lg font-semibold text-slate-900 mb-4">{isCity ? 'We also serve nearby areas' : 'Other countries we serve'}</h2>
                     <div className="flex flex-wrap gap-2">
                         {nearby.map((l) => (
                             <Link

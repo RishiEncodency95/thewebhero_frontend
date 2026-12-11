@@ -175,9 +175,9 @@ export default function HomeTechnologies({ content }: { content: HomeSections['t
 
                     {/* Handwritten text decoration */}
                     <div className="hidden lg:flex flex-col items-center absolute right-[350px] top-4 -rotate-6 transform pointer-events-none select-none">
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide">Build</span>
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide -mt-2">Innovate</span>
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide -mt-2 relative">
+                        <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide">Build</span>
+                        <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide -mt-2">Innovate</span>
+                        <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide -mt-2 relative">
                             Grow
                             <svg className="absolute -bottom-2 left-0 w-full h-2 text-[#1D61FF]" viewBox="0 0 60 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 5.5C15 2 35 1.5 59 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -229,7 +229,7 @@ export default function HomeTechnologies({ content }: { content: HomeSections['t
                                             <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white shadow-sm border border-slate-200/80 flex items-center justify-center group-hover/tech:-translate-y-2 group-hover/tech:shadow-md transition-all duration-300">
                                                 <tech.Icon className={`w-6 h-6 lg:w-7 lg:h-7 opacity-90 group-hover/tech:opacity-100 ${tech.color} transition-opacity`} />
                                             </div>
-                                            <span className="text-[11px] lg:text-[12px] font-bold text-slate-700 truncate max-w-[65px] text-center group-hover/tech:text-[#1D61FF] transition-colors">
+                                            <span className="text-[11px] lg:text-[12px] font-semibold text-slate-700 truncate max-w-[65px] text-center group-hover/tech:text-[#1D61FF] transition-colors">
                                                 {tech.name}
                                             </span>
                                         </div>

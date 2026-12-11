@@ -59,7 +59,7 @@ export default function ServiceHero({
                         <div className="flex flex-wrap items-center gap-4">
                             <Link
                                 href="/get-a-quote"
-                                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all hover:shadow-blue-500/40 hover:scale-[1.02]"
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:shadow-blue-500/40 hover:scale-[1.02]"
                             >
                                 <span>Get a Free Quote</span>
                                 <ArrowRight className="h-4 w-4" />
@@ -104,7 +104,7 @@ export default function ServiceHero({
 
                             <div className="space-y-4">
                                 <div className="rounded-xl border border-blue-500/20 bg-blue-500/10 p-4">
-                                    <h4 className="text-sm font-bold text-blue-300 mb-1">Tailored Service Execution</h4>
+                                    <h4 className="text-sm font-semibold text-blue-300 mb-1">Tailored Service Execution</h4>
                                     <p className="text-xs text-slate-300 leading-relaxed">
                                         Custom engineered to match your specifications, security policies, and performance goals.
                                     </p>
@@ -113,7 +113,7 @@ export default function ServiceHero({
                                 <div className="space-y-2.5">
                                     <div className="flex justify-between items-center text-xs text-slate-400">
                                         <span>Code Quality & Testing</span>
-                                        <span className="font-bold text-emerald-400">100%</span>
+                                        <span className="font-semibold text-emerald-400">100%</span>
                                     </div>
                                     <div className="h-2 w-full rounded-full bg-slate-800">
                                         <div className="h-2 rounded-full bg-emerald-500 w-full" />
@@ -121,7 +121,7 @@ export default function ServiceHero({
 
                                     <div className="flex justify-between items-center text-xs text-slate-400 pt-2">
                                         <span>Security Standard</span>
-                                        <span className="font-bold text-blue-400">ISO & OWASP Verified</span>
+                                        <span className="font-semibold text-blue-400">ISO & OWASP Verified</span>
                                     </div>
                                     <div className="h-2 w-full rounded-full bg-slate-800">
                                         <div className="h-2 rounded-full bg-blue-500 w-full" />
@@ -130,7 +130,7 @@ export default function ServiceHero({
 
                                 <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                                     <span>Deployment Support</span>
-                                    <span className="font-bold text-purple-300">Included SLA Retainer</span>
+                                    <span className="font-semibold text-purple-300">Included SLA Retainer</span>
                                 </div>
                             </div>
                         </div>

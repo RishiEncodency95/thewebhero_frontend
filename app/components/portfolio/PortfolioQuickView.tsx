@@ -66,14 +66,14 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-6 right-6">
                         <div className="flex flex-wrap gap-2 mb-2">
-                            <span className="px-2.5 py-0.5 rounded-md bg-[#1769FF] text-white text-[11px] font-bold">
+                            <span className="px-2.5 py-0.5 rounded-md bg-[#1769FF] text-white text-[11px] font-semibold">
                                 {project.projectType}
                             </span>
                             <span className="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-200 text-[11px] font-medium">
                                 {project.industry}
                             </span>
                         </div>
-                        <h2 id="quickview-title" className="text-2xl font-bold text-white tracking-tight">
+                        <h2 id="quickview-title" className="text-2xl font-semibold text-white tracking-tight">
                             {project.title}
                         </h2>
                     </div>
@@ -83,7 +83,7 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
                 <div className="p-6 sm:p-8 space-y-6 max-h-[60vh] overflow-y-auto">
                     {/* Summary */}
                     <div>
-                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
                             Project Overview
                         </h3>
                         <p className="text-slate-700 text-sm leading-relaxed">
@@ -96,7 +96,7 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
                         <div className="flex items-start gap-2.5">
                             <Building className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                             <div>
-                                <span className="block font-bold text-slate-900">Industry</span>
+                                <span className="block font-semibold text-slate-900">Industry</span>
                                 <span className="text-slate-600">{project.industry}</span>
                             </div>
                         </div>
@@ -104,7 +104,7 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
                         <div className="flex items-start gap-2.5">
                             <Tag className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                             <div>
-                                <span className="block font-bold text-slate-900">Project Type</span>
+                                <span className="block font-semibold text-slate-900">Project Type</span>
                                 <span className="text-slate-600">{project.projectType}</span>
                             </div>
                         </div>
@@ -112,7 +112,7 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
                         <div className="flex items-start gap-2.5 sm:col-span-2">
                             <Layers className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                             <div>
-                                <span className="block font-bold text-slate-900">Services Involved</span>
+                                <span className="block font-semibold text-slate-900">Services Involved</span>
                                 <div className="flex flex-wrap gap-1.5 mt-1">
                                     {project.services.map((s) => (
                                         <span key={s.title} className="px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-700 font-medium">
@@ -126,7 +126,7 @@ export default function PortfolioQuickView({ project, onClose }: PortfolioQuickV
 
                     {/* Tech Stack */}
                     <div>
-                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                             <Cpu className="w-3.5 h-3.5 text-blue-600" />
                             <span>Technologies Used</span>
                         </h3>

@@ -90,7 +90,7 @@ export default function ArticleBody({ content }: ArticleBodyProps) {
                 <ol key={key} className="space-y-2">
                     {list.map((item, i) => (
                         <li key={i} className="flex gap-3.5">
-                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-50 text-xs font-bold text-purple-700 ring-1 ring-purple-200">
+                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-50 text-xs font-semibold text-purple-700 ring-1 ring-purple-200">
                                 {i + 1}
                             </span>
                             <span>{renderInline(item)}</span>
@@ -155,7 +155,7 @@ export default function ArticleBody({ content }: ArticleBodyProps) {
             flushAll();
             const title = line.slice(4);
             blocks.push(
-                <h3 key={`h3-${blocks.length}`} id={slugify(title)} className="!mt-7 scroll-mt-28 text-[20px] font-bold tracking-tight text-slate-900">
+                <h3 key={`h3-${blocks.length}`} id={slugify(title)} className="!mt-7 scroll-mt-28 text-[20px] font-semibold tracking-tight text-slate-900">
                     {renderInline(title)}
                 </h3>
             );
@@ -166,7 +166,7 @@ export default function ArticleBody({ content }: ArticleBodyProps) {
                 <h2
                     key={`h2-${blocks.length}`}
                     id={slugify(title)}
-                    className="!mt-10 scroll-mt-28 border-t border-slate-100 pt-7 text-[24px] font-bold leading-tight tracking-tight text-slate-950 first:!mt-0 first:border-0 first:pt-0 sm:text-[27px]"
+                    className="!mt-10 scroll-mt-28 border-t border-slate-100 pt-7 text-[24px] font-semibold leading-tight tracking-tight text-slate-950 first:!mt-0 first:border-0 first:pt-0 sm:text-[27px]"
                 >
                     {renderInline(title)}
                 </h2>

@@ -16,11 +16,11 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
                     className="group relative flex flex-col rounded-[22px] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300/80 hover:shadow-[0_20px_40px_-16px_rgba(35,75,125,0.25)]"
                 >
                     <div className="flex items-center gap-3">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 font-mono text-sm font-bold text-white transition-colors group-hover:bg-gradient-to-br group-hover:from-pink-500 group-hover:via-purple-500 group-hover:to-blue-500">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 font-mono text-sm font-semibold text-white transition-colors group-hover:bg-gradient-to-br group-hover:from-pink-500 group-hover:via-purple-500 group-hover:to-blue-500">
                             {String(step.step).padStart(2, '0')}
                         </span>
                         <span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" aria-hidden="true" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step {step.step}</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Step {step.step}</span>
                     </div>
 
                     <h3 className="mt-5 text-[17px] font-semibold leading-snug tracking-tight text-slate-900">{step.title}</h3>
@@ -28,7 +28,7 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
 
                     {step.deliverables && step.deliverables.length > 0 && (
                         <div className="mt-auto pt-5">
-                            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">You get</p>
+                            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">You get</p>
                             <ul className="space-y-1.5">
                                 {step.deliverables.map((item) => (
                                     <li key={item} className="flex items-start gap-2 text-[13px] font-medium text-slate-700">

@@ -11,7 +11,7 @@ export default function ArticleTableOfContents({ items }: ArticleTableOfContents
 
     return (
         <aside className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 sticky top-24">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-sm mb-3">
+            <div className="flex items-center gap-2 text-slate-900 font-semibold text-sm mb-3">
                 <List className="w-4 h-4 text-[#1769FF]" />
                 <h3>Table of Contents</h3>
             </div>

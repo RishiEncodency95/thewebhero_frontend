@@ -41,7 +41,7 @@ export default function ServiceCard({
                 </p>
             </div>
 
-            <div className="mt-6 flex items-center gap-2 text-sm font-bold text-blue-600">
+            <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-blue-600">
                 <span>View Service Details</span>
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>

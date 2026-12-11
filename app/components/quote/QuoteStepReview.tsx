@@ -58,7 +58,7 @@ export default function QuoteStepReview({
     return (
         <form onSubmit={handleSubmitForm} className="space-y-6">
             <div className="border-b border-slate-200 pb-4 mb-6">
-                <h2 className="text-xl font-bold text-slate-900">Step 5: Review & Submit Quote Request</h2>
+                <h2 className="text-xl font-semibold text-slate-900">Step 5: Review & Submit Quote Request</h2>
                 <p className="text-sm text-slate-600 mt-1">
                     Please review your information below before sending your project inquiry to our team.
                 </p>
@@ -69,8 +69,8 @@ export default function QuoteStepReview({
                 {/* Section 1: Contact Info */}
                 <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                     <div>
-                        <span className="text-xs font-bold text-violet-600 uppercase tracking-wider">Step 1 — Contact Info</span>
-                        <h3 className="text-base font-bold text-slate-900">{formData.fullName || 'Not provided'}</h3>
+                        <span className="text-xs font-semibold text-violet-600 uppercase tracking-wider">Step 1 — Contact Info</span>
+                        <h3 className="text-base font-semibold text-slate-900">{formData.fullName || 'Not provided'}</h3>
                         <p className="text-sm text-slate-600">
                             {formData.email} • {formData.phone || 'No phone'} • {formData.companyName || 'Individual'} ({formData.country || 'Global'})
                         </p>
@@ -89,8 +89,8 @@ export default function QuoteStepReview({
                 {/* Section 2: Project Scope */}
                 <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                     <div>
-                        <span className="text-xs font-bold text-violet-600 uppercase tracking-wider">Step 2 — Project Scope</span>
-                        <h3 className="text-base font-bold text-slate-900">{formData.service || 'Not selected'}</h3>
+                        <span className="text-xs font-semibold text-violet-600 uppercase tracking-wider">Step 2 — Project Scope</span>
+                        <h3 className="text-base font-semibold text-slate-900">{formData.service || 'Not selected'}</h3>
                         <p className="text-sm text-slate-600">
                             Type: {formData.projectType} • Industry: {formData.industry} • Nature: {formData.projectStatus}
                         </p>
@@ -111,7 +111,7 @@ export default function QuoteStepReview({
                 {/* Section 3: Details */}
                 <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                     <div className="max-w-xl">
-                        <span className="text-xs font-bold text-violet-600 uppercase tracking-wider">Step 3 — Technical Details</span>
+                        <span className="text-xs font-semibold text-violet-600 uppercase tracking-wider">Step 3 — Technical Details</span>
                         <p className="text-sm font-medium text-slate-900 mt-1 line-clamp-3">
                             &ldquo;{formData.summary || 'No summary provided'}&rdquo;
                         </p>
@@ -135,8 +135,8 @@ export default function QuoteStepReview({
                 {/* Section 4: Budget & Timeline */}
                 <div className="flex items-start justify-between">
                     <div>
-                        <span className="text-xs font-bold text-violet-600 uppercase tracking-wider">Step 4 — Budget & Timeline</span>
-                        <p className="text-sm font-bold text-slate-900 mt-1">
+                        <span className="text-xs font-semibold text-violet-600 uppercase tracking-wider">Step 4 — Budget & Timeline</span>
+                        <p className="text-sm font-semibold text-slate-900 mt-1">
                             Budget: {formData.budget} | Timeline: {formData.timeline}
                         </p>
                         <p className="text-xs text-slate-600 mt-0.5">
@@ -233,7 +233,7 @@ export default function QuoteStepReview({
                         className="h-4 h-4 mt-0.5 text-violet-600 border-slate-300 rounded focus:ring-violet-500"
                     />
                     <label htmlFor="consent" className="text-xs text-slate-700 leading-relaxed cursor-pointer">
-                        <span className="font-bold text-slate-900">Consent & Privacy Agreement:</span> I agree to allow TheWebHero team to store and process my submitted project information for quote evaluation and communication purposes.
+                        <span className="font-semibold text-slate-900">Consent & Privacy Agreement:</span> I agree to allow TheWebHero team to store and process my submitted project information for quote evaluation and communication purposes.
                     </label>
                 </div>
                 {errors.consent && (
@@ -276,7 +276,7 @@ export default function QuoteStepReview({
                 <button
                     type="submit"
                     disabled={isSubmitting || !formData.consent}
-                    className="inline-flex items-center justify-center space-x-2 px-8 py-3.5 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-bold rounded-lg shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-base hover:shadow-lg hover:shadow-blue-500/30"
+                    className="inline-flex items-center justify-center space-x-2 px-8 py-3.5 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold rounded-lg shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-base hover:shadow-lg hover:shadow-blue-500/30"
                 >
                     {isSubmitting ? (
                         <>

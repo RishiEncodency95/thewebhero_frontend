@@ -44,7 +44,7 @@ export default function PortfolioCard({ project, onQuickView }: PortfolioCardPro
             {/* Content */}
             <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="rounded-md bg-slate-900 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white">
+                    <span className="rounded-md bg-slate-900 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-white">
                         {TYPE_LABEL[project.projectType] ?? project.projectType}
                     </span>
                     <span className="truncate text-[11px] font-semibold uppercase tracking-wider text-purple-600">

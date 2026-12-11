@@ -11,7 +11,7 @@ export default function CareerCard({ job }: CareerCardProps) {
     return (
         <article className="group relative flex h-full flex-col rounded-[22px] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300/80 hover:shadow-[0_22px_44px_-16px_rgba(35,75,125,0.28)]">
             <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-purple-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-purple-700 ring-1 ring-purple-200/70">
+                <span className="rounded-full bg-purple-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-purple-700 ring-1 ring-purple-200/70">
                     {job.department}
                 </span>
                 <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">

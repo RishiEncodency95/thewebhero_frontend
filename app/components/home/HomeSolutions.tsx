@@ -92,13 +92,13 @@ export default function HomeSolutions({ content }: { content: HomeSections['solu
 
                         {/* Top Right CTA Button */}
                         {content.buttonLabel && (
-                        <Link
-                            href={content.buttonHref || '/solutions'}
-                            className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-sm sm:text-base lg:text-sm shadow-md shadow-blue-500/25 transition-all duration-200 group shrink-0 hover:shadow-lg hover:shadow-blue-500/30"
-                        >
-                            <span>{content.buttonLabel}</span>
-                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
+                            <Link
+                                href={content.buttonHref || '/solutions'}
+                                className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-sm sm:text-base lg:text-sm shadow-md shadow-blue-500/25 transition-all duration-200 group shrink-0 hover:shadow-lg hover:shadow-blue-500/30"
+                            >
+                                <span>{content.buttonLabel}</span>
+                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                            </Link>
                         )}
                     </div>
                 </div>
@@ -128,7 +128,7 @@ export default function HomeSolutions({ content }: { content: HomeSections['solu
 
                                 {/* Bottom Row: Title & Description */}
                                 <div className="relative z-10 pt-1">
-                                    <h3 className="text-slate-900 font-bold text-sm sm:text-base leading-snug mb-1 group-hover:text-[#2563EB] transition-colors">
+                                    <h3 className="text-slate-900 font-semibold text-sm sm:text-base leading-snug mb-1 group-hover:text-[#2563EB] transition-colors">
                                         {item.title}
                                     </h3>
                                     <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-normal group-hover:text-slate-700 transition-colors">
@@ -165,7 +165,7 @@ export default function HomeSolutions({ content }: { content: HomeSections['solu
 
                                 {/* Bottom Row: Title & Description */}
                                 <div className="relative z-10 pt-1">
-                                    <h3 className="text-slate-900 font-bold text-sm sm:text-base leading-snug mb-1 group-hover:text-[#2563EB] transition-colors">
+                                    <h3 className="text-slate-900 font-semibold text-sm sm:text-base leading-snug mb-1 group-hover:text-[#2563EB] transition-colors">
                                         {item.title}
                                     </h3>
                                     <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-normal group-hover:text-slate-700 transition-colors">

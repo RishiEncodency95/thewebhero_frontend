@@ -71,7 +71,7 @@ export default function ContactForm() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                     <CheckCircle2 className="h-8 w-8" />
                 </span>
-                <h2 className="mt-4 text-2xl font-bold text-slate-900">Thanks, {formData.name.split(' ')[0]}!</h2>
+                <h2 className="mt-4 text-2xl font-semibold text-slate-900">Thanks, {formData.name.split(' ')[0]}!</h2>
                 <p className="mt-2 max-w-md text-[15px] leading-relaxed text-slate-600">
                     We have received your enquiry about <strong className="text-slate-900">{formData.service}</strong>. Our team will reply within 24 hours.
                 </p>
@@ -98,7 +98,7 @@ export default function ContactForm() {
     return (
         <form onSubmit={handleSubmit} noValidate className="relative rounded-3xl border border-slate-200/80 bg-white px-5 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-20px_rgba(35,75,125,0.25)] sm:p-7">
             <div className="mb-5">
-                <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">Send us a message</h2>
+                <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">Send us a message</h2>
                 <p className="mt-1 text-[14px] text-slate-500">Tell us what you need. We reply within 24 hours.</p>
             </div>
 
@@ -174,7 +174,7 @@ export default function ContactForm() {
             <button
                 type="submit"
                 disabled={submitting}
-                className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-[15px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.8)] transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-purple-200 disabled:cursor-wait disabled:opacity-70"
+                className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-[15px] font-semibold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.8)] transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-purple-200 disabled:cursor-wait disabled:opacity-70"
             >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {submitting ? 'Sending…' : 'Send message'}

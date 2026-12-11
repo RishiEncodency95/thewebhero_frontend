@@ -11,7 +11,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
         <section className="py-12 sm:py-16 bg-white border-b border-slate-100">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="max-w-3xl mb-10">
-                    <span className="text-xs font-bold text-[#1559d6] uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-semibold text-[#1559d6] uppercase tracking-wider block mb-2">
                         PROJECT OVERVIEW
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -28,7 +28,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
 
                         {project.solutionDetails?.summary && (
                             <div className="p-6 rounded-2xl bg-blue-50/60 border border-blue-100">
-                                <h3 className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+                                <h3 className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2">
                                     <ShieldCheck className="w-5 h-5 text-[#1769FF]" />
                                     <span>The Delivery Strategy</span>
                                 </h3>
@@ -42,7 +42,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
                     {/* Scope & Deliverables Sidebar */}
                     <div className="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200/80 space-y-6">
                         <div>
-                            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
                                 <Layers className="w-4 h-4 text-[#1769FF]" />
                                 <span>Project Scope</span>
                             </h3>
@@ -67,7 +67,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
                         </div>
 
                         <div className="pt-4 border-t border-slate-200">
-                            <span className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                            <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
                                 Supported Platforms
                             </span>
                             <div className="flex flex-wrap gap-1.5">

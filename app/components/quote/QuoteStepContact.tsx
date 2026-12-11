@@ -18,7 +18,7 @@ export default function QuoteStepContact({ formData, onChange, errors, onNext }:
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             <div className="border-b border-slate-200 pb-4 mb-6">
-                <h2 className="text-xl font-bold text-slate-900">Step 1: Contact Information</h2>
+                <h2 className="text-xl font-semibold text-slate-900">Step 1: Contact Information</h2>
                 <p className="text-sm text-slate-600 mt-1">
                     Please provide your contact details so our scope review team can connect with you.
                 </p>
@@ -42,9 +42,8 @@ export default function QuoteStepContact({ formData, onChange, errors, onNext }:
                             value={formData.fullName}
                             onChange={(e) => onChange({ fullName: e.target.value })}
                             placeholder="e.g. Alex Morgan"
-                            className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${
-                                errors.fullName ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
-                            }`}
+                            className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${errors.fullName ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
+                                }`}
                         />
                     </div>
                     {errors.fullName && (
@@ -92,9 +91,8 @@ export default function QuoteStepContact({ formData, onChange, errors, onNext }:
                             value={formData.email}
                             onChange={(e) => onChange({ email: e.target.value })}
                             placeholder="alex@company.com"
-                            className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${
-                                errors.email ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
-                            }`}
+                            className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${errors.email ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
+                                }`}
                         />
                     </div>
                     {errors.email && (
@@ -157,11 +155,10 @@ export default function QuoteStepContact({ formData, onChange, errors, onNext }:
                                 key={method}
                                 type="button"
                                 onClick={() => onChange({ preferredContactMethod: method })}
-                                className={`flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg border text-sm font-medium transition-all ${
-                                    formData.preferredContactMethod === method
+                                className={`flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg border text-sm font-medium transition-all ${formData.preferredContactMethod === method
                                         ? 'bg-violet-50 border-violet-500 text-violet-700 ring-2 ring-violet-500/20'
                                         : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
-                                }`}
+                                    }`}
                             >
                                 <MessageSquare className="w-4 h-4" />
                                 <span>{method}</span>

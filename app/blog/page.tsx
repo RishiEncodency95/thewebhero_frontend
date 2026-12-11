@@ -71,13 +71,13 @@ export default async function BlogPage() {
                                     <PenLine className="h-4 w-4" />
                                 </span>
                                 <span>
-                                    <span className="block text-[12px] font-bold text-slate-900">Written by engineers</span>
+                                    <span className="block text-[12px] font-semibold text-slate-900">Written by engineers</span>
                                     <span className="block text-[10.5px] font-medium text-slate-500">Lessons from real projects</span>
                                 </span>
                             </div>
                             <div className="absolute -right-4 -top-3 flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-md">
                                 <BookOpen className="h-3.5 w-3.5 text-blue-600" />
-                                <span className="text-[12px] font-bold text-slate-900">Web · Mobile · APIs</span>
+                                <span className="text-[12px] font-semibold text-slate-900">Web · Mobile · APIs</span>
                             </div>
                         </div>
                     </div>

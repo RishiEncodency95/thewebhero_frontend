@@ -21,7 +21,7 @@ export default function SolutionTechnology({
         <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-3">
                         <Cpu className="h-3.5 w-3.5" />
                         <span>Architecture & Tech Foundation</span>
                     </div>
@@ -40,7 +40,7 @@ export default function SolutionTechnology({
                             {technologies.map((tech, idx) => (
                                 <div
                                     key={idx}
-                                    className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800"
+                                    className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800"
                                 >
                                     <div className="h-2 w-2 rounded-full bg-blue-600" />
                                     <span>{tech.name}</span>
@@ -63,7 +63,7 @@ export default function SolutionTechnology({
                             <ul className="space-y-2 text-xs font-semibold text-slate-700">
                                 {security.map((sec, i) => (
                                     <li key={i} className="flex items-start gap-2">
-                                        <span className="text-blue-600 font-bold">•</span>
+                                        <span className="text-blue-600 font-semibold">•</span>
                                         <span>{sec}</span>
                                     </li>
                                 ))}
@@ -77,7 +77,7 @@ export default function SolutionTechnology({
                             <ul className="space-y-2 text-xs font-semibold text-slate-700">
                                 {scalability.map((scale, i) => (
                                     <li key={i} className="flex items-start gap-2">
-                                        <span className="text-purple-600 font-bold">•</span>
+                                        <span className="text-purple-600 font-semibold">•</span>
                                         <span>{scale}</span>
                                     </li>
                                 ))}

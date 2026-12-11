@@ -97,11 +97,10 @@ export default function BlogExplorer({ posts, popular }: BlogExplorerProps) {
                                 role="tab"
                                 aria-selected={active}
                                 onClick={() => selectCategory(name)}
-                                className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all ${
-                                    active
+                                className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all ${active
                                         ? 'border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-600/25'
                                         : 'border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:text-blue-600'
-                                }`}
+                                    }`}
                             >
                                 {name}
                             </button>
@@ -149,11 +148,10 @@ export default function BlogExplorer({ posts, popular }: BlogExplorerProps) {
                                 type="button"
                                 onClick={() => goTo(n)}
                                 aria-current={n === current ? 'page' : undefined}
-                                className={`${pageBtn} ${
-                                    n === current
+                                className={`${pageBtn} ${n === current
                                         ? 'border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-600/25'
                                         : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-600'
-                                }`}
+                                    }`}
                             >
                                 {n}
                             </button>
@@ -179,8 +177,8 @@ export default function BlogExplorer({ posts, popular }: BlogExplorerProps) {
                     <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-blue-500/30 blur-3xl" aria-hidden="true" />
                     <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                         <div className="max-w-lg">
-                            <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-300">Work with TheWebHero</p>
-                            <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-[28px]">
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">Work with TheWebHero</p>
+                            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">
                                 Have a project in mind?
                             </h3>
                             <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -220,15 +218,13 @@ export default function BlogExplorer({ posts, popular }: BlogExplorerProps) {
                                     <button
                                         type="button"
                                         onClick={() => selectCategory(name)}
-                                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-                                            active ? 'bg-blue-50 font-semibold text-blue-700' : 'text-slate-700 hover:bg-slate-50'
-                                        }`}
+                                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${active ? 'bg-blue-50 font-semibold text-blue-700' : 'text-slate-700 hover:bg-slate-50'
+                                            }`}
                                     >
                                         {name}
                                         <span
-                                            className={`min-w-6 rounded-full px-1.5 py-0.5 text-center text-[11px] font-semibold ${
-                                                active ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'
-                                            }`}
+                                            className={`min-w-6 rounded-full px-1.5 py-0.5 text-center text-[11px] font-semibold ${active ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'
+                                                }`}
                                         >
                                             {count}
                                         </span>

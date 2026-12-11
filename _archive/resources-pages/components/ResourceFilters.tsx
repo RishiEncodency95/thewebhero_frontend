@@ -90,7 +90,7 @@ export default function ResourceFilters({
                         )}
 
                         <span className="text-xs text-slate-400 ml-auto">
-                            Found <strong className="text-slate-800 font-bold">{totalResults}</strong> result{totalResults !== 1 ? 's' : ''}
+                            Found <strong className="text-slate-800 font-semibold">{totalResults}</strong> result{totalResults !== 1 ? 's' : ''}
                         </span>
                     </div>
                 </div>

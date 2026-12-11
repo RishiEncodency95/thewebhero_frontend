@@ -51,7 +51,7 @@ export default function CallbackForm({ service, context }: { service: string; co
         return (
             <div role="status" className="flex flex-col items-center rounded-2xl border border-emerald-200 bg-white px-6 py-8 text-center">
                 <CheckCircle2 className="h-10 w-10 text-emerald-600" aria-hidden="true" />
-                <p className="mt-3 text-lg font-bold text-slate-900">Thanks, {name.split(' ')[0]}! We&apos;ll call you shortly.</p>
+                <p className="mt-3 text-lg font-semibold text-slate-900">Thanks, {name.split(' ')[0]}! We&apos;ll call you shortly.</p>
                 <p className="mt-1 text-[14px] text-slate-600">Our team calls back Mon–Sat, 10 AM – 7 PM.</p>
             </div>
         );
@@ -87,7 +87,7 @@ export default function CallbackForm({ service, context }: { service: string; co
             <button
                 type="submit"
                 disabled={submitting}
-                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-[15px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.8)] transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-purple-200 disabled:cursor-wait disabled:opacity-70"
+                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-[15px] font-semibold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.8)] transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-purple-200 disabled:cursor-wait disabled:opacity-70"
             >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <PhoneCall className="h-4 w-4" aria-hidden="true" />}
                 {submitting ? 'Sending…' : 'Get a Free Callback'}
@@ -110,7 +110,7 @@ export function CallbackSection({ service, context, heading, compact = false }: 
         <section className={`bg-gradient-to-br from-[#f7f5ff] via-white to-[#eef5ff] ${compact ? 'py-4 lg:py-6' : 'py-10 lg:py-14'}`}>
             <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <div>
-                    <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-purple-700">Free callback</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-purple-700">Free callback</p>
                     <h2 className="mt-2 text-[26px] font-semibold leading-tight tracking-[-0.02em] text-slate-900 sm:text-3xl">
                         {heading ?? `Talk to a ${service} expert`}
                     </h2>

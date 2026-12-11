@@ -56,7 +56,7 @@ export default function TechnologyHero({
                         <div className="flex flex-wrap items-center gap-4">
                             <Link
                                 href="/get-a-quote"
-                                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/30"
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/30"
                             >
                                 <span>Get a Tech Quote</span>
                                 <ArrowRight className="h-4 w-4" />
@@ -99,7 +99,7 @@ export default function TechnologyHero({
 
                             <div className="space-y-4">
                                 <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-4">
-                                    <h4 className="text-sm font-bold text-cyan-300 mb-1">Production-Ready Integration</h4>
+                                    <h4 className="text-sm font-semibold text-cyan-300 mb-1">Production-Ready Integration</h4>
                                     <p className="text-xs text-slate-300 leading-relaxed">
                                         Engineered using industry best practices for optimal speed, security, and developer maintainability.
                                     </p>
@@ -108,7 +108,7 @@ export default function TechnologyHero({
                                 <div className="space-y-2.5">
                                     <div className="flex justify-between items-center text-xs text-slate-400">
                                         <span>Code Reliability & Testing</span>
-                                        <span className="font-bold text-emerald-400">100% Verified</span>
+                                        <span className="font-semibold text-emerald-400">100% Verified</span>
                                     </div>
                                     <div className="h-2 w-full rounded-full bg-slate-800">
                                         <div className="h-2 rounded-full bg-emerald-500 w-full" />
@@ -116,7 +116,7 @@ export default function TechnologyHero({
 
                                     <div className="flex justify-between items-center text-xs text-slate-400 pt-2">
                                         <span>Continuous Integration</span>
-                                        <span className="font-bold text-cyan-400">Automated Pipeline</span>
+                                        <span className="font-semibold text-cyan-400">Automated Pipeline</span>
                                     </div>
                                     <div className="h-2 w-full rounded-full bg-slate-800">
                                         <div className="h-2 rounded-full bg-cyan-500 w-full" />
@@ -125,7 +125,7 @@ export default function TechnologyHero({
 
                                 <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                                     <span>Engineering Handoff</span>
-                                    <span className="font-bold text-blue-300">Complete IP Ownership</span>
+                                    <span className="font-semibold text-blue-300">Complete IP Ownership</span>
                                 </div>
                             </div>
                         </div>

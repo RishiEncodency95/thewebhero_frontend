@@ -70,7 +70,7 @@ async function TechnologiesDirectory() {
                     </div>
 
                     <div className="text-center max-w-3xl mx-auto">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-300 backdrop-blur-md mb-6">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 backdrop-blur-md mb-6">
                             <Cpu className="h-3.5 w-3.5 text-cyan-400" />
                             <span>TheWebHero Engineering Stack</span>
                         </div>
@@ -86,7 +86,7 @@ async function TechnologiesDirectory() {
                         <div className="flex flex-wrap justify-center gap-4">
                             <Link
                                 href="/get-a-quote"
-                                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/30"
+                                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/30"
                             >
                                 <span>Get a Tech Quote</span>
                                 <ArrowRight className="h-4 w-4" />
@@ -112,7 +112,7 @@ async function TechnologiesDirectory() {
             <section className="py-16 sm:py-20 bg-white border-t border-b border-slate-200">
                 <div className="w-full px-4 sm:px-6 lg:px-20">
                     <div className="text-center max-w-3xl mx-auto mb-14">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-3">
                             <Layers className="h-3.5 w-3.5" />
                             <span>Full-Stack Overview</span>
                         </div>
@@ -130,7 +130,7 @@ async function TechnologiesDirectory() {
                             <p className="text-xs text-slate-600 font-medium leading-relaxed mb-4">
                                 React, Next.js, TypeScript, HTML5, CSS3, and Tailwind CSS for interactive, responsive interfaces.
                             </p>
-                            <Link href="/technologies/frontend" className="text-xs font-bold text-blue-600 hover:underline">
+                            <Link href="/technologies/frontend" className="text-xs font-semibold text-blue-600 hover:underline">
                                 Explore Frontend →
                             </Link>
                         </div>
@@ -143,7 +143,7 @@ async function TechnologiesDirectory() {
                             <p className="text-xs text-slate-600 font-medium leading-relaxed mb-4">
                                 Node.js, Express.js, PHP, Laravel, REST APIs, and GraphQL for high-throughput server logic.
                             </p>
-                            <Link href="/technologies/backend" className="text-xs font-bold text-blue-600 hover:underline">
+                            <Link href="/technologies/backend" className="text-xs font-semibold text-blue-600 hover:underline">
                                 Explore Backend →
                             </Link>
                         </div>
@@ -156,7 +156,7 @@ async function TechnologiesDirectory() {
                             <p className="text-xs text-slate-600 font-medium leading-relaxed mb-4">
                                 Flutter, React Native, Kotlin, Swift, Android, and iOS for cross-platform and native smartphone apps.
                             </p>
-                            <Link href="/technologies/mobile-development" className="text-xs font-bold text-blue-600 hover:underline">
+                            <Link href="/technologies/mobile-development" className="text-xs font-semibold text-blue-600 hover:underline">
                                 Explore Mobile →
                             </Link>
                         </div>
@@ -169,7 +169,7 @@ async function TechnologiesDirectory() {
                             <p className="text-xs text-slate-600 font-medium leading-relaxed mb-4">
                                 AWS, Azure, Google Cloud, Docker, Kubernetes, CI/CD, and Linux for automated cloud deployment.
                             </p>
-                            <Link href="/technologies/cloud" className="text-xs font-bold text-blue-600 hover:underline">
+                            <Link href="/technologies/cloud" className="text-xs font-semibold text-blue-600 hover:underline">
                                 Explore Cloud →
                             </Link>
                         </div>
@@ -181,7 +181,7 @@ async function TechnologiesDirectory() {
             <section className="py-16 sm:py-20 bg-slate-900 text-white">
                 <div className="w-full px-4 sm:px-6 lg:px-20">
                     <div className="text-center max-w-3xl mx-auto mb-14">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-300 mb-3">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 mb-3">
                             <Zap className="h-3.5 w-3.5 text-cyan-400" />
                             <span>Ecosystem Relationships</span>
                         </div>
@@ -200,7 +200,7 @@ async function TechnologiesDirectory() {
                             <div className="space-y-4">
                                 {techToServiceMappings.map((item, idx) => (
                                     <div key={idx} className="border-b border-slate-800 pb-3">
-                                        <span className="text-sm font-bold text-white block mb-1">{item.tech}</span>
+                                        <span className="text-sm font-semibold text-white block mb-1">{item.tech}</span>
                                         <div className="flex flex-wrap gap-1.5">
                                             {item.services.map((s, i) => (
                                                 <span key={i} className="text-[11px] font-semibold text-slate-300 bg-slate-800 px-2.5 py-1 rounded-md">
@@ -222,7 +222,7 @@ async function TechnologiesDirectory() {
                             <div className="space-y-4">
                                 {techToSolutionMappings.map((item, idx) => (
                                     <div key={idx} className="border-b border-slate-800 pb-3">
-                                        <span className="text-sm font-bold text-white block mb-1">{item.tech}</span>
+                                        <span className="text-sm font-semibold text-white block mb-1">{item.tech}</span>
                                         <div className="flex flex-wrap gap-1.5">
                                             {item.solutions.map((s, i) => (
                                                 <span key={i} className="text-[11px] font-semibold text-slate-300 bg-slate-800 px-2.5 py-1 rounded-md">
@@ -242,7 +242,7 @@ async function TechnologiesDirectory() {
             <section className="py-16 sm:py-20 bg-white">
                 <div className="w-full px-4 sm:px-6 lg:px-20">
                     <div className="text-center max-w-3xl mx-auto mb-14">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-3">
                             <Sparkles className="h-3.5 w-3.5" />
                             <span>Core Frameworks</span>
                         </div>
@@ -267,7 +267,7 @@ async function TechnologiesDirectory() {
                                 <p className="text-xs text-slate-600 font-medium leading-relaxed mb-4">
                                     {tech.shortDescription}
                                 </p>
-                                <div className="flex items-center gap-2 text-xs font-bold text-blue-600 group-hover:translate-x-1 transition-transform">
+                                <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">
                                     <span>Learn More</span>
                                     <ArrowRight className="h-3.5 w-3.5" />
                                 </div>

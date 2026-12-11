@@ -211,7 +211,7 @@ function Player({ src, onClose }: { src: string; onClose: () => void }) {
 
                 {/* ±5s hint */}
                 {hint && (
-                    <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/60 px-4 py-2 text-sm font-bold text-white backdrop-blur">
+                    <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
                         {hint}
                     </div>
                 )}
@@ -219,7 +219,7 @@ function Player({ src, onClose }: { src: string; onClose: () => void }) {
                 {/* Top bar: title + close */}
                 <div className={`absolute inset-x-0 top-0 flex items-center justify-between gap-3 bg-gradient-to-b from-black/80 to-transparent px-4 pb-10 pt-3 transition-opacity duration-300 sm:px-5 ${uiVisible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
                     <div className="min-w-0">
-                        <p className="truncate text-[15px] font-bold text-white sm:text-base">Our Story — TheWebHero</p>
+                        <p className="truncate text-[15px] font-semibold text-white sm:text-base">Our Story — TheWebHero</p>
                         <p className="truncate text-xs text-white/70">Ideas. Solutions. Real Impact.</p>
                     </div>
                     <button type="button" onClick={onClose} aria-label="Close video" className={iconBtn}>
@@ -301,7 +301,7 @@ function Player({ src, onClose }: { src: string; onClose: () => void }) {
                                     aria-haspopup="menu"
                                     aria-expanded={menu}
                                     aria-label={`Playback speed, ${speed}x`}
-                                    className={`${iconBtn} w-auto gap-1.5 px-3 text-[13px] font-bold`}
+                                    className={`${iconBtn} w-auto gap-1.5 px-3 text-[13px] font-semibold`}
                                 >
                                     <Gauge className="h-4 w-4" />
                                     {speed === 1 ? 'Normal' : `${speed}x`}
@@ -319,7 +319,7 @@ function Player({ src, onClose }: { src: string; onClose: () => void }) {
                                                     setSpeed(s);
                                                     setMenu(false);
                                                 }}
-                                                className={`rounded-full px-2.5 py-1.5 text-[13px] font-bold transition ${s === speed ? "bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-white" : "text-white/80 hover:bg-white/10"}`}
+                                                className={`rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition ${s === speed ? "bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-white" : "text-white/80 hover:bg-white/10"}`}
                                             >
                                                 {s}x
                                             </button>

@@ -35,7 +35,7 @@ export default function QuoteStepDetails({ formData, onChange, errors, onNext, o
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             <div className="border-b border-slate-200 pb-4 mb-6">
-                <h2 className="text-xl font-bold text-slate-900">Step 3: Technical Details & Requirements</h2>
+                <h2 className="text-xl font-semibold text-slate-900">Step 3: Technical Details & Requirements</h2>
                 <p className="text-sm text-slate-600 mt-1">
                     Help us understand what your application needs to do, target users, and key features.
                 </p>
@@ -61,9 +61,8 @@ export default function QuoteStepDetails({ formData, onChange, errors, onNext, o
                             value={formData.summary}
                             onChange={(e) => onChange({ summary: e.target.value })}
                             placeholder="Describe your project, target audience, core workflow, and key problem you want to solve..."
-                            className={`w-full p-3.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${
-                                errors.summary ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
-                            }`}
+                            className={`w-full p-3.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${errors.summary ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
+                                }`}
                         />
                     </div>
                     {errors.summary ? (
@@ -112,11 +111,10 @@ export default function QuoteStepDetails({ formData, onChange, errors, onNext, o
                                     key={plat}
                                     type="button"
                                     onClick={() => togglePlatform(plat)}
-                                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                                        isSelected
+                                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${isSelected
                                             ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
                                             : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-                                    }`}
+                                        }`}
                                 >
                                     {isSelected ? '✓ ' : '+ '}
                                     {plat}
@@ -142,11 +140,10 @@ export default function QuoteStepDetails({ formData, onChange, errors, onNext, o
                                     key={tech}
                                     type="button"
                                     onClick={() => toggleTechPref(tech)}
-                                    className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
-                                        isSelected
+                                    className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${isSelected
                                             ? 'bg-slate-900 text-violet-400 border-slate-900 shadow-sm'
                                             : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
-                                    }`}
+                                        }`}
                                 >
                                     {isSelected ? '✓ ' : ''}
                                     {tech}

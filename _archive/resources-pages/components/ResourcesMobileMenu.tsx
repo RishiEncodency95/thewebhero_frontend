@@ -25,7 +25,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                 <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
                     <div className="flex items-center gap-2">
                         <BookOpen className="w-5 h-5 text-blue-400" />
-                        <h2 className="font-bold text-base">Resources Navigation</h2>
+                        <h2 className="font-semibold text-base">Resources Navigation</h2>
                     </div>
                     <button
                         onClick={onClose}
@@ -42,7 +42,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                     <div className="border border-slate-200 rounded-xl overflow-hidden">
                         <button
                             onClick={() => toggleAccordion('blog')}
-                            className="w-full p-3.5 bg-slate-50 flex items-center justify-between font-bold text-slate-900"
+                            className="w-full p-3.5 bg-slate-50 flex items-center justify-between font-semibold text-slate-900"
                         >
                             <span className="flex items-center gap-2">
                                 <BookOpen className="w-4 h-4 text-[#1769FF]" />
@@ -64,7 +64,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                     <div className="border border-slate-200 rounded-xl overflow-hidden">
                         <button
                             onClick={() => toggleAccordion('guides')}
-                            className="w-full p-3.5 bg-slate-50 flex items-center justify-between font-bold text-slate-900"
+                            className="w-full p-3.5 bg-slate-50 flex items-center justify-between font-semibold text-slate-900"
                         >
                             <span className="flex items-center gap-2">
                                 <FileText className="w-4 h-4 text-indigo-600" />
@@ -87,7 +87,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                     <div className="border border-slate-200 rounded-xl overflow-hidden">
                         <button
                             onClick={() => toggleAccordion('tutorials')}
-                            className="w-full p-3.5 bg-slate-50 flex items-center justify-between font-bold text-slate-900"
+                            className="w-full p-3.5 bg-slate-50 flex items-center justify-between font-semibold text-slate-900"
                         >
                             <span className="flex items-center gap-2">
                                 <GraduationCap className="w-4 h-4 text-emerald-600" />
@@ -111,7 +111,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                         <Link
                             href="/case-studies"
                             onClick={onClose}
-                            className="block p-3 border border-purple-100 bg-purple-50/50 rounded-xl font-bold text-purple-900 text-xs"
+                            className="block p-3 border border-purple-100 bg-purple-50/50 rounded-xl font-semibold text-purple-900 text-xs"
                         >
                             Case Studies →
                         </Link>
@@ -119,7 +119,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                         <Link
                             href="/resources/faqs"
                             onClick={onClose}
-                            className="block p-3 border border-slate-200 rounded-xl font-bold text-slate-800 text-xs"
+                            className="block p-3 border border-slate-200 rounded-xl font-semibold text-slate-800 text-xs"
                         >
                             FAQs Knowledge Base
                         </Link>
@@ -127,7 +127,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                         <Link
                             href="/resources/whitepapers"
                             onClick={onClose}
-                            className="block p-3 border border-slate-200 rounded-xl font-bold text-slate-800 text-xs"
+                            className="block p-3 border border-slate-200 rounded-xl font-semibold text-slate-800 text-xs"
                         >
                             Whitepapers & eBooks
                         </Link>
@@ -135,7 +135,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                         <Link
                             href="/resources/webinars"
                             onClick={onClose}
-                            className="block p-3 border border-slate-200 rounded-xl font-bold text-slate-800 text-xs"
+                            className="block p-3 border border-slate-200 rounded-xl font-semibold text-slate-800 text-xs"
                         >
                             Webinars
                         </Link>
@@ -143,7 +143,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                         <Link
                             href="/resources/glossary"
                             onClick={onClose}
-                            className="block p-3 border border-slate-200 rounded-xl font-bold text-slate-800 text-xs"
+                            className="block p-3 border border-slate-200 rounded-xl font-semibold text-slate-800 text-xs"
                         >
                             Tech Term Glossary
                         </Link>
@@ -163,7 +163,7 @@ export default function ResourcesMobileMenu({ isOpen, onClose }: ResourcesMobile
                     <Link
                         href="/resources"
                         onClick={onClose}
-                        className="w-full py-2.5 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-blue-500/30"
+                        className="w-full py-2.5 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-blue-500/30"
                     >
                         <span>Go to Resources Hub</span>
                         <ArrowRight className="w-4 h-4" />

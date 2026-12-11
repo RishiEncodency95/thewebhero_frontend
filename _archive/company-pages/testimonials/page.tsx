@@ -34,7 +34,7 @@ export default function TestimonialsPage() {
                         <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#1769FF] flex items-center justify-center mx-auto">
                             <MessageSquareQuote className="w-7 h-7" />
                         </div>
-                        <h3 className="text-xl font-bold text-slate-900">
+                        <h3 className="text-xl font-semibold text-slate-900">
                             Testimonials Verification in Progress
                         </h3>
                         <p className="text-slate-600 text-sm leading-relaxed">
@@ -47,7 +47,7 @@ export default function TestimonialsPage() {
                             <div key={t.id} className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
                                 <p className="text-slate-700 text-sm italic">"{t.quote}"</p>
                                 <div className="pt-3 border-t border-slate-100">
-                                    <h4 className="font-bold text-slate-900 text-sm">{t.authorName}</h4>
+                                    <h4 className="font-semibold text-slate-900 text-sm">{t.authorName}</h4>
                                     {t.authorRole && <p className="text-xs text-slate-500">{t.authorRole}, {t.companyName}</p>}
                                 </div>
                             </div>

@@ -15,7 +15,7 @@ export default function ProjectRelatedSection({ project }: ProjectRelatedSection
                     {/* Related Services */}
                     {project.services && project.services.length > 0 && (
                         <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
-                            <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
+                            <div className="flex items-center gap-2 text-slate-900 font-semibold text-base">
                                 <Layers className="w-5 h-5 text-[#1769FF]" />
                                 <h3>Related Services</h3>
                             </div>
@@ -38,7 +38,7 @@ export default function ProjectRelatedSection({ project }: ProjectRelatedSection
                     {/* Related Industry */}
                     {project.industry && (
                         <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
-                            <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
+                            <div className="flex items-center gap-2 text-slate-900 font-semibold text-base">
                                 <Building className="w-5 h-5 text-[#1769FF]" />
                                 <h3>Industry Domain</h3>
                             </div>
@@ -47,7 +47,7 @@ export default function ProjectRelatedSection({ project }: ProjectRelatedSection
                             </p>
                             <Link
                                 href={`/industries/${project.industrySlug || project.industry.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                                className="inline-flex items-center gap-2 text-xs font-bold text-[#1769FF] hover:underline"
+                                className="inline-flex items-center gap-2 text-xs font-semibold text-[#1769FF] hover:underline"
                             >
                                 <span>Explore {project.industry} Solutions</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
@@ -58,7 +58,7 @@ export default function ProjectRelatedSection({ project }: ProjectRelatedSection
                     {/* Related Solutions */}
                     {project.solutions && project.solutions.length > 0 && (
                         <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
-                            <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
+                            <div className="flex items-center gap-2 text-slate-900 font-semibold text-base">
                                 <Folder className="w-5 h-5 text-[#1769FF]" />
                                 <h3>Enterprise Solutions</h3>
                             </div>

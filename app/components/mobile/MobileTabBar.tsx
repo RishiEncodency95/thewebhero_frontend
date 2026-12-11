@@ -17,8 +17,7 @@ export default function MobileTabBar({ menuOpen, onMenu }: { menuOpen: boolean; 
     const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
     const tab = (active: boolean) =>
-        `flex flex-1 flex-col items-center justify-center gap-0.5 pt-1.5 text-[10.5px] font-semibold transition-colors ${
-            active ? 'text-purple-700' : 'text-slate-500 active:text-slate-900'
+        `flex flex-1 flex-col items-center justify-center gap-0.5 pt-1.5 text-[10.5px] font-semibold transition-colors ${active ? 'text-purple-700' : 'text-slate-500 active:text-slate-900'
         }`;
     const icon = (active: boolean) => `h-[22px] w-[22px] transition-transform ${active ? 'scale-110 stroke-[2.4]' : 'stroke-2'}`;
 
@@ -40,7 +39,7 @@ export default function MobileTabBar({ menuOpen, onMenu }: { menuOpen: boolean; 
                 })}
 
                 {/* Raised centre action */}
-                <Link href="/get-a-quote" className="relative flex flex-1 flex-col items-center justify-end pb-2 text-[10.5px] font-bold text-slate-800">
+                <Link href="/get-a-quote" className="relative flex flex-1 flex-col items-center justify-end pb-2 text-[10.5px] font-semibold text-slate-800">
                     <span className="absolute -top-5 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-purple-600 to-blue-600 text-white shadow-[0_10px_22px_-6px_rgba(124,58,237,0.7)] ring-4 ring-white">
                         <Send className="h-6 w-6 -translate-x-px translate-y-px" />
                     </span>

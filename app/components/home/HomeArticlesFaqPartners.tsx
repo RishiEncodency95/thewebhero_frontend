@@ -56,7 +56,7 @@ export default function HomeArticlesFaqPartners({ posts, faqs: faqEntries, insig
                     <div className="lg:col-span-6">
                         <div className="flex flex-wrap items-start justify-between gap-4">
                             <div>
-                                <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-blue-700">
+                                <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-blue-700">
                                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                                     {insights.eyebrow}
                                 </div>
@@ -130,7 +130,7 @@ export default function HomeArticlesFaqPartners({ posts, faqs: faqEntries, insig
                                             {art.category}
                                         </span>
 
-                                        <h3 className="mt-3 text-[16px] font-bold leading-snug text-[#0b1020]">
+                                        <h3 className="mt-3 text-[16px] font-semibold leading-snug text-[#0b1020]">
                                             <Link href={art.href} className="after:absolute after:inset-0 group-hover:text-[#2563eb]">
                                                 {art.title}
                                             </Link>
@@ -164,7 +164,7 @@ export default function HomeArticlesFaqPartners({ posts, faqs: faqEntries, insig
                     <div className="lg:col-span-6">
                         <div className="flex gap-6">
                             <div className="min-w-0 flex-1">
-                                <div className="inline-flex items-center gap-2 rounded-full bg-fuchsia-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-fuchsia-700">
+                                <div className="inline-flex items-center gap-2 rounded-full bg-fuchsia-50 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-fuchsia-700">
                                     <HelpCircle className="h-4 w-4" aria-hidden="true" />
                                     {faqHeading.eyebrow}
                                 </div>
@@ -197,7 +197,7 @@ export default function HomeArticlesFaqPartners({ posts, faqs: faqEntries, insig
                                         >
                                             <summary className="flex w-full cursor-pointer list-none items-center gap-3 px-4 py-3.5 text-left [&::-webkit-details-marker]:hidden">
                                                 <span
-                                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[12px] font-bold text-blue-600 transition-colors group-open:bg-[#2563eb] group-open:text-white"
+                                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[12px] font-semibold text-blue-600 transition-colors group-open:bg-[#2563eb] group-open:text-white"
                                                     aria-hidden="true"
                                                 >
                                                     {String(idx + 1).padStart(2, '0')}

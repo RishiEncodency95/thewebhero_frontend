@@ -55,7 +55,7 @@ export default async function TermsAndConditionsPage() {
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-10 text-slate-700 text-base leading-relaxed">
 
                     <section className="space-y-4">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                             1. Acceptance of Terms
                         </h2>
@@ -65,17 +65,17 @@ export default async function TermsAndConditionsPage() {
                     </section>
 
                     <section className="space-y-4 pt-6 border-t border-slate-200">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <FileText className="w-5 h-5 text-emerald-600" />
                             2. Non-Binding Quote Requests
                         </h2>
                         <p>
-                            Submitting a project inquiry or quote request via <Link href="/get-a-quote" className="text-emerald-600 font-bold hover:underline">/get-a-quote</Link> is free and non-binding. A quote submission does not constitute a binding commercial contract until a formal Master Services Agreement (MSA) or Statement of Work (SOW) is executed by both parties.
+                            Submitting a project inquiry or quote request via <Link href="/get-a-quote" className="text-emerald-600 font-semibold hover:underline">/get-a-quote</Link> is free and non-binding. A quote submission does not constitute a binding commercial contract until a formal Master Services Agreement (MSA) or Statement of Work (SOW) is executed by both parties.
                         </p>
                     </section>
 
                     <section className="space-y-4 pt-6 border-t border-slate-200">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <ShieldCheck className="w-5 h-5 text-emerald-600" />
                             3. Intellectual Property Rights
                         </h2>
@@ -85,7 +85,7 @@ export default async function TermsAndConditionsPage() {
                     </section>
 
                     <section className="space-y-4 pt-6 border-t border-slate-200">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <Scale className="w-5 h-5 text-emerald-600" />
                             4. Limitation of Liability & Contact
                         </h2>
@@ -93,7 +93,7 @@ export default async function TermsAndConditionsPage() {
                             TheWebHero shall not be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use our website or services.
                         </p>
                         <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-sm text-slate-800">
-                            Legal Contact: <a href={`mailto:${email}`} className="text-emerald-600 font-bold hover:underline">{email}</a>
+                            Legal Contact: <a href={`mailto:${email}`} className="text-emerald-600 font-semibold hover:underline">{email}</a>
                         </div>
                     </section>
 

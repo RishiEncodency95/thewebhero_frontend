@@ -215,7 +215,7 @@ export default function Footer({ settings, services, solutions, cities, countrie
                 <div className="pt-6 border-t border-slate-800/80 space-y-4 text-xs">
                     {/* Top Cities */}
                     <div>
-                        <h3 className="text-slate-400 font-bold uppercase tracking-wider text-[11px] mb-2">
+                        <h3 className="text-slate-400 font-semibold uppercase tracking-wider text-[11px] mb-2">
                             TOP CITIES (INDIA)
                         </h3>
                         <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-400 text-[12.5px] leading-relaxed">
@@ -237,7 +237,7 @@ export default function Footer({ settings, services, solutions, cities, countrie
 
                     {/* Top Countries */}
                     <div className="pt-2">
-                        <h3 className="text-slate-400 font-bold uppercase tracking-wider text-[11px] mb-2">
+                        <h3 className="text-slate-400 font-semibold uppercase tracking-wider text-[11px] mb-2">
                             TOP COUNTRIES WE SERVE
                         </h3>
                         <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-400 text-[12.5px] leading-relaxed">

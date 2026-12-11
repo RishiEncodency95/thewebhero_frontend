@@ -41,7 +41,7 @@ export default function PortfolioSpotlight({ project, onQuickView }: PortfolioSp
                 {/* Content */}
                 <div className="relative flex flex-col p-6 sm:p-8 lg:col-span-7 lg:p-10">
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 ring-1 ring-amber-200/70">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-700 ring-1 ring-amber-200/70">
                             <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                             Featured
                         </span>
@@ -82,7 +82,7 @@ export default function PortfolioSpotlight({ project, onQuickView }: PortfolioSp
                     {/* Footer: stack + actions */}
                     <div className="mt-6 flex flex-col gap-5 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-auto">
                         <div className="flex items-center gap-3">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Stack</span>
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Stack</span>
                             <div className="flex -space-x-1.5">
                                 {project.technologies.map((tech) => {
                                     const entry = tech.iconName ? TECH_ICON[tech.iconName] : undefined;
@@ -96,7 +96,7 @@ export default function PortfolioSpotlight({ project, onQuickView }: PortfolioSp
                                             {Icon ? (
                                                 <Icon className={`h-4 w-4 ${entry?.color}`} aria-label={tech.name} />
                                             ) : (
-                                                <span className="text-[10px] font-bold text-slate-600">{tech.name.slice(0, 2)}</span>
+                                                <span className="text-[10px] font-semibold text-slate-600">{tech.name.slice(0, 2)}</span>
                                             )}
                                         </span>
                                     );

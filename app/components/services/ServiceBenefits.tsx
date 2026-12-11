@@ -17,7 +17,7 @@ export default function ServiceBenefits({
         <section className="py-16 sm:py-20 bg-gradient-to-b from-slate-900 to-[#07112f] text-white">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-300 mb-3">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 mb-3">
                         <Award className="h-3.5 w-3.5" />
                         <span>Business Value</span>
                     </div>
@@ -39,7 +39,7 @@ export default function ServiceBenefits({
                                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400">
                                     <ShieldCheck className="h-5 w-5" />
                                 </div>
-                                <h3 className="text-lg font-bold text-white">
+                                <h3 className="text-lg font-semibold text-white">
                                     {benefit.title}
                                 </h3>
                             </div>

@@ -4,7 +4,7 @@ import React from 'react';
 export function Eyebrow({ children }: { children: React.ReactNode }) {
     return (
         <span className="inline-flex rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 p-px">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-purple-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-purple-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-pink-500 to-blue-500" />
                 {children}
             </span>

@@ -45,7 +45,7 @@ export default function BlogHeroArt() {
 
             {/* Floating chips */}
             <div className="absolute bottom-2 left-0 flex items-center gap-2.5 rounded-xl border border-white bg-white/95 py-2 pl-2 pr-4 shadow-[0_12px_30px_-8px_rgba(30,64,175,0.35)] motion-safe:animate-[twhFloat_6s_ease-in-out_infinite]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-semibold text-white">
                     {'</>'}
                 </span>
                 <span>

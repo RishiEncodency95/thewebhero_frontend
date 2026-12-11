@@ -21,7 +21,7 @@ export default function QuoteStepProject({ formData, onChange, errors, onNext, o
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             <div className="border-b border-slate-200 pb-4 mb-6">
-                <h2 className="text-xl font-bold text-slate-900">Step 2: Project Scope & Domain</h2>
+                <h2 className="text-xl font-semibold text-slate-900">Step 2: Project Scope & Domain</h2>
                 <p className="text-sm text-slate-600 mt-1">
                     Select your primary service interest and business classification.
                 </p>
@@ -43,9 +43,8 @@ export default function QuoteStepProject({ formData, onChange, errors, onNext, o
                             required
                             value={formData.service}
                             onChange={(e) => onChange({ service: e.target.value })}
-                            className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${
-                                errors.service ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
-                            }`}
+                            className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-lg text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition-all ${errors.service ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-300'
+                                }`}
                         >
                             <option value="">-- Select Primary Service --</option>
                             {serviceOptions.map((srv) => (
@@ -132,11 +131,10 @@ export default function QuoteStepProject({ formData, onChange, errors, onNext, o
                                 key={statusItem.id}
                                 type="button"
                                 onClick={() => onChange({ projectStatus: statusItem.id })}
-                                className={`text-left p-3.5 rounded-lg border transition-all ${
-                                    formData.projectStatus === statusItem.id
+                                className={`text-left p-3.5 rounded-lg border transition-all ${formData.projectStatus === statusItem.id
                                         ? 'bg-violet-50 border-violet-500 ring-2 ring-violet-500/20'
                                         : 'bg-slate-50 border-slate-300 hover:bg-slate-100'
-                                }`}
+                                    }`}
                             >
                                 <div className="flex items-center space-x-2">
                                     <Sparkles className={`w-4 h-4 ${formData.projectStatus === statusItem.id ? 'text-violet-600' : 'text-slate-400'}`} />

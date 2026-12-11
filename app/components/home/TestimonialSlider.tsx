@@ -53,14 +53,14 @@ export default function TestimonialSlider({ testimonials }: { testimonials: Slid
                                 {t.avatar ? (
                                     <Image src={t.avatar} alt="" fill sizes="48px" className="object-cover" />
                                 ) : (
-                                    <span className="flex h-full w-full items-center justify-center bg-slate-100 text-sm font-bold text-slate-600">
+                                    <span className="flex h-full w-full items-center justify-center bg-slate-100 text-sm font-semibold text-slate-600">
                                         {t.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}
                                     </span>
                                 )}
                             </span>
 
                             <span className="min-w-0">
-                                <cite className="block text-[15px] font-bold not-italic text-[#0b1020]">
+                                <cite className="block text-[15px] font-semibold not-italic text-[#0b1020]">
                                     {t.name}
                                 </cite>
                                 <span className="block text-[13px] text-slate-500">{t.title}</span>
@@ -107,9 +107,8 @@ export default function TestimonialSlider({ testimonials }: { testimonials: Slid
                         className="group flex h-6 items-center px-0.5"
                     >
                         <span
-                            className={`block h-1.5 rounded-full transition-all ${
-                                i === idx ? 'w-7 bg-[#3b5bfd]' : 'w-5 bg-slate-200 group-hover:bg-slate-300'
-                            }`}
+                            className={`block h-1.5 rounded-full transition-all ${i === idx ? 'w-7 bg-[#3b5bfd]' : 'w-5 bg-slate-200 group-hover:bg-slate-300'
+                                }`}
                         />
                     </button>
                 ))}

@@ -108,7 +108,7 @@ export default function TeamCard({ member, featured = false, badge }: TeamCardPr
                     <Photo member={member} sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 90vw" className="rounded-[18px]" />
                 </div>
                 {badge && (
-                    <span className="absolute left-5 top-5 whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-lg ring-2 ring-white">
+                    <span className="absolute left-5 top-5 whitespace-nowrap rounded-full bg-slate-900/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-lg ring-2 ring-white">
                         {badge}
                     </span>
                 )}

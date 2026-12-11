@@ -2,7 +2,7 @@ import NewTabLinks from "./components/NewTabLinks";
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 import Topbar from "./components/Topbar";
 import Navbar from "./components/Navbar";
@@ -14,10 +14,13 @@ import { getAllServices, getAllSolutions, getLocations, getNavigation, getSiteSe
 import { JsonLd } from "./lib/cms/seo";
 import { organizationSchema, websiteSchema } from "./lib/cms/schema";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -97,7 +100,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${geistMono.variable} h-full antialiased`}
     >
       {/* Bottom padding keeps content clear of the phone tab bar. */}
       <body suppressHydrationWarning className="min-h-full flex flex-col font-sans pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">

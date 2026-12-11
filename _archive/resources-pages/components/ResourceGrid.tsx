@@ -18,7 +18,7 @@ export default function ResourceGrid({ resources, onResetFilters }: ResourceGrid
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 text-[#1769FF] mb-4">
                     <BookOpen className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">
                     No Resources Found
                 </h3>
                 <p className="text-slate-600 max-w-md mx-auto text-sm mb-6 leading-relaxed">

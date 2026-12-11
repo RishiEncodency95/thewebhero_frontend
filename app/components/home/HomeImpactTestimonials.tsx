@@ -106,7 +106,7 @@ export default function HomeImpactTestimonials({
 
                     {/* ============ LEFT — Real Business Impact ============ */}
                     <div className={hasTestimonials ? 'lg:col-span-5' : 'lg:col-span-12'}>
-                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-blue-700">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-blue-700">
                             <Target className="h-4 w-4" aria-hidden="true" />
                             {why.eyebrow}
                         </div>
@@ -142,7 +142,7 @@ export default function HomeImpactTestimonials({
                                         <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${card.tile} text-white shadow-md transition-transform group-hover:scale-105`}>
                                             <card.Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                                         </span>
-                                        <h3 className="text-[14px] font-bold leading-tight text-[#0b1020]">
+                                        <h3 className="text-[14px] font-semibold leading-tight text-[#0b1020]">
                                             {card.title}
                                         </h3>
                                     </div>
@@ -159,48 +159,48 @@ export default function HomeImpactTestimonials({
 
                     {/* ============ RIGHT — Testimonials ============ */}
                     {hasTestimonials && (
-                    <div className="lg:col-span-7">
-                        <div className="relative">
-                            <div className="inline-flex items-center gap-2 rounded-full bg-pink-50 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-pink-600">
-                                <Quote className="h-4 w-4 fill-current" aria-hidden="true" />
-                                {heading.eyebrow}
-                            </div>
-
-                        <h2 className="text-lg lg:text-2xl mt-2 font-semibold tracking-tight text-slate-900 leading-tight">
-                                {splitHighlight(heading.title).map((part, i) =>
-                                    part.hl ? (
-                                        <span key={i} className="relative inline-block text-[#ec2c8a]">
-                                            {part.text}
-                                            <span aria-hidden="true" className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-[#ec2c8a]" />
-                                        </span>
-                                    ) : (
-                                        part.text
-                                    ),
-                                )}
-                            </h2>
-
-                            <p className="mt-3 max-w-xl text-[15px] leading-[1.6] text-slate-600 sm:text-[16px]">
-                                {heading.description}
-                            </p>
-
-                            {/* Handwritten note */}
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute right-0 top-0 hidden select-none xl:block"
-                            >
-                                <div className="-rotate-[8deg] text-right font-serif text-[15px] italic leading-tight text-[#3b5bfd]">
-                                    <span className="block">Client success</span>
-                                    <span className="block">is our success</span>
+                        <div className="lg:col-span-7">
+                            <div className="relative">
+                                <div className="inline-flex items-center gap-2 rounded-full bg-pink-50 px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-pink-600">
+                                    <Quote className="h-4 w-4 fill-current" aria-hidden="true" />
+                                    {heading.eyebrow}
                                 </div>
-                                <svg className="ml-auto mt-1 h-8 w-20 text-[#ec2c8a]" viewBox="0 0 80 32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                                    <path d="M4 4 C 10 22, 30 30, 58 22" />
-                                    <path d="M50 26 L 60 21 L 56 13" />
-                                </svg>
-                            </div>
-                        </div>
 
-                        <TestimonialSlider testimonials={testimonials} />
-                    </div>
+                                <h2 className="text-lg lg:text-2xl mt-2 font-semibold tracking-tight text-slate-900 leading-tight">
+                                    {splitHighlight(heading.title).map((part, i) =>
+                                        part.hl ? (
+                                            <span key={i} className="relative inline-block text-[#ec2c8a]">
+                                                {part.text}
+                                                <span aria-hidden="true" className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-[#ec2c8a]" />
+                                            </span>
+                                        ) : (
+                                            part.text
+                                        ),
+                                    )}
+                                </h2>
+
+                                <p className="mt-3 max-w-xl text-[15px] leading-[1.6] text-slate-600 sm:text-[16px]">
+                                    {heading.description}
+                                </p>
+
+                                {/* Handwritten note */}
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute right-0 top-0 hidden select-none xl:block"
+                                >
+                                    <div className="-rotate-[8deg] text-right font-serif text-[15px] italic leading-tight text-[#3b5bfd]">
+                                        <span className="block">Client success</span>
+                                        <span className="block">is our success</span>
+                                    </div>
+                                    <svg className="ml-auto mt-1 h-8 w-20 text-[#ec2c8a]" viewBox="0 0 80 32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                                        <path d="M4 4 C 10 22, 30 30, 58 22" />
+                                        <path d="M50 26 L 60 21 L 56 13" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <TestimonialSlider testimonials={testimonials} />
+                        </div>
                     )}
 
                 </div>

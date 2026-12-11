@@ -55,7 +55,7 @@ export default async function CompanyHubPage() {
             <section className="w-full px-4 pt-12 lg:px-20 lg:pt-16">
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                     <div className="rounded-[26px] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-8 lg:col-span-7">
-                        <p className="text-xs font-bold uppercase tracking-wider text-purple-600">Who we are</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">Who we are</p>
                         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                             A focused team for{' '}
                             <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
@@ -66,11 +66,11 @@ export default async function CompanyHubPage() {
 
                         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div className="rounded-2xl bg-gradient-to-br from-pink-50 to-purple-50 p-5 ring-1 ring-purple-100">
-                                <p className="text-xs font-bold uppercase tracking-wider text-pink-600">Mission</p>
+                                <p className="text-xs font-semibold uppercase tracking-wider text-pink-600">Mission</p>
                                 <p className="mt-2 text-[14px] leading-relaxed text-slate-700">{company.mission}</p>
                             </div>
                             <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 p-5 ring-1 ring-blue-100">
-                                <p className="text-xs font-bold uppercase tracking-wider text-blue-600">Vision</p>
+                                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">Vision</p>
                                 <p className="mt-2 text-[14px] leading-relaxed text-slate-700">{company.vision}</p>
                             </div>
                         </div>

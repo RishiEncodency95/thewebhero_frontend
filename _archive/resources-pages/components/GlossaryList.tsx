@@ -49,9 +49,9 @@ export default function GlossaryList({ terms }: GlossaryListProps) {
                         <button
                             key={letter}
                             onClick={() => setSelectedLetter(letter)}
-                            className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${selectedLetter === letter
-                                    ? 'bg-[#1769FF] text-white shadow-sm'
-                                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                            className={`w-8 h-8 rounded-lg text-xs font-semibold transition-all ${selectedLetter === letter
+                                ? 'bg-[#1769FF] text-white shadow-sm'
+                                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                                 }`}
                         >
                             {letter}
@@ -74,7 +74,7 @@ export default function GlossaryList({ terms }: GlossaryListProps) {
                         >
                             <div>
                                 <div className="flex items-center justify-between mb-2">
-                                    <h3 className="text-lg font-bold text-slate-900">
+                                    <h3 className="text-lg font-semibold text-slate-900">
                                         {term.term || term.title}
                                     </h3>
                                     <span className="w-6 h-6 rounded-md bg-blue-50 text-[#1769FF] text-xs font-extrabold flex items-center justify-center">

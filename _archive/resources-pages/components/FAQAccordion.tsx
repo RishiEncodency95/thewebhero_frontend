@@ -27,7 +27,7 @@ export default function FAQAccordion({ faqs }: FAQAccordionProps) {
                     >
                         <button
                             onClick={() => setOpenIndex(isOpen ? null : index)}
-                            className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
+                            className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-[#1769FF]"
                             aria-expanded={isOpen}
                         >
                             <span className="flex items-center gap-3">

@@ -58,13 +58,13 @@ export default function IndustriesMobileMenu({ isOpen, onClose, categories }: In
                     <Link
                         href="/industries"
                         onClick={onClose}
-                        className="flex items-center justify-between rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 p-3.5 text-sm font-bold text-white shadow-md shadow-blue-500/20 mb-4 hover:shadow-lg hover:shadow-blue-500/30"
+                        className="flex items-center justify-between rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 p-3.5 text-sm font-semibold text-white shadow-md shadow-blue-500/20 mb-4 hover:shadow-lg hover:shadow-blue-500/30"
                     >
                         <span>Explore All Target Industries</span>
                         <ArrowRight className="h-4 w-4" />
                     </Link>
 
-                    <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-2 mb-1">
                         Sectors ({categories.length})
                     </div>
 
@@ -77,7 +77,7 @@ export default function IndustriesMobileMenu({ isOpen, onClose, categories }: In
                             >
                                 <button
                                     onClick={() => toggleCategory(cat.slug)}
-                                    className="w-full flex items-center justify-between p-3.5 text-left font-bold text-slate-900 hover:text-blue-600"
+                                    className="w-full flex items-center justify-between p-3.5 text-left font-semibold text-slate-900 hover:text-blue-600"
                                 >
                                     <span className="text-sm">{cat.name}</span>
                                     <ChevronDown
@@ -118,7 +118,7 @@ export default function IndustriesMobileMenu({ isOpen, onClose, categories }: In
                     <Link
                         href="/get-a-quote"
                         onClick={onClose}
-                        className="block w-full text-center rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 py-3 text-xs font-bold text-white shadow-md hover:shadow-lg hover:shadow-blue-500/30"
+                        className="block w-full text-center rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 py-3 text-xs font-semibold text-white shadow-md hover:shadow-lg hover:shadow-blue-500/30"
                     >
                         Get an Industry Consultation →
                     </Link>

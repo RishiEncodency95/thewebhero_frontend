@@ -40,7 +40,7 @@ export default function ResourcesHubPage() {
             {primaryFeatured && (
                 <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="mb-6">
-                        <span className="text-xs font-bold text-[#1769FF] uppercase tracking-wider block mb-1">
+                        <span className="text-xs font-semibold text-[#1769FF] uppercase tracking-wider block mb-1">
                             FEATURED ARTICLE
                         </span>
                         <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -59,7 +59,7 @@ export default function ResourcesHubPage() {
             <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
                     <div>
-                        <span className="text-xs font-bold text-[#1769FF] uppercase tracking-wider block mb-1">
+                        <span className="text-xs font-semibold text-[#1769FF] uppercase tracking-wider block mb-1">
                             LATEST PUBLICATIONS
                         </span>
                         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -69,7 +69,7 @@ export default function ResourcesHubPage() {
 
                     <Link
                         href="/resources/blog"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1769FF] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1769FF] hover:underline"
                     >
                         <span>View All Blog Articles</span>
                         <ArrowRight className="w-4 h-4" />

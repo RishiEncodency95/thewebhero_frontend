@@ -18,7 +18,7 @@ export default function IndustryChallenges({
         <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 mb-3">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 mb-3">
                         <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
                         <span>Industry Challenges & Solutions</span>
                     </div>
@@ -35,7 +35,7 @@ export default function IndustryChallenges({
                         >
                             <div>
                                 <div className="mb-4 flex items-center justify-between">
-                                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs">
                                         0{idx + 1}
                                     </span>
                                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
@@ -63,7 +63,7 @@ export default function IndustryChallenges({
 
                             <Link
                                 href="/solutions"
-                                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700"
                             >
                                 <span>Explore Related Software Solutions</span>
                                 <ArrowRight className="h-3.5 w-3.5" />

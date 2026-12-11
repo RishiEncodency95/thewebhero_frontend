@@ -97,7 +97,7 @@ export default function MobileMenuSheet({ isOpen, onClose, onOpenSection, contac
                         </div>
                     )}
 
-                    <p className="mb-2.5 mt-6 px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Explore</p>
+                    <p className="mb-2.5 mt-6 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Explore</p>
                     <div className="grid grid-cols-2 gap-2.5">
                         {SECTIONS.map(({ key, label, hint, Icon, tone }) => (
                             <button
@@ -109,13 +109,13 @@ export default function MobileMenuSheet({ isOpen, onClose, onOpenSection, contac
                                 <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${tone} text-white shadow-sm`}>
                                     <Icon className="h-5 w-5" />
                                 </span>
-                                <span className="mt-2.5 text-[14.5px] font-bold text-slate-900">{label}</span>
+                                <span className="mt-2.5 text-[14.5px] font-semibold text-slate-900">{label}</span>
                                 <span className="text-[12px] text-slate-500">{hint}</span>
                             </button>
                         ))}
                     </div>
 
-                    <p className="mb-2.5 mt-6 px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Company</p>
+                    <p className="mb-2.5 mt-6 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Company</p>
                     <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
                         {PAGES.map(({ href, label, Icon }) => (
                             <li key={href}>
@@ -135,7 +135,7 @@ export default function MobileMenuSheet({ isOpen, onClose, onOpenSection, contac
                         <Link
                             href="/get-a-quote"
                             onClick={onClose}
-                            className="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-[14px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(124,58,237,0.8)]"
+                            className="flex h-12 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-600 to-blue-600 text-[14px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(124,58,237,0.8)]"
                         >
                             Get a Quote <ArrowRight className="h-4 w-4" />
                         </Link>

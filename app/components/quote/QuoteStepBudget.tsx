@@ -19,7 +19,7 @@ export default function QuoteStepBudget({ formData, onChange, onNext, onBack }: 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             <div className="border-b border-slate-200 pb-4 mb-6">
-                <h2 className="text-xl font-bold text-slate-900">Step 4: Budget & Timeline Expectations</h2>
+                <h2 className="text-xl font-semibold text-slate-900">Step 4: Budget & Timeline Expectations</h2>
                 <p className="text-sm text-slate-600 mt-1">
                     Providing estimated ranges helps us structure suitable development phases and team composition.
                 </p>
@@ -42,11 +42,10 @@ export default function QuoteStepBudget({ formData, onChange, onNext, onBack }: 
                                     key={range}
                                     type="button"
                                     onClick={() => onChange({ budget: range })}
-                                    className={`py-3 px-3.5 rounded-lg border text-xs sm:text-sm font-semibold text-center transition-all ${
-                                        isSelected
+                                    className={`py-3 px-3.5 rounded-lg border text-xs sm:text-sm font-semibold text-center transition-all ${isSelected
                                             ? 'bg-violet-50 border-violet-500 text-violet-800 ring-2 ring-violet-500/20 shadow-sm'
                                             : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
-                                    }`}
+                                        }`}
                                 >
                                     {range}
                                 </button>
@@ -74,11 +73,10 @@ export default function QuoteStepBudget({ formData, onChange, onNext, onBack }: 
                                     key={tRange}
                                     type="button"
                                     onClick={() => onChange({ timeline: tRange })}
-                                    className={`py-3 px-3.5 rounded-lg border text-xs sm:text-sm font-medium text-center transition-all ${
-                                        isSelected
+                                    className={`py-3 px-3.5 rounded-lg border text-xs sm:text-sm font-medium text-center transition-all ${isSelected
                                             ? 'bg-violet-50 border-violet-500 text-violet-800 ring-2 ring-violet-500/20 shadow-sm'
                                             : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
-                                    }`}
+                                        }`}
                                 >
                                     {tRange}
                                 </button>
@@ -104,11 +102,10 @@ export default function QuoteStepBudget({ formData, onChange, onNext, onBack }: 
                                         key={p}
                                         type="button"
                                         onClick={() => onChange({ priority: p })}
-                                        className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-all ${
-                                            isSelected
+                                        className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-all ${isSelected
                                                 ? 'bg-slate-900 text-violet-400 border-slate-900 shadow-sm'
                                                 : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
-                                        }`}
+                                            }`}
                                     >
                                         {p}
                                     </button>

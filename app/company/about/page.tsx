@@ -49,7 +49,7 @@ export default async function AboutUsPage() {
                     </div>
 
                     <div className="rounded-[26px] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-8 lg:col-span-5">
-                        <p className="text-xs font-bold uppercase tracking-wider text-purple-600">What we do</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">What we do</p>
                         <ul className="mt-4 divide-y divide-slate-100">
                             {company.capabilities.map((cap) => (
                                 <li key={cap} className="flex items-start gap-3 py-3 text-[14.5px] font-medium text-slate-700">
@@ -75,7 +75,7 @@ export default async function AboutUsPage() {
                             <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${tone} text-white shadow-lg`}>
                                 <Icon className="h-5 w-5" />
                             </span>
-                            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">{label}</p>
+                            <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
                             <h3 className="mt-1 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">{title}</h3>
                             <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{text}</p>
                         </div>

@@ -26,7 +26,7 @@ export default function ProjectGallery({ gallery, coverImage, projectTitle }: Pr
         <section className="py-12 sm:py-16 bg-white border-b border-slate-100">
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="max-w-3xl mb-10">
-                    <span className="text-xs font-bold text-[#1559d6] uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-semibold text-[#1559d6] uppercase tracking-wider block mb-2">
                         UI/UX SHOWCASE & GALLERY
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -57,7 +57,7 @@ export default function ProjectGallery({ gallery, coverImage, projectTitle }: Pr
                                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 backdrop-blur-md text-slate-900 text-xs font-bold shadow-lg">
+                                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 backdrop-blur-md text-slate-900 text-xs font-semibold shadow-lg">
                                     <ZoomIn className="w-4 h-4 text-[#1769FF]" />
                                     <span>Expand Screenshot</span>
                                 </span>

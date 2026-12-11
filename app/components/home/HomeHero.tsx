@@ -25,20 +25,20 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                         {/* The pill badge sits inside the H1 so its keyword phrase
                             ("Web & App Development Company in Ghaziabad") counts as the page heading. */}
                         <h1 className="space-y-6">
-                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-200/80 bg-blue-50/60 shadow-sm backdrop-blur-md">
-                            <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
-                            <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">
-                                {hero.eyebrow}
+                            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-200/80 bg-blue-50/60 shadow-sm backdrop-blur-md">
+                                <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
+                                <span className="text-xs font-semibold text-blue-700 tracking-wider uppercase">
+                                    {hero.eyebrow}
+                                </span>
                             </span>
-                        </span>
 
-                        {/* Main Headline */}
-                        <span className="block text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-slate-900">
-                            <span className="block">{firstWord}{restWords.length > 0 && <> <span className="bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">{restWords.join(' ')}</span></>}</span>
-                            <span className="block mt-1">
-                                <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent"> {hero.titleLine2}</span>
+                            {/* Main Headline */}
+                            <span className="block text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-slate-900">
+                                <span className="block">{firstWord}{restWords.length > 0 && <> <span className="bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">{restWords.join(' ')}</span></>}</span>
+                                <span className="block mt-1">
+                                    <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent"> {hero.titleLine2}</span>
+                                </span>
                             </span>
-                        </span>
                         </h1>
 
                         {/* Subtitle */}
@@ -67,22 +67,22 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                         {/* Social Proof Trust Stack */}
                         <div className="flex items-center gap-4 pt-4 border-t border-slate-200 max-w-md">
                             <div className="flex -space-x-3">
-                                <div className="w-9 h-9 rounded-full border-2 border-white bg-slate-800 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                                <div className="w-9 h-9 rounded-full border-2 border-white bg-slate-800 flex items-center justify-center font-semibold text-xs text-white shadow-md">
                                     TH
                                 </div>
-                                <div className="w-9 h-9 rounded-full border-2 border-white bg-purple-600 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                                <div className="w-9 h-9 rounded-full border-2 border-white bg-purple-600 flex items-center justify-center font-semibold text-xs text-white shadow-md">
                                     WH
                                 </div>
-                                <div className="w-9 h-9 rounded-full border-2 border-white bg-pink-600 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                                <div className="w-9 h-9 rounded-full border-2 border-white bg-pink-600 flex items-center justify-center font-semibold text-xs text-white shadow-md">
                                     IT
                                 </div>
-                                <div className="w-9 h-9 rounded-full border-2 border-white bg-blue-600 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                                <div className="w-9 h-9 rounded-full border-2 border-white bg-blue-600 flex items-center justify-center font-semibold text-xs text-white shadow-md">
                                     AI
                                 </div>
                             </div>
                             <div>
                                 <p className="text-[16px] text-slate-600 font-medium">
-                                    Trusted by <span className="text-slate-900 font-bold">100+</span> businesses worldwide
+                                    Trusted by <span className="text-slate-900 font-semibold">100+</span> businesses worldwide
                                 </p>
                             </div>
                         </div>
@@ -134,7 +134,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 1: Web Development (Top Center/Left) */}
-                            <div className="absolute top-10 left-8 sm:left-12 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(59,130,246,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-1 backdrop-blur-md z-20">
+                            <div className="absolute top-10 left-8 sm:left-12 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(59,130,246,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-1 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
                                     <Globe className="w-3.5 h-3.5" />
                                 </div>
@@ -142,7 +142,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 2: Mobile Apps (Mid-Left) */}
-                            <div className="absolute top-1/3 -left-4 sm:-left-12 2xl:-left-20 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(168,85,247,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-2 backdrop-blur-md z-20">
+                            <div className="absolute top-1/3 -left-4 sm:-left-12 2xl:-left-20 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(168,85,247,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-2 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
                                     <Smartphone className="w-3.5 h-3.5" />
                                 </div>
@@ -150,7 +150,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 3: Mobile Apps (Mid-Left) */}
-                            <div className="absolute top-2/3 -left-4 sm:-left-12 2xl:-left-18 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(168,85,247,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-2 backdrop-blur-md z-20">
+                            <div className="absolute top-2/3 -left-4 sm:-left-12 2xl:-left-18 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(168,85,247,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-2 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
                                     <Smartphone className="w-3.5 h-3.5" />
                                 </div>
@@ -158,7 +158,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 4: Cloud & DevOps (Top-Right) */}
-                            <div className="absolute top-10 right-0 sm:right-0 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(236,72,153,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-3 backdrop-blur-md z-20">
+                            <div className="absolute top-10 right-0 sm:right-0 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(236,72,153,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-3 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center">
                                     <Cloud className="w-3.5 h-3.5" />
                                 </div>
@@ -166,7 +166,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 4: Custom Software (Bottom-Left) */}
-                            <div className="absolute bottom-6 left-0 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-4 backdrop-blur-md z-20">
+                            <div className="absolute bottom-6 left-0 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-4 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                     <Code2 className="w-3.5 h-3.5" />
                                 </div>
@@ -174,7 +174,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 5: IT Support (Top-Right) */}
-                            <div className="absolute top-1/3 -right-4 sm:-right-12 2xl:-right-20 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-4 backdrop-blur-md z-20">
+                            <div className="absolute top-1/3 -right-4 sm:-right-12 2xl:-right-20 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-4 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                     <Code2 className="w-3.5 h-3.5" />
                                 </div>
@@ -182,7 +182,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 6: Ecommerce (Bottom-Right) */}
-                            <div className="absolute top-2/3 -right-4 sm:-right-12 2xl:-right-20 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-4 backdrop-blur-md z-20">
+                            <div className="absolute top-2/3 -right-4 sm:-right-12 2xl:-right-20 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-4 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                     <Code2 className="w-3.5 h-3.5" />
                                 </div>
@@ -190,7 +190,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                             </div>
 
                             {/* Badge 7: AI & Automation (Bottom-Right) */}
-                            <div className="absolute bottom-6 -right-2 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 animate-float-4 backdrop-blur-md z-20">
+                            <div className="absolute bottom-6 -right-2 bg-white/95 border border-slate-200/90 px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.15)] flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 animate-float-4 backdrop-blur-md z-20">
                                 <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                     <Code2 className="w-3.5 h-3.5" />
                                 </div>

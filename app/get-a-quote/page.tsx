@@ -67,7 +67,7 @@ export default async function GetAQuotePage() {
                     <aside className="lg:col-span-4">
                         <div className="space-y-5 lg:sticky lg:top-24">
                             <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-                                <p className="text-xs font-bold uppercase tracking-wider text-purple-600">What to expect</p>
+                                <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">What to expect</p>
                                 <ul className="mt-4 space-y-4">
                                     {ASSURANCES.map(({ Icon, title, text }) => (
                                         <li key={title} className="flex gap-3">

@@ -61,7 +61,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                     <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500 text-[10.5px] font-bold text-white">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500 text-[10.5px] font-semibold text-white">
                             TW
                         </span>
                         <span className="truncate text-[13px] font-medium text-slate-700">

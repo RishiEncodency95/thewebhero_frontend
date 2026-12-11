@@ -14,7 +14,7 @@ export default function QuoteSuccess({ requestId, message, onResetForm }: Props)
                 <CheckCircle2 className="w-10 h-10" />
             </div>
 
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                 Inquiry Received
             </span>
 
@@ -29,39 +29,39 @@ export default function QuoteSuccess({ requestId, message, onResetForm }: Props)
             {requestId && (
                 <div className="inline-flex items-center space-x-2 bg-slate-900 text-white px-5 py-2.5 rounded-lg text-sm font-mono mb-8 border border-slate-800 shadow-sm">
                     <span className="text-slate-400">Reference ID:</span>
-                    <span className="text-emerald-400 font-bold">{requestId}</span>
+                    <span className="text-emerald-400 font-semibold">{requestId}</span>
                 </div>
             )}
 
             {/* Next Steps Timeline */}
             <div className="text-left bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
                     <FileText className="w-4 h-4 text-emerald-600" />
                     What Happens Next?
                 </h3>
                 <ol className="space-y-4 text-sm text-slate-700">
                     <li className="flex items-start space-x-3">
-                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                             1
                         </span>
                         <div>
-                            <span className="font-bold text-slate-900">Technical Scope Review:</span> Our lead engineering team reviews your requirements and technical preferences.
+                            <span className="font-semibold text-slate-900">Technical Scope Review:</span> Our lead engineering team reviews your requirements and technical preferences.
                         </div>
                     </li>
                     <li className="flex items-start space-x-3">
-                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                             2
                         </span>
                         <div>
-                            <span className="font-bold text-slate-900">Direct Follow-Up:</span> We reach out via your preferred contact method to clarify any ambiguous scope items or schedule a call.
+                            <span className="font-semibold text-slate-900">Direct Follow-Up:</span> We reach out via your preferred contact method to clarify any ambiguous scope items or schedule a call.
                         </div>
                     </li>
                     <li className="flex items-start space-x-3">
-                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
                             3
                         </span>
                         <div>
-                            <span className="font-bold text-slate-900">Tailored Proposal:</span> You receive a detailed breakdown of milestone phases, architecture recommendation, and timeline estimate.
+                            <span className="font-semibold text-slate-900">Tailored Proposal:</span> You receive a detailed breakdown of milestone phases, architecture recommendation, and timeline estimate.
                         </div>
                     </li>
                 </ol>

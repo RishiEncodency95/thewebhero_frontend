@@ -44,15 +44,15 @@ export default function HomeAbout({ content }: { content: HomeSections['about'] 
                         </p>
 
                         {content.buttonLabel && (
-                        <div className="pt-2">
-                            <Link
-                                href={content.buttonHref || '/company/about'}
-                                className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-sm shadow-[0_10px_20px_rgba(37,99,235,0.25)] transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
-                            >
-                                <span>{content.buttonLabel}</span>
-                                <ArrowRight className="w-4 h-4" />
-                            </Link>
-                        </div>
+                            <div className="pt-2">
+                                <Link
+                                    href={content.buttonHref || '/company/about'}
+                                    className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-sm shadow-[0_10px_20px_rgba(37,99,235,0.25)] transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
+                                >
+                                    <span>{content.buttonLabel}</span>
+                                    <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </div>
                         )}
                     </div>
 
@@ -211,7 +211,7 @@ export default function HomeAbout({ content }: { content: HomeSections['about'] 
                                         <IconComponent className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                                        <h3 className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
                                             {feature.title}
                                         </h3>
                                         <p className="text-xs text-slate-500">

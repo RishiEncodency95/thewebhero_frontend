@@ -53,9 +53,9 @@ export default async function PrivacyPolicyPage() {
             {/* Content Body */}
             <div className="w-full px-4 sm:px-6 lg:px-20 py-12">
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-10 text-slate-700 text-base leading-relaxed">
-                    
+
                     <section className="space-y-4">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <Eye className="w-5 h-5 text-emerald-600" />
                             1. Information We Collect
                         </h2>
@@ -70,7 +70,7 @@ export default async function PrivacyPolicyPage() {
                     </section>
 
                     <section className="space-y-4 pt-6 border-t border-slate-200">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <Server className="w-5 h-5 text-emerald-600" />
                             2. How We Use Your Information
                         </h2>
@@ -86,7 +86,7 @@ export default async function PrivacyPolicyPage() {
                     </section>
 
                     <section className="space-y-4 pt-6 border-t border-slate-200">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <Lock className="w-5 h-5 text-emerald-600" />
                             3. Data Security & Storage
                         </h2>
@@ -101,7 +101,7 @@ export default async function PrivacyPolicyPage() {
                     </section>
 
                     <section className="space-y-4 pt-6 border-t border-slate-200">
-                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 flex items-center gap-2">
                             <UserCheck className="w-5 h-5 text-emerald-600" />
                             4. Your Privacy Rights & Contact
                         </h2>
@@ -112,7 +112,7 @@ export default async function PrivacyPolicyPage() {
                             If you have questions about this Privacy Policy or wish to exercise your data rights, please contact our team at:
                         </p>
                         <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-sm text-slate-800">
-                            Email: <a href={`mailto:${email}`} className="text-emerald-600 font-bold hover:underline">{email}</a>
+                            Email: <a href={`mailto:${email}`} className="text-emerald-600 font-semibold hover:underline">{email}</a>
                         </div>
                     </section>
 

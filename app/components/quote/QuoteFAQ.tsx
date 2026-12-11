@@ -54,7 +54,7 @@ export default function QuoteFAQ({ faqs }: { faqs: FaqEntry[] }) {
                             className="group rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] open:shadow-[0_12px_30px_-16px_rgba(35,75,125,0.25)]"
                         >
                             <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-50 font-mono text-[11px] font-bold text-violet-600 group-open:bg-gradient-to-br group-open:from-pink-500 group-open:to-purple-600 group-open:text-white">
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-50 font-mono text-[11px] font-semibold text-violet-600 group-open:bg-gradient-to-br group-open:from-pink-500 group-open:to-purple-600 group-open:text-white">
                                     {String(i + 1).padStart(2, '0')}
                                 </span>
                                 <span className="flex-1 text-[15px] font-semibold text-slate-900">{faq.question}</span>

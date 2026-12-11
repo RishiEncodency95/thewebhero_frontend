@@ -68,7 +68,7 @@ export default async function WhyUsPage() {
             <section className="w-full px-4 pb-12 lg:px-20 lg:pb-16">
                 <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-10 lg:grid-cols-12">
                     <div className="lg:col-span-5">
-                        <p className="text-xs font-bold uppercase tracking-wider text-purple-600">No black boxes</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">No black boxes</p>
                         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                             What you{' '}
                             <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">receive</span>{' '}

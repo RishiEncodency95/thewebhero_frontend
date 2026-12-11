@@ -16,7 +16,7 @@ export default function ServiceCTA({ title }: ServiceCTAProps) {
             <div className="pointer-events-none absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-purple-400/20 blur-3xl" />
 
             <div className="relative w-full px-4 sm:px-6 lg:px-20 text-center">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md mb-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md mb-6">
                     <Rocket className="h-3.5 w-3.5 text-yellow-300" />
                     <span>Ready To Scale?</span>
                 </div>
@@ -40,7 +40,7 @@ export default function ServiceCTA({ title }: ServiceCTAProps) {
 
                     <Link
                         href="/contact"
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/20"
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20"
                     >
                         <MessageSquare className="h-4 w-4" />
                         <span>Schedule a Consultation</span>

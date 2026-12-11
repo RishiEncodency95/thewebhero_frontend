@@ -42,13 +42,12 @@ export default function QuoteProgress({ currentStep, onStepClick }: QuoteProgres
                                 className="group flex flex-col items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:cursor-default"
                             >
                                 <span
-                                    className={`flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-bold transition-all ${
-                                        done
+                                    className={`flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-semibold transition-all ${done
                                             ? 'bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-sm group-hover:scale-110'
                                             : current
-                                              ? 'bg-white text-violet-700 shadow-md ring-4 ring-violet-200'
-                                              : 'border border-slate-300 bg-white text-slate-400'
-                                    }`}
+                                                ? 'bg-white text-violet-700 shadow-md ring-4 ring-violet-200'
+                                                : 'border border-slate-300 bg-white text-slate-400'
+                                        }`}
                                 >
                                     {done ? <Check className="h-4 w-4" /> : step.number}
                                 </span>

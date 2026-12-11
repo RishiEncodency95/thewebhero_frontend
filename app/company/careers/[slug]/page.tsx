@@ -83,16 +83,16 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
         ...(isRemote
             ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'India' } }
             : {
-                  jobLocation: {
-                      '@type': 'Place',
-                      address: {
-                          '@type': 'PostalAddress',
-                          addressLocality: job.location,
-                          addressRegion: settings.contact.address.region,
-                          addressCountry: settings.contact.address.country,
-                      },
-                  },
-              }),
+                jobLocation: {
+                    '@type': 'Place',
+                    address: {
+                        '@type': 'PostalAddress',
+                        addressLocality: job.location,
+                        addressRegion: settings.contact.address.region,
+                        addressCountry: settings.contact.address.country,
+                    },
+                },
+            }),
         directApply: false,
         url: `${SITE_URL}/company/careers/${job.slug}`,
     };
@@ -159,7 +159,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                     <div className="space-y-6 lg:col-span-8">
                         <div className={card}>
-                            <p className="text-xs font-bold uppercase tracking-wider text-purple-600">About the role</p>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">About the role</p>
                             <p className="mt-3 text-[15px] leading-[1.8] text-slate-700 sm:text-[17px]">{job.description}</p>
                         </div>
 
@@ -191,7 +191,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                                 <dl className="grid grid-cols-2 gap-4">
                                     {facts.map(({ label, value, Icon }) => (
                                         <div key={label} className="rounded-2xl bg-slate-50 p-3.5 ring-1 ring-slate-200/70">
-                                            <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                            <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                                                 <Icon className="h-3.5 w-3.5" />
                                                 {label}
                                             </dt>
@@ -202,7 +202,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
                                 {job.benefits && job.benefits.length > 0 && (
                                     <div className="mt-6">
-                                        <p className="text-xs font-bold uppercase tracking-wider text-purple-600">Perks</p>
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-purple-600">Perks</p>
                                         <ul className="mt-3 space-y-2">
                                             {job.benefits.map((b) => (
                                                 <li key={b} className="flex items-center gap-2 text-[14px] text-slate-700">

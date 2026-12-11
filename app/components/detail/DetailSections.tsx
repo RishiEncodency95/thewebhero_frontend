@@ -35,7 +35,7 @@ export function WhySection({
             <div className={`${WRAP} grid grid-cols-1 items-center gap-10 lg:grid-cols-2`}>
                 <div>
                     <Eyebrow>{eyebrow}</Eyebrow>
-                    <h2 className="mt-3 text-[26px] font-bold leading-tight tracking-[-0.02em] text-slate-900 sm:text-3xl lg:text-[34px]">
+                    <h2 className="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.02em] text-slate-900 sm:text-3xl lg:text-[34px]">
                         {lead}<br className="hidden sm:block" /> <Accent>{accent}</Accent>
                     </h2>
                     <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-base">{text}</p>
@@ -53,7 +53,7 @@ export function WhySection({
                                 <span className={`flex h-9 w-9 items-center justify-center rounded-xl shadow-sm ring-1 ${tile}`}>
                                     <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                                 </span>
-                                <h3 className="mt-2 text-[16px] font-bold text-slate-900">{card.title}</h3>
+                                <h3 className="mt-2 text-[16px] font-semibold text-slate-900">{card.title}</h3>
                                 <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">{card.description}</p>
                             </div>
                         );
@@ -114,7 +114,7 @@ export function OfferingsGrid({
                                         </span>
                                     )}
                                 </div>
-                                <h3 className="mt-4 text-[16px] font-bold leading-snug text-slate-900 group-hover:text-purple-700">{title}</h3>
+                                <h3 className="mt-4 text-[16px] font-semibold leading-snug text-slate-900 group-hover:text-purple-700">{title}</h3>
                                 <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">{description}</p>
                             </>
                         );
@@ -175,7 +175,7 @@ export function ProcessSteps({
                                         <Icon className="h-6 w-6" aria-hidden="true" />
                                     </span>
                                     <span
-                                        className={`mt-3 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${num} ${animated ? processMotion.stepPulse : ''}`}
+                                        className={`mt-3 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${num} ${animated ? processMotion.stepPulse : ''}`}
                                         style={animated ? { '--process-delay': `${i * stepInterval}s` } as React.CSSProperties : undefined}
                                     >
                                         {String(i + 1).padStart(2, '0')}
@@ -270,8 +270,8 @@ export function ValueSection({
                     <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#ffa04d]/30 blur-3xl" />
                     <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-[#5b9dff]/30 blur-3xl" />
                     <div className="relative">
-                        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/80">What you get</p>
-                        <p className="mt-2 text-[22px] font-bold leading-snug">Everything you need to launch with confidence</p>
+                        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/80">What you get</p>
+                        <p className="mt-2 text-[22px] font-semibold leading-snug">Everything you need to launch with confidence</p>
                         <ul className="mt-6 space-y-3.5">
                             {checklist.map((item) => (
                                 <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-white/90">

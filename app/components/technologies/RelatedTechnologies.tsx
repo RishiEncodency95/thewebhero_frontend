@@ -19,7 +19,7 @@ export default function RelatedTechnologies({
             <div className="w-full px-4 sm:px-6 lg:px-20">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
                     <div>
-                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
+                        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-3">
                             <Cpu className="h-3.5 w-3.5" />
                             <span>Related Tech Stack</span>
                         </div>
@@ -30,7 +30,7 @@ export default function RelatedTechnologies({
 
                     <Link
                         href="/technologies"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
                     >
                         <span>View All Technologies</span>
                         <ArrowRight className="h-4 w-4" />
@@ -53,7 +53,7 @@ export default function RelatedTechnologies({
                                 </p>
                             </div>
 
-                            <div className="mt-6 flex items-center gap-2 text-xs font-bold text-blue-600 group-hover:translate-x-1 transition-transform">
+                            <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">
                                 <span>Explore Tech</span>
                                 <ArrowRight className="h-3.5 w-3.5" />
                             </div>

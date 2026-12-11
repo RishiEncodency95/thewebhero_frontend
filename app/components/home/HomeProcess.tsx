@@ -80,9 +80,9 @@ export default function HomeProcess({ content }: { content: HomeSections['proces
 
                     {/* Handwritten text decoration */}
                     <div className="hidden lg:flex flex-col items-center absolute right-[350px] top-4 -rotate-6 transform pointer-events-none select-none">
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide">Your Idea</span>
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide -mt-2">Our Process</span>
-                        <span className="text-slate-800 font-serif italic text-2xl font-bold tracking-wide -mt-2 relative">
+                        <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide">Your Idea</span>
+                        <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide -mt-2">Our Process</span>
+                        <span className="text-slate-800 font-serif italic text-2xl font-semibold tracking-wide -mt-2 relative">
                             Real Results
                             <svg className="absolute -bottom-2 left-0 w-full h-2 text-[#1D61FF]" viewBox="0 0 60 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 5.5C15 2 35 1.5 59 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -92,15 +92,15 @@ export default function HomeProcess({ content }: { content: HomeSections['proces
 
                     <div className="flex flex-col items-start md:items-end gap-2 shrink-0 mt-2 md:mt-0">
                         {content.buttonLabel && (
-                        <Link
-                            href={content.buttonHref || '/company/process'}
-                            className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-500/30 transition-all group hover:shadow-lg hover:shadow-blue-500/30"
-                        >
-                            <span>{content.buttonLabel}</span>
-                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                        </Link>
+                            <Link
+                                href={content.buttonHref || '/company/process'}
+                                className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-500/30 transition-all group hover:shadow-lg hover:shadow-blue-500/30"
+                            >
+                                <span>{content.buttonLabel}</span>
+                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                            </Link>
                         )}
-                        <span className="text-[12px] font-bold tracking-[0.12em] text-slate-400 uppercase">
+                        <span className="text-[12px] font-semibold tracking-[0.12em] text-slate-400 uppercase">
                             Simple steps. Big results.
                         </span>
                     </div>
@@ -151,7 +151,7 @@ export default function HomeProcess({ content }: { content: HomeSections['proces
 
                                         {/* Bottom Tag Pill */}
                                         <div className="mt-auto pt-3 border-t border-slate-100">
-                                            <span className={`inline-block w-full py-1.5 px-2 rounded-xl border text-[12px] font-bold ${step.tagBg}`}>
+                                            <span className={`inline-block w-full py-1.5 px-2 rounded-xl border text-[12px] font-semibold ${step.tagBg}`}>
                                                 {step.tag}
                                             </span>
                                         </div>

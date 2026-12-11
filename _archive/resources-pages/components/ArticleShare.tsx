@@ -22,7 +22,7 @@ export default function ArticleShare({ title, url }: ArticleShareProps) {
 
     return (
         <div className="flex items-center gap-3 py-4 border-y border-slate-100">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                 <Share2 className="w-3.5 h-3.5 text-[#1769FF]" />
                 Share Article:
             </span>

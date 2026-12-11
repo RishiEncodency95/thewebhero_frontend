@@ -25,7 +25,7 @@ const SIZES = {
 export default function AuthorAvatar({ name, size = 'md' }: AuthorAvatarProps) {
     return (
         <span
-            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 font-bold text-white ring-2 ring-white ${SIZES[size]}`}
+            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 font-semibold text-white ring-2 ring-white ${SIZES[size]}`}
             aria-hidden="true"
         >
             {initials(name)}
