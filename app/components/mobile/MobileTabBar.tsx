@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import { usePathname } from 'next/navigation';
 import { Briefcase, Home, LayoutGrid, Menu, Send } from 'lucide-react';
 

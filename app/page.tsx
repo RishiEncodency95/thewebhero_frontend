@@ -48,11 +48,13 @@ async function LatestArticlesAndFaq({ insights, faqHeading }: { insights: HomeSe
   );
 }
 
-async function HomeSectionsContent() {
+export default async function Home() {
   const [content, settings] = await Promise.all([getHomeContent(), getSiteSettings()]);
 
   return (
-    <>
+    <main className="twh-defer-sections min-h-screen w-full bg-white font-sans text-slate-900">
+      <Suspense><PageJsonLd path="/" /></Suspense>
+
       {/* 1. Hero Section */}
       <HomeHero hero={content.hero} logoIcon={settings.logoIcon} />
 
@@ -60,22 +62,22 @@ async function HomeSectionsContent() {
       <HomeStats stats={content.stats} />
 
       {/* 3. About Company Section */}
-      <Suspense><HomeAbout content={content.sections.about} /></Suspense>
+      <HomeAbout content={content.sections.about} />
 
       {/* 4. Core Services Grid */}
-      <Suspense><HomeServices content={content.sections.services} /></Suspense>
+      <HomeServices content={content.sections.services} />
 
       {/* 5. Featured IT Support Showcase */}
-      <Suspense><HomeFeaturedService content={content.sections.featured} /></Suspense>
+      <HomeFeaturedService content={content.sections.featured} />
 
       {/* 6. Custom Solutions */}
-      <Suspense><HomeSolutions content={content.sections.solutions} /></Suspense>
+      <HomeSolutions content={content.sections.solutions} />
 
       {/* 7. Industries We Serve */}
-      <Suspense><HomeIndustries content={content.sections.industries} /></Suspense>
+      <HomeIndustries content={content.sections.industries} />
 
       {/* 8. Technologies We Work With */}
-      <Suspense><HomeTechnologies content={content.sections.technologies} /></Suspense>
+      <HomeTechnologies content={content.sections.technologies} />
 
       {/* 9. Featured Projects Showcase */}
       <Suspense fallback={<ContentSkeleton label="Loading featured projects" className="min-h-64" />}>
@@ -83,7 +85,7 @@ async function HomeSectionsContent() {
       </Suspense>
 
       {/* 10. Development Process Pipeline */}
-      <Suspense><HomeProcess content={content.sections.process} /></Suspense>
+      <HomeProcess content={content.sections.process} />
 
       {/* 11. Business Impact & Client Testimonials */}
       <Suspense fallback={<ContentSkeleton label="Loading testimonials" className="min-h-64" />}>
@@ -96,21 +98,10 @@ async function HomeSectionsContent() {
       </Suspense>
 
       {/* 13. Quick Free Callback Form */}
-      <Suspense><CallbackSection service="Web & App Development" heading="Get a Free Project Consultation" compact /></Suspense>
+      <CallbackSection service="Web & App Development" heading="Get a Free Project Consultation" compact />
 
       {/* 14. Call to Action Banner */}
-      <Suspense><HomeCta content={content.sections.cta} logoIcon={settings.logoIcon} /></Suspense>
-    </>
-  );
-}
-
-export default function Home() {
-  return (
-    <main className="twh-defer-sections min-h-screen w-full bg-white font-sans text-slate-900">
-      <Suspense><PageJsonLd path="/" /></Suspense>
-      <Suspense fallback={<ContentSkeleton label="Loading homepage" className="min-h-[460px]" />}>
-        <HomeSectionsContent />
-      </Suspense>
+      <HomeCta content={content.sections.cta} logoIcon={settings.logoIcon} />
     </main>
   );
 }

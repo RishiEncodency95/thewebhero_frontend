@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import { ArrowRight, Play, Target, Users, Zap, Headphones } from 'lucide-react';
 import AboutVideo from './AboutVideo';
 import { plainTitle, splitHighlight, type HomeSections } from '../../lib/home-sections';
@@ -90,7 +90,8 @@ export default function HomeAbout({ content }: { content: HomeSections['about'] 
                                     src={content.image}
                                     alt={`${plainTitle(content.title)} - TheWebHero team`}
                                     fill
-                                    sizes="(min-width: 1024px) calc(33vw - 72px), calc(100vw - 56px)"
+                                    sizes="(min-width: 1024px) calc(33.33vw - 101px), (min-width: 640px) calc(100vw - 74px), calc(100vw - 58px)"
+                                    quality={60}
                                     className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-95 group-hover:opacity-100"
                                 />
 

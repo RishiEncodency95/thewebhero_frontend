@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import { ArrowRight, Layers, Rocket, UsersRound, ShieldCheck } from 'lucide-react';
 import { getProjectImage, TECH_ICON, TONE, DEFAULT_TONE } from '@/app/lib/portfolioMedia';
 import type { PortfolioItem } from '@/app/types/portfolio';

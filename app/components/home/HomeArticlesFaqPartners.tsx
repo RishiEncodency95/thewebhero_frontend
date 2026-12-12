@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import faqArt from '@/app/assets/home/Resources/resources.webp';
 import { cmsImage } from '@/app/lib/cmsImage';
 import BlogCover from '../blog/BlogCover';

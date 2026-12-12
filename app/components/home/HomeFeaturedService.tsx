@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import itSupportImg from '@/app/assets/home/featured-service/it-support.webp';
 import { cmsImage } from '@/app/lib/cmsImage';
 import { SITE_URL } from '@/app/lib/site';

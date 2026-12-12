@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     // WebP keeps the first request faster when the resized image is not cached yet.
     formats: ["image/webp"],
+    imageSizes: [32, 48, 64, 96, 128, 256, 288, 320, 384, 448, 576],
+    qualities: [60, 75],
     // Lets `next dev` optimise uploads served by the API on localhost.
     // Never enabled in production (it would expose the internal network).
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",

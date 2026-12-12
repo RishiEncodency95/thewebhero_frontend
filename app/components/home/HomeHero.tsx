@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import { ArrowRight, Sparkles, Smartphone, Cloud, Globe, Code2 } from 'lucide-react';
 import { homeLogoImage } from '../../lib/cmsImage';
 import type { HomeContent } from '../../lib/cms/content';
@@ -126,7 +126,7 @@ export default function HomeHero({ hero, logoIcon }: { hero: HomeContent['hero']
                                     alt="TheWebHero 3D Logo Icon"
                                     fill
                                     sizes="(min-width: 640px) 384px, 288px"
-                                    unoptimized={typeof logoSource !== 'string'}
+                                    quality={60}
                                     loading="eager"
                                     fetchPriority="high"
                                     className="object-contain drop-shadow-[0_20px_40px_rgba(168,85,247,0.3)] transition-transform duration-500 hover:scale-102"

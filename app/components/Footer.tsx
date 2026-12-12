@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import Link from './ui/SiteLink';
 import Image from 'next/image';
 import {
     FaLinkedinIn, FaInstagram, FaFacebookF, FaGithub, FaPinterestP, FaThreads, FaGoogle,

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useState } from 'react';
-import Link from 'next/link';
+import dynamic from 'next/dynamic';
+import Link from './ui/SiteLink';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, LogIn, Menu } from 'lucide-react';
@@ -17,8 +18,10 @@ import IndustriesMegaMenu from './industries/IndustriesMegaMenu';
 import IndustriesMobileMenu from './industries/IndustriesMobileMenu';
 import CompanyMegaMenu from './company/CompanyMegaMenu';
 import MobileTabBar from './mobile/MobileTabBar';
-import MobileMenuSheet, { type MobileSection } from './mobile/MobileMenuSheet';
+import type { MobileSection } from './mobile/MobileMenuSheet';
 import type { NavigationData } from '../lib/cms/content';
+
+const MobileMenuSheet = dynamic(() => import('./mobile/MobileMenuSheet'), { ssr: false });
 
 // This CMS upload is the same artwork as the built-in logo.
 const DEFAULT_CMS_LOGO = 'https://res.cloudinary.com/srwljslz/image/upload/v1793726937/thewebhero/brand/gtznkxgxrgwlmv5p49pw.png';
@@ -77,6 +80,7 @@ export default function Navbar({ nav, contact, logo }: NavbarProps) {
                                 alt="TheWebHero"
                                 fill
                                 sizes="(min-width: 1024px) 224px, (min-width: 640px) 192px, 176px"
+                                quality={60}
                                 className="object-contain object-left"
                                 loading="eager"
                             />
@@ -238,13 +242,15 @@ export default function Navbar({ nav, contact, logo }: NavbarProps) {
         </header>
 
             {/* Mobile Navigation: outside <header>, whose backdrop-filter would trap fixed overlays */}
-            <MobileMenuSheet
-                isOpen={isMobileMenuOpen && mobileMenuType === 'main'}
-                onClose={closeMobile}
-                onOpenSection={(section) => openMobile(section)}
-                contact={contact}
-                logo={logo}
-            />
+            {isMobileMenuOpen && mobileMenuType === 'main' && (
+                <MobileMenuSheet
+                    isOpen
+                    onClose={closeMobile}
+                    onOpenSection={openMobile}
+                    contact={contact}
+                    logo={logo}
+                />
+            )}
             <ServiceMobileMenu categories={nav.services} isOpen={isMobileMenuOpen && mobileMenuType === 'services'} onClose={closeMobile} />
             <SolutionMobileMenu categories={nav.solutions} isOpen={isMobileMenuOpen && mobileMenuType === 'solutions'} onClose={closeMobile} />
             <TechnologiesMobileMenu categories={nav.technologies} isOpen={isMobileMenuOpen && mobileMenuType === 'technologies'} onClose={closeMobile} />

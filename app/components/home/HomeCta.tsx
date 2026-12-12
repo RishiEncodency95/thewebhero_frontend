@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import { ArrowRight, MessageCircle, Globe, Smartphone, Cloud, Bot } from 'lucide-react';
 import { homeLogoImage } from '../../lib/cmsImage';
 import { splitHighlight, type HomeSections } from '../../lib/home-sections';

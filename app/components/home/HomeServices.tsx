@@ -1,6 +1,6 @@
 import React from 'react';
 import Image, { type StaticImageData } from 'next/image';
-import Link from 'next/link';
+import Link from '../ui/SiteLink';
 import {
     ArrowRight,
     Globe,
