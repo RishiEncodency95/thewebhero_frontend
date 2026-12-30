@@ -1,5 +1,3 @@
-import { Suspense } from 'react';
-import ContentSkeleton from '../components/ui/ContentSkeleton';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllServices, getServiceCategories } from '../lib/cms/content';
@@ -25,15 +23,7 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default function ServicesPage() {
-    return (
-        <Suspense fallback={<ContentSkeleton label="Loading services" className="min-h-screen" />}>
-            <ServicesDirectory />
-        </Suspense>
-    );
-}
-
-async function ServicesDirectory() {
+export default async function ServicesDirectory() {
     const [SERVICE_CATEGORIES, allServices] = await Promise.all([getServiceCategories(), getAllServices()]);
     const featuredServices = allServices.filter((s) => s.featured).slice(0, 6);
 

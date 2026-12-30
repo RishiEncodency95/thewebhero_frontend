@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { BookOpen, PenLine } from 'lucide-react';
@@ -6,7 +5,6 @@ import { getBlogPosts, getSiteSettings } from '../lib/cms/content';
 import { pageMetadata, PageJsonLd } from '../lib/cms/seo';
 import ResourcesBreadcrumb from '../components/resources/ResourcesBreadcrumb';
 import BlogCard from '../components/blog/BlogCard';
-import ContentSkeleton from '../components/ui/ContentSkeleton';
 import heroFallback from '../assets/home/service/soft-dev.webp';
 import { cmsImage } from '@/app/lib/cmsImage';
 
@@ -22,7 +20,7 @@ export default async function BlogPage() {
 
     return (
         <main className="min-h-screen bg-[#f8fbff]">
-            <Suspense><PageJsonLd path="/blog" /></Suspense>
+            <PageJsonLd path="/blog" />
             {/* Header */}
             <section className="relative overflow-hidden bg-gradient-to-b from-purple-50/70 via-white to-[#f8fbff] pb-8 pt-6">
                 <div
@@ -84,9 +82,7 @@ export default async function BlogPage() {
                 </div>
             </section>
 
-            <Suspense fallback={<ContentSkeleton label="Loading articles" className="min-h-80" />}>
-                <LatestArticles />
-            </Suspense>
+            <LatestArticles />
         </main>
     );
 }

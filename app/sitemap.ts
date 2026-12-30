@@ -47,6 +47,7 @@ function staticSitemap(): MetadataRoute.Sitemap {
         ...getIndexableProjectSlugs().map((s) => entry(`/portfolio/${s}`, 0.7)),
 
         // ── Local SEO ─────────────────────────────────────────────────
+        entry('/locations', 0.7),
         ...TOP_CITIES.map((c) => entry(`/locations/city/${c.slug}`, 0.7)),
         ...TOP_COUNTRIES.map((c) => entry(`/locations/country/${c.slug}`, 0.6)),
 
@@ -120,5 +121,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: e.priority,
         });
     }
+    // The locations index is a code-only page, so the CMS doesn't list it.
+    const locationsIndex = entry('/locations', 0.7);
+    if (!entries.has(locationsIndex.url)) entries.set(locationsIndex.url, locationsIndex);
     return [...entries.values()];
 }

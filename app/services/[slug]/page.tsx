@@ -51,6 +51,18 @@ const CAPABILITY_ICONS = [
     { Icon: Plug, color: 'text-pink-600' },
 ];
 
+/**
+ * The part of the page's SEO title after the service name, so the H1 carries the
+ * same search phrase: "Website Development Company in Ghaziabad | TheWebHero"
+ * -> "Company in Ghaziabad". Undefined when the title doesn't start with the name.
+ */
+function headingSuffix(title: string, seoTitle?: string) {
+    const phrase = seoTitle?.split(' | ')[0].trim() ?? '';
+    const name = title.trim();
+    if (!phrase.toLowerCase().startsWith(`${name.toLowerCase()} `)) return undefined;
+    return phrase.slice(name.length).trim() || undefined;
+}
+
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
     const { slug } = await params;
     const service = await getServiceBySlug(slug);
@@ -137,6 +149,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 crumbs={crumbs}
                 eyebrow={isCategory ? `${service.title} Services` : service.category}
                 title={service.title}
+                titleSuffix={headingSuffix(service.title, service.seo?.title)}
                 description={`${service.shortDescription} We design, build and optimise ${service.title.toLowerCase()} solutions that are fast, secure and built to scale with your business.`}
                 image={image}
                 imageAlt={`${service.title} by TheWebHero`}
@@ -174,6 +187,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 />
             )}
 
+            <CallbackSection service={service.title} />
+
             <ProcessSteps lead="Our" accent={`${service.title} Process`} steps={service.process} animated={slug === 'web-development'} />
 
             <TechStrip lead="Modern Technologies for" accent={service.title} items={visual.tech} />
@@ -183,8 +198,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 text={`We combine strategy, technology and creativity to build ${service.title.toLowerCase()} solutions that deliver measurable business results.`}
                 checklist={service.deliverables}
             />
-
-            <CallbackSection service={service.title} />
 
             {siblings.length > 0 && parent && (
                 <OfferingsGrid

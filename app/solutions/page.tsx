@@ -1,5 +1,3 @@
-import { Suspense } from 'react';
-import ContentSkeleton from '../components/ui/ContentSkeleton';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllSolutions, getBusinessNeedMappings, getSolutionCategories } from '../lib/cms/content';
@@ -25,15 +23,7 @@ export function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default function SolutionsHubPage() {
-    return (
-        <Suspense fallback={<ContentSkeleton label="Loading solutions" className="min-h-screen" />}>
-            <SolutionsDirectory />
-        </Suspense>
-    );
-}
-
-async function SolutionsDirectory() {
+export default async function SolutionsDirectory() {
     const [SOLUTION_CATEGORIES, allSolutions, businessNeedMappings] = await Promise.all([
         getSolutionCategories(), getAllSolutions(), getBusinessNeedMappings(),
     ]);

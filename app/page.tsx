@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import HomeHero from "./components/home/HomeHero";
 import HomeStats from "./components/home/HomeStats";
 import HomeAbout from "./components/home/HomeAbout";
@@ -14,7 +13,6 @@ import HomeImpactTestimonials from "./components/home/HomeImpactTestimonials";
 import HomeArticlesFaqPartners from "./components/home/HomeArticlesFaqPartners";
 import HomeCta from "./components/home/HomeCta";
 import { CallbackSection } from "./components/leads/CallbackForm";
-import ContentSkeleton from "./components/ui/ContentSkeleton";
 import { getAllProjects, getBlogPosts, getFaqs, getHomeContent, getSiteSettings, getTestimonials } from "./lib/cms/content";
 import type { HomeSections } from "./lib/home-sections";
 import { JsonLd, pageMetadata, PageJsonLd } from "./lib/cms/seo";
@@ -53,7 +51,7 @@ export default async function Home() {
 
   return (
     <main className="twh-defer-sections min-h-screen w-full bg-white font-sans text-slate-900">
-      <Suspense><PageJsonLd path="/" /></Suspense>
+      <PageJsonLd path="/" />
 
       {/* 1. Hero Section */}
       <HomeHero hero={content.hero} logoIcon={settings.logoIcon} />
@@ -80,22 +78,16 @@ export default async function Home() {
       <HomeTechnologies content={content.sections.technologies} />
 
       {/* 9. Featured Projects Showcase */}
-      <Suspense fallback={<ContentSkeleton label="Loading featured projects" className="min-h-64" />}>
-        <FeaturedProjects content={content.sections.projects} />
-      </Suspense>
+      <FeaturedProjects content={content.sections.projects} />
 
       {/* 10. Development Process Pipeline */}
       <HomeProcess content={content.sections.process} />
 
       {/* 11. Business Impact & Client Testimonials */}
-      <Suspense fallback={<ContentSkeleton label="Loading testimonials" className="min-h-64" />}>
-        <ClientTestimonials why={content.sections.why} heading={content.sections.testimonials} />
-      </Suspense>
+      <ClientTestimonials why={content.sections.why} heading={content.sections.testimonials} />
 
       {/* 12. Latest articles & FAQ */}
-      <Suspense fallback={<ContentSkeleton label="Loading articles and FAQs" className="min-h-64" />}>
-        <LatestArticlesAndFaq insights={content.sections.insights} faqHeading={content.sections.faq} />
-      </Suspense>
+      <LatestArticlesAndFaq insights={content.sections.insights} faqHeading={content.sections.faq} />
 
       {/* 13. Quick Free Callback Form */}
       <CallbackSection service="Web & App Development" heading="Get a Free Project Consultation" compact />

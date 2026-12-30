@@ -113,7 +113,7 @@ export function JsonLd({ data }: { data: unknown }) {
 /** Breadcrumb names for the fixed pages (detail pages build their own trail). */
 const PAGE_NAMES: Record<string, string> = {
     '/services': 'Services', '/solutions': 'Solutions', '/technologies': 'Technologies', '/industries': 'Industries',
-    '/portfolio': 'Portfolio', '/blog': 'Blog', '/contact': 'Contact Us', '/get-a-quote': 'Get a Quote',
+    '/portfolio': 'Portfolio', '/blog': 'Blog', '/locations': 'Locations', '/contact': 'Contact Us', '/get-a-quote': 'Get a Quote',
     '/privacy-policy': 'Privacy Policy', '/terms-and-conditions': 'Terms and Conditions', '/company': 'Company',
     '/company/about': 'About Us', '/company/why-us': 'Why Choose Us', '/company/process': 'Our Process',
     '/company/culture': 'Culture', '/company/team': 'Our Team', '/company/careers': 'Careers',

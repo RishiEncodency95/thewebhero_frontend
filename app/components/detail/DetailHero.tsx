@@ -29,6 +29,7 @@ export default function DetailHero({
     crumbs,
     eyebrow,
     title,
+    titleSuffix,
     description,
     image,
     imageAlt,
@@ -37,12 +38,14 @@ export default function DetailHero({
     crumbs: Crumb[];
     eyebrow: string;
     title: string;
+    /** Rest of the H1 after the title, e.g. "Company in Ghaziabad". Gets the accent colour. */
+    titleSuffix?: string;
     description: string;
     image: StaticImageData;
     imageAlt: string;
     icons: FloatIcon[];
 }) {
-    const [lead, accent] = splitTitle(title);
+    const [lead, accent] = titleSuffix ? [title, titleSuffix] : splitTitle(title);
 
     return (
         <section className="relative overflow-hidden bg-gradient-to-br from-[#faf5ff] via-white to-[#eef4ff]">
